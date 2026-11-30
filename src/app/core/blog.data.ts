@@ -57,6 +57,41 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    slug: 'fai-da-te-quando-basta',
+    title: 'Sito fai-da-te: quando basta e quando no',
+    h1: 'Il cancello con lo scotch: quando il fai-da-te basta e quando no',
+    dek: "Hai un sito WordPress o Shopify, o uno strumento fatto da te con l'AI, e ti chiedi se rifarlo. La domanda giusta non è se è fatto bene, ma quanto ti costa se cede.",
+    description:
+      'Sito o strumento fatto da te: quando il fai-da-te basta, quando non più e un test in 3 domande per scegliere se tenerlo, sistemarlo o rifarlo.',
+    category: 'Guida · Scelte',
+    crumb: 'Fai-da-te: basta o no?',
+    datePublished: '2026-11-30',
+    dateModified: '2026-11-30',
+    dateLabel: '30 novembre 2026',
+    readingMin: 5,
+    cta: {
+      service: 'interventi',
+      heading: 'Il tuo cancello regge ma cigola?',
+      text: 'Lo sistemiamo senza rifarlo: prima ti dico quante ore servono.',
+      end: { service: 'verifica', heading: 'Non sai quanto regge?', text: 'Te lo dico io, con una verifica.' },
+    },
+    keywords: 'sito fai da te, rifare o sistemare il sito, sito wordpress fatto da me, conviene rifare il sito',
+    faq: [
+      {
+        q: 'WordPress va bene per una piccola attività?',
+        a: 'Sì, spesso basta. Per un sito di poche pagine, aggiornato ogni tanto, WordPress fa bene il suo lavoro: va tenuto aggiornato e serve un backup. Il su misura conviene quando contano velocità, funzioni particolari o il collegamento al tuo gestionale.',
+      },
+      {
+        q: 'Quando conviene rifare il sito?',
+        a: 'Quando tenerlo in piedi costa più di quanto rende: toppe continue, clienti persi, nessuno che sa metterci le mani. Se il sito funziona e porta contatti, di solito conviene sistemarlo.',
+      },
+      {
+        q: "Posso sistemare io con l'AI?",
+        a: "Spesso sì, per le piccole cose: un testo, una pagina, un'impostazione. Conviene farsi aiutare quando ci sono pagamenti o dati dei clienti, quando un errore può fermare il sito o quando non sai come tornare indietro se qualcosa va storto.",
+      },
+    ],
+  },
+  {
     slug: 'strumento-fatto-con-ai-10-domande',
     title: "Strumento fatto con l'AI: 10 domande da farsi",
     h1: "Con l'AI tutti sanno fare. La differenza la fa chi sa cosa chiedere",
