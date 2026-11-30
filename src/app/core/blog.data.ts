@@ -57,6 +57,42 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    slug: 'strumento-fatto-con-ai-10-domande',
+    title: "Strumento fatto con l'AI: 10 domande da farsi",
+    h1: "Con l'AI tutti sanno fare. La differenza la fa chi sa cosa chiedere",
+    dek: "Ti sei fatto da solo un gestionale, un'automazione o un assistente, e funziona. Le 10 domande per capire se puoi fidarti, prima che qualcosa si rompa.",
+    description:
+      "Ti sei fatto un gestionale o un'automazione con l'AI? 10 domande su dati, backup, privacy e fatture per capire se puoi fidarti, prima che si rompa.",
+    category: 'Guida · Checklist',
+    crumb: "Strumento fatto con l'AI",
+    datePublished: '2026-11-30',
+    dateModified: '2026-11-30',
+    dateLabel: '30 novembre 2026',
+    readingMin: 5,
+    cta: {
+      service: 'verifica',
+      heading: 'A tre di queste domande non sai rispondere?',
+      text: "Te lo verifico io: dove stanno i dati, i backup, cosa può fare l'assistente da solo.",
+      end: { service: 'prototipo', heading: 'Il tuo strumento ora lo usano in due e i dati crescono?', text: 'Lo rendiamo affidabile, partendo da quello che hai già.' },
+    },
+    keywords:
+      "gestionale fatto con l'ai, automazione fatta con chatgpt, posso fidarmi di uno strumento fatto con l'ai, backup e privacy piccola attività",
+    faq: [
+      {
+        q: 'Devo per forza rifare lo strumento?',
+        a: "No, quasi mai. Si parte da quello che hai: spesso bastano un backup vero, password in ordine e qualche regola su cosa può fare l'assistente da solo. Rifarlo ha senso solo se non regge più il lavoro che gli chiedi.",
+      },
+      {
+        q: 'Quanto tempo serve per una verifica?',
+        a: "La consegna è in 5 giorni lavorativi. Ricevi un report in parole semplici con le priorità, e le cose urgenti le sistemo io, fino a un'ora inclusa. Il prezzo è fisso ed è nel listino, nella pagina servizi.",
+      },
+      {
+        q: "Posso farmi aiutare dall'AI a rispondere alle domande?",
+        a: "Sì, per capire e per sistemare i punti più semplici, come impostare un backup. Ma se chiedi all'AI che ha costruito lo strumento se è tutto a posto, guarda con gli stessi occhi con cui l'ha costruito: per il controllo serve qualcuno che non l'ha fatto.",
+      },
+    ],
+  },
+  {
     slug: 'lavorare-sul-tuo-sito-senza-rischi',
     title: 'Lavorare sul tuo sito, senza rischi',
     h1: 'Come lavoro sul tuo sito WordPress o Shopify, senza rischi',
