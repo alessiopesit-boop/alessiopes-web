@@ -37,6 +37,15 @@ export class ArticleComponent {
       text: c.text ?? 'Scrivimi su WhatsApp: ti rispondo io, senza impegno.',
     };
   }
+  /** CTA del box finale: `cta.end` dal registro, altrimenti testo standard e stesso servizio del box a metà. */
+  get ctaEnd(): { service?: ArticleCta['service']; heading: string; text: string } {
+    const c = this.article.cta ?? {};
+    return {
+      service: c.end?.service ?? c.service,
+      heading: c.end?.heading ?? 'Ti è stata utile questa guida?',
+      text: c.end?.text ?? 'Scrivimi su WhatsApp e raccontami il tuo caso: ti dico cosa farei io, senza impegno.',
+    };
+  }
   get authorWa(): string {
     return waHref(waMsg.article(this.article.title));
   }
