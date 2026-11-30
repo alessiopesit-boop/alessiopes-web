@@ -137,7 +137,7 @@ export const ARTICLES: Article[] = [
     category: 'Guida · Metodo',
     crumb: 'Lavorare sul sito senza rischi',
     datePublished: '2026-11-30',
-    dateModified: '2026-11-30',
+    dateModified: '2026-12-01',
     dateLabel: '30 novembre 2026',
     readingMin: 4,
     cta: {
@@ -165,24 +165,45 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'accessibilita-e-commerce-obbligo',
-    title: "Accessibilità e-commerce: l'obbligo EAA",
+    title: 'Accessibilità e-commerce: obbligo e cosa fare',
     h1: 'Accessibilità del sito e-commerce: cosa chiede la legge e come metterti in regola',
-    dek: "Dal 28 giugno 2025 chi vende online ai consumatori deve avere un sito accessibile. Chi è obbligato, chi è esentato, cosa controllare davvero e perché un widget non basta.",
+    dek: "Dal 28 giugno 2025 chi vende online ai consumatori deve avere un sito accessibile. Chi è obbligato, chi è esentato, cosa controllare per primo e perché un widget non basta.",
     description:
-      "Accessibilità e-commerce: cosa prevede l'European Accessibility Act (D.Lgs. 82/2022), chi è obbligato, chi è esentato e come metterti in regola.",
+      'E-commerce accessibile: chi è obbligato dal D.Lgs. 82/2022, chi è esente, cosa controllare per primo e come adeguare il sito, senza widget inutili.',
     category: 'Guida · Normativa',
     crumb: 'Accessibilità e-commerce',
     datePublished: '2026-10-30',
-    dateModified: '2026-11-30',
+    dateModified: '2026-12-01',
     dateLabel: '30 ottobre 2026',
-    readingMin: 6,
-    cta: { service: 'interventi', heading: "Vuoi sapere a che punto è il tuo e-commerce?", text: "Raccontami com'è fatto il tuo negozio online: ti dico cosa va sistemato e se conviene correggere o rifare." },
+    readingMin: 8,
+    cta: {
+      service: 'accessibilita',
+      heading: 'Non sai se sei obbligato, o a che punto è il tuo negozio?',
+      text: 'Te lo verifico io: le pagine che contano, obbligo o esenzione, report con le priorità.',
+      end: {
+        service: 'accessibilita',
+        heading: 'Vuoi sapere cosa sistemare per primo?',
+        text: 'Ti do un report con le priorità, su WooCommerce, Shopify o su misura. Non è una certificazione: è il punto da cui partire.',
+      },
+    },
     keywords:
-      'accessibilità e-commerce, european accessibility act, eaa e-commerce, d.lgs. 82/2022, sito accessibile obbligo, wcag 2.1 aa, accessibilità siti web aziende',
+      'accessibilità e-commerce, ecommerce accessibile, european accessibility act, eaa e-commerce, d.lgs. 82/2022, chi è esente obbligo accessibilità, adeguare ecommerce accessibilità, wcag 2.1 aa',
     faq: [
       {
         q: 'Il mio e-commerce è obbligato a essere accessibile?',
-        a: "Se vendi online ai consumatori e la tua azienda non è una microimpresa, molto probabilmente sì: dal 28 giugno 2025 il D.Lgs. 82/2022, che recepisce l'European Accessibility Act, vale anche per i servizi di commercio elettronico. Sono esentate le microimprese che forniscono servizi, cioè meno di 10 persone e fatturato annuo (o totale di bilancio) fino a 2 milioni di euro.",
+        a: "Se vendi online ai consumatori e la tua azienda non è una microimpresa, molto probabilmente sì: dal 28 giugno 2025 il D.Lgs. 82/2022, che recepisce l'European Accessibility Act, vale anche per i servizi di commercio elettronico. Sono esentate le microimprese che forniscono servizi, cioè meno di 10 persone e fatturato annuo oppure totale di bilancio fino a 2 milioni di euro.",
+      },
+      {
+        q: 'Cosa serve per avere un e-commerce accessibile?',
+        a: 'Che chiunque possa trovare, scegliere e pagare anche senza mouse, con un lettore di schermo o con la vista stanca. In pratica il riferimento sono le WCAG 2.1 livello AA, attraverso la norma EN 301 549: tastiera, contrasti, testi alternativi, moduli chiari. In più il negozio deve spiegare, nelle condizioni generali o in un documento equivalente, come soddisfa i requisiti.',
+      },
+      {
+        q: "Chi è esente dall'obbligo di accessibilità?",
+        a: 'Le microimprese che forniscono servizi: meno di 10 persone e fatturato annuo oppure totale di bilancio fino a 2 milioni di euro. La legge prevede anche una deroga per onere sproporzionato, che va valutata e documentata, e periodi transitori per prodotti e contratti già esistenti. Per il tuo caso, un consulente legale.',
+      },
+      {
+        q: "Come adeguare l'e-commerce all'accessibilità?",
+        a: "Si parte da una verifica, automatica e a mano, delle pagine del percorso d'acquisto: prodotto, carrello, checkout, registrazione. Poi si correggono i problemi in ordine di priorità, nel codice del sito e non con un widget, e si ricontrolla a ogni modifica. Su WooCommerce e Shopify spesso si interviene su tema, plugin o app; su un sito vecchio a volte conviene rifarlo.",
       },
       {
         q: "Basta installare un widget o un plugin per l'accessibilità?",
@@ -194,10 +215,11 @@ export const ARTICLES: Article[] = [
       },
       {
         q: 'Chi controlla e cosa rischio se non sono in regola?',
-        a: "La vigilanza sui servizi è affidata ad AgID: chiunque può segnalare un sito non accessibile tramite il suo portale, e AgID può chiedere di correggere i problemi. La legge prevede anche sanzioni amministrative. Importi e procedura dipendono dal caso: per una valutazione precisa sulla tua azienda conviene sentire un consulente legale.",
+        a: "La vigilanza sui servizi è affidata ad AgID, che esamina i reclami e può chiedere di correggere i problemi entro un termine; se non succede, può arrivare a far oscurare il servizio. Le sanzioni previste dall'art. 24 del D.Lgs. 82/2022 vanno da 5.000 a 40.000 euro, e da 2.500 a 30.000 euro per chi non adotta le misure correttive richieste. Per il tuo caso, un consulente legale.", // check-prezzi: mercato
       },
     ],
   },
+
   {
     slug: 'quanto-costa-un-ecommerce',
     title: 'Quanto costa un e-commerce nel 2026?',
@@ -208,7 +230,7 @@ export const ARTICLES: Article[] = [
     category: 'Guida · Prezzi',
     crumb: 'Quanto costa un e-commerce',
     datePublished: '2026-07-24',
-    dateModified: '2026-11-30',
+    dateModified: '2026-12-01',
     dateLabel: '24 luglio 2026',
     readingMin: 5,
     cta: { service: 'preventivo', heading: "Vuoi una cifra sul tuo negozio?", text: "Scrivimi due righe sul tuo negozio, oppure fatti una stima da solo con il configuratore, in un minuto e senza impegno." },
@@ -239,7 +261,7 @@ export const ARTICLES: Article[] = [
     category: 'Guida · E-commerce',
     crumb: 'Magazzino unico negozio ed e-commerce',
     datePublished: '2026-10-30',
-    dateModified: '2026-11-30',
+    dateModified: '2026-12-01',
     dateLabel: '30 ottobre 2026',
     readingMin: 6,
     cta: { service: 'ecommerce', heading: "Il tuo magazzino non torna?", text: "Raccontami che gestionale usi e come vendi: ti dico quale strada ha senso per te, anche se è un modulo da poche centinaia di euro." },
