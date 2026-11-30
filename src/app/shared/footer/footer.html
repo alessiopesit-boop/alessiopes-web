@@ -26,7 +26,7 @@
       </div>
       <div class="foot-col">
         <h2>Contatti</h2>
-        <a href="https://wa.me/393897979420" target="_blank" rel="noopener">WhatsApp</a>
+        <a [href]="waHref()" target="_blank" rel="noopener" (click)="contact.trackWa('footer')">WhatsApp</a>
         <a href="mailto:ciao@alessiopes.it">ciao&#64;alessiopes.it</a>
         <a routerLink="/privacy">Privacy &amp; cookie</a>
       </div>

@@ -1,9 +1,9 @@
 import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { RevealDirective } from '../../core/reveal.directive';
+import { ContactService, waHref } from '../../core/contact.service';
 
-// Recapiti reali usati per i link WhatsApp/email del configuratore.
-const WHATSAPP = '393897979420'; // numero WhatsApp (prefisso internazionale, senza +)
+// Email usata dal configuratore (il numero WhatsApp sta in ContactService).
 const EMAIL = 'ciao@alessiopes.it';
 
 type TypeVal =
@@ -297,7 +297,11 @@ export class Preventivo {
     return 'Richiesta preventivo dal sito' + (src ? ' (' + src + ')' : '');
   }
 
-  readonly waHref = computed(() => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(this.buildMessage('WhatsApp')));
+  readonly waHref = computed(() => waHref(this.buildMessage('WhatsApp')));
+  private readonly contact = inject(ContactService);
+  trackWa(source: string): void {
+    this.contact.trackWa(source);
+  }
   readonly mailHref = computed(
     () =>
       'mailto:' +

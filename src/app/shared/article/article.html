@@ -30,6 +30,13 @@
   <article class="prose">
     <ng-content></ng-content>
 
+    <!-- Box WhatsApp a metà articolo: lato browser si sposta prima dell'h2 più vicino al 50% del testo. -->
+    <div class="wa-mid" data-wa-mid hidden>
+      <app-wa-cta variant="box" [articleTitle]="article.title" [heading]="cta.heading" [text]="cta.text" [link]="cta.service" source="articolo-meta" />
+    </div>
+
+    <app-wa-cta variant="box" [articleTitle]="article.title" heading="Ti è stata utile questa guida?" text="Scrivimi su WhatsApp e raccontami il tuo caso: ti dico cosa farei io, senza impegno." [link]="cta.service" source="articolo-fine" />
+
     <div class="author-box">
       <div class="av-lg mono"><span class="gt">&gt;</span>_</div>
       <div>
@@ -38,7 +45,7 @@
         <p>Aiuto artigiani, impiantisti e piccole attività con siti, negozi online e strumenti digitali: su misura o sulla piattaforma che ti conviene. Una persona sola, dallo sviluppo al server online: parli sempre con me.</p>
         <div class="ab-links">
           <a routerLink="/chi-sono">Chi sono <span class="arrow">→</span></a>
-          <a href="https://wa.me/393897979420" target="_blank" rel="noopener">Scrivimi su WhatsApp <span class="arrow">→</span></a>
+          <a [href]="authorWa" target="_blank" rel="noopener" (click)="trackWa('articolo-autore')">Scrivimi su WhatsApp <span class="arrow">→</span></a>
         </div>
       </div>
     </div>

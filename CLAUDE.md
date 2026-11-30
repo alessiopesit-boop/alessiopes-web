@@ -17,10 +17,10 @@ Sito personale di Alessio Pes (servizi web per PMI/P.IVA) realizzato in **Angula
 
 - `src/app/app.ts` / `app.html` - shell: `<app-nav>`, `<router-outlet>`, `<app-footer>`, `<app-cookie-banner>`, `<app-page-loader>` + il FAB WhatsApp (solo mobile)
 - `src/app/app.routes.ts` - route: ogni rotta ha `title` e `data.description` (usati dal `SeoService`).
-- `src/app/core/` - `ThemeService`, `SeoService` (meta/OG/canonical per pagina), `RevealDirective` (`.reveal` on-scroll)
+- `src/app/core/` - `ThemeService`, `SeoService` (meta/OG/canonical per pagina), `RevealDirective` (`.reveal` on-scroll), `ContactService` (numero WhatsApp unico, `waHref()`, messaggi precompilati, contesto pagina), `services.data.ts` (registro `SERVICES`: nome + ancora di ogni servizio), `TrackService` (ping cookieless)
 - `src/app/shared/` - `Nav` (+ hamburger mobile), `Footer`, `CookieBanner`, `PageLoader` (4 quadrati),
   `ParticleNetwork` (direttiva su `canvas[appParticleNetwork]`, in pausa fuori schermo), `Terminal` (direttiva `[appTerminal]`),
-  `ImageSlot` (selettore `image-slot`, placeholder statico, niente drag&drop in questo MVP)
+  `ImageSlot` (selettore `image-slot`, placeholder statico, niente drag&drop in questo MVP), `WaCta` (`<app-wa-cta>`, CTA WhatsApp unica: vedi sotto)
 - `src/app/pages/` - una cartella per pagina: `home`, `servizi`, `progetti`, `chi-sono`, `preventivo`, `google`, `faq`, `contatti`, `privacy`, `not-found`
 - `src/fonts/` - font self-hosted (JetBrains Mono, Space Grotesk; `@font-face` in `styles.css`). Usano `font-display: optional` (non `swap`) per evitare il layout shift / CLS: su rete lenta il font puo' non comparire alla prima visita (poi e' in cache), ma non c'e' mai ricomposizione del testo. Non rimetterli a `swap`.
 
@@ -109,6 +109,7 @@ Attuali:
 
 - **Cloudflare Web Analytics** (cookieless, niente profilazione): beacon `static.cloudflareinsights.com/beacon.min.js` con `data-cf-beacon` token, in fondo al `<body>` di `index.html`. Modalità JS-beacon (nessun proxy/cambio DNS: il sito resta su GitHub Pages). I dati compaiono nella dashboard Cloudflare solo dopo che la versione col beacon è online.
 - Essendo senza cookie e senza profilazione, non è dietro consenso: è solo **dichiarato** nella pagina `/privacy` (sezione 3) e accennato nel `CookieBanner`. Se in futuro aggiungi strumenti con cookie/profilazione (es. Google Analytics, pixel), allora servirà il gating dietro consenso.
+- **Click WhatsApp**: vedi "CTA WhatsApp e tracciamento click".
 - **Tracking link di campagna** (`core/track.service.ts`): per l'outreach uso link personalizzati `alessiopes.it/?c=<id>`. Al caricamento (solo browser) `TrackService.init()` legge `?c=`, manda un ping cookieless (una `Image()`) a un **Cloudflare Worker** che notifica su Telegram "chi ha aperto", poi ripulisce l'URL dal parametro. Nessun cookie, niente se manca `?c`. L'URL del Worker sta nella costante `TRACK_ENDPOINT` (vuota = disattivato). Dichiarato in `/privacy` (sezione 3). Codice/guida del Worker fuori dal repo (privato). NB: Apps Script scartato perche' non serve richieste anonime.
 
 ### Regole per ogni nuova pagina/contenuto (blog/guide compresi)
@@ -130,12 +131,22 @@ Da rispettare sempre, per non rovinare la SEO e l'accessibilità:
 
 **Come funziona**:
 - Registro unico in `core/blog.data.ts` (`ARTICLES`): slug, title, h1, dek, description, categoria, date, FAQ, ecc. Alimenta indice, rotte, "correlate", JSON-LD e sitemap.
-- `shared/article/` (`<app-article slug="...">`): layout condiviso (header, **indice/TOC auto**, **tempo di lettura** e **barra di lettura** lato browser, box autore, correlate, CTA). Ogni articolo proietta dentro la `.prose` **solo i blocchi che gli servono** (vedi [[blog-template]]): `lead`, `takeaways`, `callout tip|warn|note`, `art-table`, `pullquote`, `art-steps`, `inline-cta`, `faq art-faq`. Stili in `styles.css` (sezione BLOG / GUIDE). I numeri delle sezioni (`h2 > .num`) seguono la convenzione home (vedi "Numeri e indici"): su mobile grandi quanto il titolo, sulla prima riga. Su mobile l'indice "In questa guida" diventa un box in cima e tra le sezioni compaiono separatori hairline come nel resto del sito.
+- `shared/article/` (`<app-article slug="...">`): layout condiviso (header, **indice/TOC auto**, **tempo di lettura** e **barra di lettura** lato browser, box autore, correlate, CTA). Ogni articolo proietta dentro la `.prose` **solo i blocchi che gli servono** (vedi [[blog-template]]): `lead`, `takeaways`, `callout tip|warn|note`, `art-table`, `pullquote`, `art-steps`, `faq art-faq`. **Niente `inline-cta` a mano**: le CTA le mette il layout (vedi sotto). Stili in `styles.css` (sezione BLOG / GUIDE). I numeri delle sezioni (`h2 > .num`) seguono la convenzione home (vedi "Numeri e indici"): su mobile grandi quanto il titolo, sulla prima riga. Su mobile l'indice "In questa guida" diventa un box in cima e tra le sezioni compaiono separatori hairline come nel resto del sito.
 - SEO articolo: il `SeoService` legge `data.article` dalla rotta e genera og:type=article, `article:*` e il JSON-LD `Article`+`BreadcrumbList`(+`FAQPage`). Le FAQ visibili devono combaciare 1:1 con quelle nel registro.
 
 **Prezzi negli articoli**: gli articoli **non** citano il listino personale esatto (890€, 2.400€, ecc.) e niente promo a tempo. Usano **fasce arrotondate / ordini di grandezza** (es. "da circa 1.000€") robusti ai ritocchi, e rimandano a `/servizi` (listino, fonte unica) e `/preventivo` (stima live). Così un cambio di listino **non tocca mai il blog**. I costi generici e stabili (es. dominio+hosting ~90€/anno, budget Ads ~10-15€/giorno) possono restare come numeri.
 
+**CTA WhatsApp negli articoli (automatiche, anche per quelli futuri)**: il layout `shared/article/` mette un **box a metà** (lato browser si sposta prima dell'`h2` di primo livello più vicino al 50% del testo, quindi mai dentro un elenco; esclusa la prima sezione e le FAQ) e un **box finale**. Il testo WhatsApp precompilato usa da solo il `title` dell'articolo. Ogni voce di `ARTICLES` può avere `cta: { service, heading, text }` (servizio collegato dal registro `SERVICES` + testo del box a metà); senza, valgono i default.
+
+**Data di aggiornamento**: se `dateModified` > `datePublished` l'header mostra "aggiornato il …". Quando tocchi davvero un articolo aggiorna `dateModified` e la `<lastmod>` in `public/sitemap.xml` (tutte le URL hanno `<lastmod>`).
+
 **Aggiungere un articolo**: 1) voce in `ARTICLES`; 2) componente in `pages/blog/<slug>/` con `<app-article slug="...">` e la prose; 3) rotta in `app.routes.ts` (`data: { description, article }`); 4) URL in `public/sitemap.xml`.
+
+## CTA WhatsApp e tracciamento click
+
+- **Un solo punto**: `ContactService` (`core/contact.service.ts`) ha il numero (`WHATSAPP`), `waHref(text)` (codifica con `encodeURIComponent`, accenti e « » compresi) e i messaggi `waMsg`: articoli "ho letto l'articolo «titolo»…", servizi "mi interessa: <nome>…", altre pagine "ho visto il tuo sito (pagina: <data.pageName>)…". Mai scrivere link `wa.me` a mano.
+- `<app-wa-cta>`: `variant="box"` (articoli) o `"btn"`; `service="<id>"` prende il nome da `SERVICES`; `source` = posizione per il tracking. Nelle card di `/servizi` e `/google` c'è sotto il bottone principale; per verifica, prototipo e interventi è il bottone principale. FAB, footer, contatti e box autore usano il contesto della pagina (`ContactService.pageMsg`). Il preventivo tiene il suo messaggio col riepilogo del configuratore. Ogni rotta non-articolo ha `data.pageName`.
+- **Tracking**: ogni click manda un ping cookieless (`TrackService.event('wa', source)` -> `?e=wa&p=<pagina>&src=<posizione>`) al Worker `ap-track`, che notifica su Telegram. Codice v2 del Worker e istruzioni nella guida privata `A:\dev\_business\tracking-cloudflare-worker.md`. Dichiarato in `/privacy` (sezione 3). Cloudflare Web Analytics non supporta eventi.
 
 ## Posizionamento e tono (copy)
 

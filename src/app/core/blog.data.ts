@@ -8,6 +8,17 @@
  * pagina in `pages/blog/<slug>/` che usa `<app-article slug="...">`;
  * 3) aggiungi la rotta in `app.routes.ts` e l'URL in `public/sitemap.xml`.
  */
+import type { ServiceId } from './services.data';
+
+/** CTA WhatsApp dell'articolo (box a metà e finale). Tutto facoltativo: senza, valgono i default. */
+export interface ArticleCta {
+  /** Servizio collegato: link secondario del box (es. 'verifica', 'preventivo'). */
+  service?: ServiceId;
+  /** Titolo e testo del box a metà articolo. */
+  heading?: string;
+  text?: string;
+}
+
 export interface FaqItem {
   q: string;
   a: string;
@@ -38,6 +49,8 @@ export interface Article {
   keywords?: string;
   /** FAQ: DEVONO combaciare 1:1 con quelle visibili nell'articolo. */
   faq?: FaqItem[];
+  /** CTA WhatsApp (box a metà e finale): servizio collegato e testo proprio. */
+  cta?: ArticleCta;
 }
 
 export const ARTICLES: Article[] = [
@@ -54,6 +67,7 @@ export const ARTICLES: Article[] = [
     dateModified: '2026-11-30',
     dateLabel: '30 ottobre 2026',
     readingMin: 6,
+    cta: { service: 'interventi', heading: "Vuoi sapere a che punto è il tuo e-commerce?", text: "Raccontami com'è fatto il tuo negozio online: ti dico cosa va sistemato e se conviene correggere o rifare." },
     keywords:
       'accessibilità e-commerce, european accessibility act, eaa e-commerce, d.lgs. 82/2022, sito accessibile obbligo, wcag 2.1 aa, accessibilità siti web aziende',
     faq: [
@@ -88,6 +102,7 @@ export const ARTICLES: Article[] = [
     dateModified: '2026-11-30',
     dateLabel: '24 luglio 2026',
     readingMin: 5,
+    cta: { service: 'preventivo', heading: "Vuoi una cifra sul tuo negozio?", text: "Scrivimi due righe sul tuo negozio, oppure fatti una stima da solo con il configuratore, in un minuto e senza impegno." },
     keywords:
       'quanto costa un e-commerce, costi ecommerce, costo ecommerce, prezzo sito ecommerce, costi negozio online, prezzo e-commerce, aprire un e-commerce',
     faq: [
@@ -118,6 +133,7 @@ export const ARTICLES: Article[] = [
     dateModified: '2026-10-30',
     dateLabel: '30 ottobre 2026',
     readingMin: 6,
+    cta: { service: 'ecommerce', heading: "Il tuo magazzino non torna?", text: "Raccontami che gestionale usi e come vendi: ti dico quale strada ha senso per te, anche se è un modulo da poche centinaia di euro." },
     keywords:
       'magazzino unico negozio e online, sincronizzare magazzino e-commerce, e-commerce collegato al gestionale, giacenze negozio fisico e online, integrazione gestionale e-commerce, overselling',
     faq: [
@@ -148,6 +164,7 @@ export const ARTICLES: Article[] = [
     dateModified: '2026-11-30',
     dateLabel: '24 giugno 2026',
     readingMin: 4,
+    cta: { service: 'preventivo', heading: "Vuoi una cifra sul tuo caso?", text: "Scrivimi due righe sulla tua attività, oppure fatti una stima da solo con il configuratore, in un minuto e senza impegno." },
     keywords: 'quanto costa un sito web, prezzi sito web, costo e-commerce, preventivo sito',
     faq: [
       {
@@ -177,6 +194,7 @@ export const ARTICLES: Article[] = [
     dateModified: '2026-11-30',
     dateLabel: '24 giugno 2026',
     readingMin: 4,
+    cta: { service: 'interventi', heading: "Non sai quale fa per te?", text: "Raccontami che attività hai: ti dico onestamente se ti basta WordPress o se conviene il su misura." },
     keywords: 'wordpress o sito su misura, sito custom, wordpress sicurezza, sito veloce',
     faq: [
       {
@@ -202,6 +220,7 @@ export const ARTICLES: Article[] = [
     dateModified: '2026-09-25',
     dateLabel: '24 giugno 2026',
     readingMin: 4,
+    cta: { service: 'vetrina', heading: "Hai i social ma non il sito?", text: "Vediamo insieme cosa ti serve davvero: spesso basta poco per fare la differenza." },
     keywords: 'sito o pagina facebook, sito web piccola attività, pagina facebook azienda',
     faq: [
       {
@@ -227,6 +246,7 @@ export const ARTICLES: Article[] = [
     dateModified: '2026-09-25',
     dateLabel: '24 giugno 2026',
     readingMin: 5,
+    cta: { service: 'google', heading: "Vuoi capire cosa conviene a te?", text: "Dimmi che attività hai e che budget immagini: ti indico la strada più sensata, senza farti spendere dove non serve." },
     keywords: 'farsi trovare su google, profilo google, google ads piccole attività, seo locale',
     faq: [
       {
@@ -252,6 +272,7 @@ export const ARTICLES: Article[] = [
     dateModified: '2026-11-30',
     dateLabel: '24 giugno 2026',
     readingMin: 4,
+    cta: { service: 'vetrina', heading: "Ti serve un sito vetrina?", text: "Raccontami la tua attività: ti dico se ti basta un sito WordPress essenziale o se conviene il su misura." },
     keywords: "sito vetrina, cos'è un sito vetrina, sito vetrina prezzo, sito per piccola attività",
     faq: [
       {
@@ -277,6 +298,7 @@ export const ARTICLES: Article[] = [
     dateModified: '2026-11-30',
     dateLabel: '16 settembre 2026',
     readingMin: 5,
+    cta: { service: 'prototipo', heading: "Hai già uno strumento fatto con l'AI?", text: "Raccontami cosa fa: ti dico se basta metterlo in sicurezza o se conviene renderlo uno strumento affidabile." },
     keywords:
       "sito web con ai, farsi un sito con l'intelligenza artificiale, creare sito con chatgpt, l'ai sostituisce i programmatori",
     faq: [
@@ -307,6 +329,7 @@ export const ARTICLES: Article[] = [
     dateModified: '2026-11-30',
     dateLabel: '16 settembre 2026',
     readingMin: 5,
+    cta: { service: 'interventi', heading: "Il tuo sito è da rifare?", text: "Mandami il link: ti dico con onestà se basta un ritocco o se conviene rifarlo, cosa mantenere e quanto costa. Senza impegno." },
     keywords: 'quando rifare il sito, sito web vecchio, rifare sito web, restyling sito',
     faq: [
       {

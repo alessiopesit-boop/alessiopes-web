@@ -8,10 +8,11 @@ import { isPlatformBrowser } from '@angular/common';
 const TRACK_ENDPOINT = 'https://ap-track.alessio-pes-it.workers.dev';
 
 /**
- * Tracking dei link di campagna, cookieless. Solo per i link personalizzati che invio
- * (es. alessiopes.it/?c=admirabilia): al caricamento manda un ping "chi ha aperto" all'Apps
- * Script, poi ripulisce l'URL dal parametro. Nessun cookie, nessuna profilazione: se manca
- * il parametro ?c non fa nulla. Gira solo lato browser, per non rompere il prerender.
+ * Tracking cookieless, verso il Cloudflare Worker che notifica su Telegram.
+ * - `init()`: link di campagna personalizzati (es. alessiopes.it/?c=admirabilia): al caricamento
+ *   manda un ping "chi ha aperto", poi ripulisce l'URL dal parametro. Se manca ?c non fa nulla.
+ * - `event()`: click su una CTA (es. WhatsApp), con pagina di provenienza e posizione.
+ * Nessun cookie, nessuna profilazione, nessun dato personale. Solo lato browser.
  */
 @Injectable({ providedIn: 'root' })
 export class TrackService {
@@ -44,6 +45,18 @@ export class TrackService {
       );
     } catch {
       /* ignore */
+    }
+  }
+
+  /** Ping di un evento (es. 'wa' = click WhatsApp) con pagina e posizione della CTA. */
+  event(name: string, source: string): void {
+    if (!this.isBrowser || !TRACK_ENDPOINT) return;
+    try {
+      const p = window.location.pathname.slice(0, 120);
+      new Image().src =
+        `${TRACK_ENDPOINT}?e=${encodeURIComponent(name)}&p=${encodeURIComponent(p)}&src=${encodeURIComponent(source.slice(0, 60))}&s=sito&t=${Date.now()}`;
+    } catch {
+      /* fire-and-forget */
     }
   }
 }
