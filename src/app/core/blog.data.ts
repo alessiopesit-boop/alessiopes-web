@@ -167,7 +167,7 @@ export const ARTICLES: Article[] = [
     slug: 'accessibilita-e-commerce-obbligo',
     title: 'Accessibilità e-commerce: obbligo e cosa fare',
     h1: 'Accessibilità del sito e-commerce: cosa chiede la legge e come metterti in regola',
-    dek: "Dal 28 giugno 2025 chi vende online ai consumatori deve avere un sito accessibile. Chi è obbligato, chi è esentato, cosa controllare per primo e perché un widget non basta.",
+    dek: "Dal 28 giugno 2025 molte aziende che vendono online ai consumatori devono avere un sito accessibile. Chi è obbligato, chi è esentato, cosa controllare per primo e perché un widget non basta.",
     description:
       'E-commerce accessibile: chi è obbligato dal D.Lgs. 82/2022, chi è esente, cosa controllare per primo e come adeguare il sito, senza widget inutili.',
     category: 'Guida · Normativa',
@@ -215,7 +215,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: 'Chi controlla e cosa rischio se non sono in regola?',
-        a: "La vigilanza sui servizi è affidata ad AgID, che esamina i reclami e può chiedere di correggere i problemi entro un termine; se non succede, può arrivare a far oscurare il servizio. Le sanzioni previste dall'art. 24 del D.Lgs. 82/2022 vanno da 5.000 a 40.000 euro, e da 2.500 a 30.000 euro per chi non adotta le misure correttive richieste. Per il tuo caso, un consulente legale.", // check-prezzi: mercato
+        a: "La vigilanza sui servizi è affidata ad AgID, che esamina i reclami e può chiedere di correggere i problemi entro un termine; se non succede, può arrivare a far oscurare il servizio. Per la maggior parte delle aziende le sanzioni previste dall'art. 24 del D.Lgs. 82/2022 vanno da 5.000 a 40.000 euro, e da 2.500 a 30.000 euro per chi non adotta le misure correttive richieste; per alcune aziende molto grandi vale una sanzione diversa, prevista dalla legge 4/2004. Per il tuo caso, un consulente legale.", // check-prezzi: mercato
       },
     ],
   },
