@@ -599,6 +599,10 @@ a.card { color: inherit; }
 .case-list { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
 .case-list b { color: var(--text); font-weight: 600; }
 .case-results .vs-line { margin-top: 18px; }
+.case-ads { margin-top: 18px; padding: 14px 16px; border: 1px solid color-mix(in oklch, var(--accent-2) 40%, var(--line)); border-radius: 12px;
+  background: color-mix(in oklch, var(--accent-2) 7%, transparent); color: var(--text); font-size: 15px; }
+.case-ads .mono { display: block; font-size: 12.5px; color: var(--accent-2); margin-bottom: 6px; }
+.case-ads b { color: var(--accent-2); }
 .case-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 18px; align-items: center; }
 .case-cta p { font-family: var(--mono); font-size: 17px; color: var(--text); }
 .case-cta .hero-cta { margin-top: 16px; }
