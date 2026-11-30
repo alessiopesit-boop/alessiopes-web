@@ -3,7 +3,7 @@
   <div class="wrap inner">
     <span class="kicker">Servizi e prezzi</span>
     <h1>La soluzione che ti conviene, <span class="brace">costi chiari</span>.</h1>
-    <p>Cinque soluzioni più la visibilità su Google. Tutto chiavi in mano: ti dico cosa è incluso, quanto resta a carico tuo ogni anno e quanto costa la manutenzione. I prezzi sono indicativi: il preventivo definitivo lo costruisco sul tuo caso. Quello che non cambia: ti consiglio la strada che ti conviene, su misura o sulla piattaforma che hai già, e me ne occupo io.</p>
+    <p>Si parte da una verifica o da un intervento su quello che hai già, poi siti e negozi online, fino al software su misura. Più la visibilità su Google. Tutto chiavi in mano: ti dico cosa è incluso, quanto resta a carico tuo ogni anno e quanto costa la manutenzione. I prezzi sono indicativi: il preventivo definitivo lo costruisco sul tuo caso. Quello che non cambia: ti consiglio la strada che ti conviene, su misura o sulla piattaforma che hai già, e me ne occupo io.</p>
     <div class="hero-cta" style="margin-top:28px;">
       <a routerLink="/preventivo" class="btn btn-primary">Calcola il tuo preventivo <span class="arrow">→</span></a>
     </div>
@@ -30,23 +30,160 @@
     </div>
   </section>
 
-  <!-- PREZZI -->
-  <section class="block tight" id="prezzi">
+  <!-- GRUPPO 1: PARTI DA QUI -->
+  <section class="block tight" id="parti-da-qui">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <h2 class="sec-title"><span class="num mono">01</span>Le soluzioni</h2>
-          <p class="sec-note" style="margin-top:10px;">// Dalla più semplice alla più completa.</p>
+          <h2 class="sec-title"><span class="num mono">01</span>Parti da qui</h2>
+          <p class="sec-note" style="margin-top:10px;">// Hai già qualcosa? Partiamo da quello, senza rifare tutto.</p>
         </div>
       </div>
       <div class="price-stack">
 
+        <!-- VERIFICA -->
+        <article class="price featured reveal" id="verifica">
+          <div>
+            <span class="ix mono">/01 · Verifica</span>
+            <h3>Verifica dei tuoi strumenti digitali e AI</h3>
+            <p class="case"><b>Chi ha costruito il tuo strumento, anche se è un'AI, non dovrebbe essere anche chi lo controlla.</b> Ti sei fatto il gestionale, le automazioni o l'assistente con l'AI e funzionano. Ma sai dove stanno i tuoi dati, cosa succede se il computer si rompe e cosa può fare l'assistente senza chiederti il permesso?</p>
+            <ul class="feat">
+              <li>Dove stanno i dati, e se il backup si può ripristinare davvero</li>
+              <li>Dati dei clienti e privacy: cosa passa a servizi esterni, informativa</li>
+              <li>Fatture: passano dallo SdI?</li>
+              <li>Permessi di assistenti e agenti AI, e rischio di prompt injection (istruzioni nascoste che li ingannano)</li>
+              <li>Report in parole semplici, con le priorità</li>
+              <li>Sistemazione delle cose urgenti, anche fuori dalla chat: account, backup fisico, PEC, DNS</li>
+            </ul>
+          </div>
+          <aside class="price-side">
+            <span class="label mono">Prezzo fisso</span>
+            <div class="price-amount">
+              <span class="now mono">190€</span>
+            </div>
+            <!-- Regime ORDINARIO? sostituisci la riga sotto con: prezzi + IVA 22% -->
+            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <ul class="cost-lines">
+              <li><span class="k">Consegna</span><span class="v">5 giorni lavorativi</span></li>
+              <li><span class="k">Sistemazioni urgenti</span><span class="v">fino a <b>1 ora inclusa</b></span></li>
+              <li><span class="k">Il resto</span><span class="v">con il pacchetto ore</span></li>
+              <li><span class="k">Canone</span><span class="v">nessuno</span></li>
+            </ul>
+            <p class="contact-fine mono" style="text-align:left;margin-top:14px;">La verifica non sostituisce un consulente legale o fiscale: ti dico cosa va sistemato e, quando serve, a chi rivolgerti.</p>
+            <a routerLink="/preventivo" [queryParams]="{ tipo: 'verifica' }" class="btn btn-primary" style="width:100%;justify-content:center;">Prenota la verifica <span class="arrow">→</span></a>
+          </aside>
+        </article>
+
+        <!-- PROTOTIPO AI -->
+        <article class="price reveal" id="prototipo">
+          <div>
+            <span class="ix mono">/02 · Prototipo AI</span>
+            <h3>Da prototipo AI a strumento affidabile</h3>
+            <p class="case"><b>Il tuo strumento fatto con l'AI funziona, ma ora lo usano in due, i dati crescono e hai paura di perderli.</b> Non serve buttarlo: partiamo da quello che hai e lo rendiamo uno strumento su cui puoi contare.</p>
+            <ul class="feat">
+              <li>Database vero al posto di fogli e file sparsi</li>
+              <li>Backup automatici</li>
+              <li>Accessi e ruoli per chi lo usa</li>
+              <li>Messa online sicura</li>
+              <li>Migrazione dei dati, senza perderne</li>
+            </ul>
+          </div>
+          <aside class="price-side">
+            <span class="label mono">Su misura</span>
+            <div class="price-amount">
+              <span class="from-lbl mono">da</span>
+              <span class="now mono">900€</span>
+            </div>
+            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <ul class="cost-lines">
+              <li><span class="k">Tuo, ogni anno</span><span class="v">server e servizi a tuo nome, in base all'uso</span></li>
+              <li><span class="k">Canone</span><span class="v">nessuno</span></li>
+              <li><span class="k">Tempi</span><span class="v">li definiamo insieme</span></li>
+            </ul>
+            <a routerLink="/preventivo" [queryParams]="{ tipo: 'prototipo' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Raccontami lo strumento <span class="arrow">→</span></a>
+          </aside>
+        </article>
+
+        <!-- INTERVENTI -->
+        <article class="price reveal" id="interventi">
+          <div>
+            <span class="ix mono">/03 · Interventi</span>
+            <h3>Interventi su un sito che hai già</h3>
+            <p class="case"><b>Hai già un sito su WordPress, WooCommerce, Shopify o su misura e non vuoi rifarlo.</b> Ti serve qualcuno che ci metta le mani quando serve, senza un canone fisso.</p>
+            <ul class="feat">
+              <li>Modifiche a testi, pagine e contenuti</li>
+              <li>Velocità</li>
+              <li>Sicurezza e aggiornamenti</li>
+              <li>Piccole funzioni nuove</li>
+            </ul>
+          </div>
+          <aside class="price-side">
+            <span class="label mono">A pacchetto</span>
+            <div class="price-amount">
+              <span class="now mono">150€</span>
+              <span class="from-lbl mono">3 ore</span>
+            </div>
+            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <ul class="cost-lines">
+              <li><span class="k">Ore non usate</span><span class="v">valide <b>6 mesi</b></span></li>
+              <li><span class="k">Canone</span><span class="v">nessuno</span></li>
+            </ul>
+            <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Prima di iniziare ti dico quante ore servono. Se rifare il sito ti conviene di più, te lo dico.</p>
+            <a routerLink="/preventivo" [queryParams]="{ tipo: 'interventi' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
+          </aside>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GRUPPO 2: SITI E NEGOZI -->
+  <section class="block tight" id="siti-e-negozi">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <h2 class="sec-title"><span class="num mono">02</span>Siti e negozi</h2>
+          <p class="sec-note" style="margin-top:10px;">// Dal più semplice al più completo, sulla tecnologia che ti conviene.</p>
+        </div>
+      </div>
+      <div class="price-stack">
+
+        <!-- WORDPRESS ESSENZIALE -->
+        <article class="price reveal" id="wordpress">
+          <div>
+            <span class="ix mono">/04 · Sito WordPress</span>
+            <h3>Sito WordPress essenziale</h3>
+            <p class="case"><b>Ti serve esserci online, con poche pagine e una spesa contenuta.</b> Un sito semplice e curato, che puoi aggiornare da solo dal pannello di WordPress.</p>
+            <ul class="feat">
+              <li>Fino a 5 pagine</li>
+              <li>Tema leggero e curato, perfetto da telefono</li>
+              <li>Pulsante chiamata e WhatsApp, modulo contatti</li>
+              <li>Online su un dominio tuo, con email professionale</li>
+              <li>Pochi plugin affidabili, scelti e configurati da me</li>
+            </ul>
+          </div>
+          <aside class="price-side">
+            <span class="label mono">Chiavi in mano</span>
+            <div class="price-amount">
+              <span class="from-lbl mono">da</span>
+              <span class="now mono">590€</span>
+            </div>
+            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <ul class="cost-lines">
+              <li><span class="k">Tuo, ogni anno</span><span class="v">hosting <b>~90€/anno</b>, a tuo nome</span></li>
+              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da 25€/mese</b></span></li>
+            </ul>
+            <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Rispetto al su misura costa meno e parte prima, ma va aggiornato con regolarità ed è meno flessibile se poi ti servono funzioni particolari. Hosting indicativo: dipende dal fornitore.</p>
+            <a routerLink="/preventivo" [queryParams]="{ tipo: 'wordpress' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
+          </aside>
+        </article>
+
         <!-- VETRINA -->
         <article class="price featured reveal" id="vetrina">
           <div>
-            <span class="ix mono">/01 · Sito vetrina</span>
+            <span class="ix mono">/05 · Sito vetrina su misura</span>
             <h3>Sito vetrina su misura</h3>
-            <p class="case"><b>Sei un professionista, un'attività o uno studio.</b> Le persone ti cercano su Google ma non ti trovano, o trovano solo la pagina Facebook. Ti serve un sito che dica chi sei, cosa fai e come contattarti, e che ti faccia sembrare professionale come sei davvero.</p>
+            <p class="case"><b>Sei un artigiano, un professionista o un'attività di zona.</b> Le persone ti cercano su Google ma non ti trovano, o trovano solo la pagina Facebook. Ti serve un sito che dica chi sei, cosa fai e come contattarti, veloce e fatto su misura per te.</p>
             <ul class="feat">
               <li>Fino a 5 pagine (Home, Servizi, Chi siamo, Galleria, Contatti)</li>
               <li>Disegnato su misura, perfetto da telefono e da computer</li>
@@ -61,7 +198,6 @@
               <span class="from-lbl mono">da</span>
               <span class="now mono">890€</span>
             </div>
-            <!-- Regime ORDINARIO? sostituisci la riga sotto con: prezzi + IVA 22% -->
             <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Tuo, dal 2° anno</span><span class="v">dominio + hosting <b>~90€/anno</b></span></li>
@@ -76,9 +212,9 @@
         <!-- GESTIONALE -->
         <article class="price reveal" id="gestionale">
           <div>
-            <span class="ix mono">/02 · Sito + portale di gestione</span>
+            <span class="ix mono">/06 · Sito + portale di gestione</span>
             <h3>Sito con area riservata</h3>
-            <p class="case"><b>Hai un B&amp;B, un ristorante, una palestra o un cinema.</b> Vuoi che i clienti prenotino online, e vuoi pubblicare novità, orari, menù o programmazione da solo, senza dover chiamare qualcuno ogni volta che cambia qualcosa. Ti serve un sito con un pannello dove gestisci tutto tu, collegabile ai sistemi che già usi.</p>
+            <p class="case"><b>Hai un B&amp;B, un ristorante, una palestra o un'attività con prenotazioni.</b> Vuoi che i clienti prenotino online, e vuoi pubblicare novità, orari, menù o programmazione da solo, senza dover chiamare qualcuno ogni volta che cambia qualcosa. Ti serve un sito con un pannello dove gestisci tutto tu, collegabile ai sistemi che già usi.</p>
             <ul class="feat">
               <li>Tutto quello del sito vetrina, più un'area riservata</li>
               <li>Pannello semplice per gestire prenotazioni o richieste</li>
@@ -105,12 +241,43 @@
           </aside>
         </article>
 
+        <!-- NEGOZIO SU PIATTAFORMA -->
+        <article class="price reveal" id="negozio">
+          <div>
+            <span class="ix mono">/07 · Negozio online</span>
+            <h3>Negozio su Shopify o WooCommerce</h3>
+            <p class="case"><b>Vuoi iniziare a vendere online senza spendere troppo.</b> Ti preparo il negozio sulla piattaforma più adatta a te e te lo consegno pronto per vendere.</p>
+            <ul class="feat">
+              <li>Configurazione del negozio</li>
+              <li>Tema adattato alla tua attività</li>
+              <li>Caricamento dei prodotti iniziali</li>
+              <li>Pagamenti</li>
+              <li>Spedizioni</li>
+            </ul>
+          </div>
+          <aside class="price-side">
+            <span class="label mono">Chiavi in mano</span>
+            <div class="price-amount">
+              <span class="from-lbl mono">da</span>
+              <span class="now mono">1.490€</span>
+            </div>
+            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <ul class="cost-lines">
+              <li><span class="k">Shopify</span><span class="v">abbonamento pagato da te a Shopify</span></li>
+              <li><span class="k">WooCommerce</span><span class="v">hosting <b>~120€/anno</b>, a tuo nome</span></li>
+              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da 39€/mese</b></span></li>
+            </ul>
+            <p class="contact-fine mono" style="text-align:left;margin-top:14px;">L'account è intestato a te. Abbonamento e hosting sono indicativi: dipendono dal piano e dal fornitore.</p>
+            <a routerLink="/preventivo" [queryParams]="{ tipo: 'negozio' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
+          </aside>
+        </article>
+
         <!-- ECOMMERCE -->
         <article class="price reveal" id="ecommerce">
           <div>
-            <span class="ix mono">/03 · Negozio online</span>
-            <h3>E-commerce su misura</h3>
-            <p class="case"><b>Hai un negozio, un brand o un'azienda che vende prodotti,</b> in zona o in tutta Italia. Vuoi un negozio online che regga i tuoi volumi e resti tuo, con i dati dei clienti a casa tua. Lo realizzo in due modi, a seconda di cosa hai già.</p>
+            <span class="ix mono">/08 · E-commerce per chi ha già volumi</span>
+            <h3>E-commerce headless o su misura completo</h3>
+            <p class="case"><b>Hai già volumi o esigenze particolari:</b> tanti prodotti, un gestionale da collegare, un modo di vendere che un negozio standard non gestisce bene. Ti serve un negozio online che regga e resti tuo, con i dati dei clienti a casa tua. Lo realizzo in due modi, a seconda di cosa hai già.</p>
             <ul class="feat">
               <li><span><b>Headless</b> - hai già Shopify, WooCommerce o PrestaShop? Tengo il tuo gestionale e rifaccio solo la vetrina: più veloce, moderna e su misura. Meno lavoro, meno spesa.</span></li>
               <li><span><b>Su misura completo</b> - parti da zero: catalogo, carrello, pagamenti e pannello tuoi, costruiti attorno a come vendi.</span></li>
@@ -138,11 +305,26 @@
           </aside>
         </article>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- GRUPPO 3: SOFTWARE SU MISURA -->
+  <section class="block tight" id="software-su-misura">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <h2 class="sec-title"><span class="num mono">03</span>Software su misura</h2>
+          <p class="sec-note" style="margin-top:10px;">// Per chi ha già volumi o un modo di lavorare tutto suo.</p>
+        </div>
+      </div>
+      <div class="price-stack">
+
         <!-- SOFTWARE / GESTIONALE -->
         <article class="price reveal" id="software">
           <div>
-            <span class="ix mono">/04 · Software e gestionali su misura</span>
-            <h3>Software o gestionale su misura</h3>
+            <span class="ix mono">/09 · Software e gestionali su misura</span>
+            <h3>Gestionale su misura</h3>
             <p class="case"><b>La tua attività gestisce il lavoro tra fogli Excel, email e telefonate, e il metodo non regge più la crescita.</b> Ti serve un gestionale costruito sul tuo processo: clienti, appuntamenti, magazzino, dati, tutto in un posto solo, accessibile da qualsiasi dispositivo e collegabile ai sistemi che già usi.</p>
             <ul class="feat">
               <li>Software gestionale web, accessibile da browser</li>
@@ -172,7 +354,7 @@
         <!-- APP MOBILE -->
         <article class="price reveal" id="app">
           <div>
-            <span class="ix mono">/05 · App mobile</span>
+            <span class="ix mono">/10 · App mobile</span>
             <h3>App mobile su misura</h3>
             <p class="case"><b>Hai un'idea per un'app: per i tuoi clienti, per fidelizzarli o per offrire un servizio nuovo.</b> Vuoi un'app vera, pubblicata sugli store e collegata a un server tuo, costruita attorno alla tua idea.</p>
             <ul class="feat">
@@ -216,8 +398,8 @@
             <p>Aggiornamenti, backup, sicurezza e piccole modifiche sono sempre un servizio facoltativo: decidi tu se e quando attivarlo. Nessun contratto capestro che ti obbliga a restare.</p>
           </div>
           <div class="why">
-            <span class="g mono">su misura</span>
-            <h3>Soluzioni su misura</h3>
+            <span class="g mono">base</span>
+            <h3>Prezzi di partenza</h3>
             <p>I prezzi qui sopra sono una base di partenza realistica per orientarti sul budget. Il preventivo definitivo lo concordiamo insieme prima di iniziare, gratis e senza impegno.</p>
           </div>
         </div>
@@ -230,7 +412,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <h2 class="sec-title"><span class="num mono">02</span>Farsi trovare su Google</h2>
+          <h2 class="sec-title"><span class="num mono">04</span>Farsi trovare su Google</h2>
           <p class="sec-note" style="margin-top:10px;">// Il sito è la base. Questo porta i clienti.</p>
         </div>
         <a routerLink="/google" class="btn btn-ghost">Come funziona <span class="arrow">→</span></a>
@@ -240,27 +422,29 @@
           <span class="ix mono">/01</span>
           <h3>Profilo Google + Maps</h3>
           <p>La scheda che appare a destra quando ti cercano: orari, foto, recensioni e indicazioni. La creo e la ottimizzo una volta; se vuoi la tengo poi aggiornata io (foto, post, risposte alle recensioni) con una gestione mensile.</p>
-          <div class="mkt-price"><span class="ot mono">150€</span><span class="lbl mono">creazione</span><span class="mo mono">+ da <b>99€</b>/mese gestione</span></div>
+          <div class="mkt-price"><span class="ot mono">150€</span><span class="lbl mono">creazione</span><span class="mo mono">+ da <b>49€</b>/mese gestione</span></div>
           <span class="lbl mono">gestione mensile facoltativa</span>
         </a>
         <a class="mkt-card" routerLink="/google" fragment="ads">
           <span class="ix mono">/02</span>
           <h3>Google Ads</h3>
           <p>I tuoi annunci in cima a Google quando qualcuno cerca esattamente quello che offri. Imposto le campagne, scelgo le parole giuste e le ottimizzo nel tempo.</p>
-          <div class="mkt-price"><span class="ot mono">250€</span><span class="lbl mono">setup</span><span class="mo mono">+ <b>350€</b>/mese gestione</span></div>
+          <div class="mkt-price"><span class="ot mono">250€</span><span class="lbl mono">setup</span><span class="mo mono">+ da <b>190€</b>/mese gestione</span></div>
+          <span class="lbl mono">190€ fino a 500€/mese di budget, da 350€ oltre</span>
         </a>
         <a class="mkt-card" routerLink="/google" fragment="lsa">
           <span class="ix mono">/03</span>
           <h3>Local Services Ads</h3>
           <p>Gli annunci "Garantito da Google" pensati per artigiani e servizi locali: compari in alto con recensioni e paghi solo per il contatto reale, non per il clic.</p>
-          <div class="mkt-price"><span class="ot mono">200€</span><span class="lbl mono">setup</span><span class="mo mono">+ <b>300€</b>/mese gestione</span></div>
+          <div class="mkt-price"><span class="ot mono">200€</span><span class="lbl mono">setup</span><span class="mo mono">+ da <b>49€</b>/mese gestione</span></div>
+          <span class="lbl mono">setup con supporto a verifiche e documenti</span>
         </a>
       </div>
       <div class="reveal" style="margin-top:26px;display:flex;flex-wrap:wrap;gap:18px;">
         <div class="why" style="flex:1 1 280px;">
           <span class="g mono">→ paghi a me</span>
           <h3>La gestione</h3>
-          <p>Il canone mensile indicato sopra: imposto le campagne, scelgo le parole giuste, ottimizzo nel tempo e ti mando i risultati. A cura di un profilo <a class="ulink" href="https://skillshop.credential.net/832c0bb9-e4a2-4f90-b543-880c00fd5658" target="_blank" rel="noopener">certificato Google Ads</a>.</p>
+          <p>Il canone mensile indicato sopra, che cresce col budget da seguire: imposto le campagne, scelgo le parole giuste, ottimizzo nel tempo e ti mando i risultati. A cura di un profilo <a class="ulink" href="https://skillshop.credential.net/832c0bb9-e4a2-4f90-b543-880c00fd5658" target="_blank" rel="noopener">certificato Google Ads</a>.</p>
         </div>
         <div class="why" style="flex:1 1 280px;">
           <span class="g mono" style="color:var(--accent-2);">→ paghi a Google</span>
@@ -277,7 +461,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <h2 class="sec-title"><span class="num mono">03</span>Le mie garanzie</h2>
+          <h2 class="sec-title"><span class="num mono">05</span>Le mie garanzie</h2>
           <p class="sec-note" style="margin-top:10px;">// Niente recensioni finte. Solo impegni veri.</p>
         </div>
       </div>
@@ -295,7 +479,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <h2 class="sec-title"><span class="num mono">04</span>Domande frequenti</h2>
+          <h2 class="sec-title"><span class="num mono">06</span>Domande frequenti</h2>
           <p class="sec-note" style="margin-top:10px;">// Le più richieste. Tutte le altre nella pagina FAQ.</p>
         </div>
         <a routerLink="/faq" class="btn btn-ghost">Tutte le domande <span class="arrow">→</span></a>
