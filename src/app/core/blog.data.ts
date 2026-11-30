@@ -17,6 +17,8 @@ export interface ArticleCta {
   /** Titolo e testo del box a metà articolo. */
   heading?: string;
   text?: string;
+  /** Box finale: servizio e testo propri (senza, il box finale usa `service` e il testo standard). */
+  end?: { service?: ServiceId; heading?: string; text?: string };
 }
 
 export interface FaqItem {
@@ -54,6 +56,42 @@ export interface Article {
 }
 
 export const ARTICLES: Article[] = [
+  {
+    slug: 'lavorare-sul-sito-con-ai-senza-rischi',
+    title: "WordPress o Shopify con l'AI, senza rischi",
+    h1: "Come lavoro sul tuo sito WordPress o Shopify con l'AI, senza rischi",
+    dek: "L'AI rende i lavori sul sito più veloci e meno costosi. Le regole che seguo perché il tuo sito, e i dati dei tuoi clienti, non diventino un esperimento.",
+    description:
+      "Come lavoro con l'AI sul tuo sito WordPress, WooCommerce o Shopify: copia di sicurezza, accessi minimi, niente azioni senza conferma e un controllo finale.",
+    category: 'Guida · Metodo',
+    crumb: "Il tuo sito e l'AI, senza rischi",
+    datePublished: '2026-11-30',
+    dateModified: '2026-11-30',
+    dateLabel: '30 novembre 2026',
+    readingMin: 6,
+    cta: {
+      service: 'interventi',
+      heading: 'Hai un sito WordPress, WooCommerce o Shopify da sistemare?',
+      text: 'Ci lavoro con questo metodo.',
+      end: { service: 'verifica', heading: "Ti sei fatto qualcosa da solo con l'AI?", text: 'Te lo verifico io, con le stesse regole.' },
+    },
+    keywords:
+      "modificare sito wordpress con ai, ai shopify sicurezza, dare accesso al sito a uno sviluppatore, prompt injection sito",
+    faq: [
+      {
+        q: 'Devo darti la password di amministratore del sito?',
+        a: 'No. Creiamo un accesso dedicato solo a me, con i permessi che servono per quel lavoro. Su WordPress è una password per le applicazioni, su Shopify un account collaboratore. A fine lavoro lo chiudo e ti dico quando.',
+      },
+      {
+        q: "Se l'AI sbaglia, il mio sito si rompe?",
+        a: 'Il sito online no: lavoro su una copia, non sul sito che usano i tuoi clienti. Prima di iniziare faccio una copia di sicurezza e controllo che si possa ripristinare. Le modifiche vanno online solo dopo il controllo finale.',
+      },
+      {
+        q: 'Vedi i dati dei miei clienti?',
+        a: "Solo se il lavoro lo richiede, e lo concordiamo prima per iscritto. Quando posso evito di vederli. Se devo accedervi, facciamo l'accordo previsto dalla legge sulla privacy; per il tuo caso specifico conviene sentire un consulente privacy.",
+      },
+    ],
+  },
   {
     slug: 'accessibilita-e-commerce-obbligo',
     title: "Accessibilità e-commerce: l'obbligo EAA",

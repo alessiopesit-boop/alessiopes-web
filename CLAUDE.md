@@ -133,6 +133,7 @@ Da rispettare sempre, per non rovinare la SEO e l'accessibilità:
 
 **Come funziona**:
 - Registro unico in `core/blog.data.ts` (`ARTICLES`): slug, title, h1, dek, description, categoria, date, FAQ, ecc. Alimenta indice, rotte, "correlate", JSON-LD e sitemap.
+- CTA: `cta` nel registro guida il box a metà (servizio, titolo, testo); `cta.end` (facoltativo) dà al box finale servizio e testo propri, altrimenti testo standard e stesso servizio.
 - `shared/article/` (`<app-article slug="...">`): layout condiviso (header, **indice/TOC auto**, **tempo di lettura** e **barra di lettura** lato browser, box autore, correlate, CTA). Ogni articolo proietta dentro la `.prose` **solo i blocchi che gli servono** (vedi [[blog-template]]): `lead`, `takeaways`, `callout tip|warn|note`, `art-table`, `pullquote`, `art-steps`, `faq art-faq`. **Niente `inline-cta` a mano**: le CTA le mette il layout (vedi sotto). Stili in `styles.css` (sezione BLOG / GUIDE). I numeri delle sezioni (`h2 > .num`) seguono la convenzione home (vedi "Numeri e indici"): su mobile grandi quanto il titolo, sulla prima riga. Su mobile l'indice "In questa guida" diventa un box in cima e tra le sezioni compaiono separatori hairline come nel resto del sito.
 - SEO articolo: il `SeoService` legge `data.article` dalla rotta e genera og:type=article, `article:*` e il JSON-LD `Article`+`BreadcrumbList`(+`FAQPage`). Le FAQ visibili devono combaciare 1:1 con quelle nel registro.
 
@@ -149,6 +150,8 @@ Da rispettare sempre, per non rovinare la SEO e l'accessibilità:
 - **Un solo punto**: `ContactService` (`core/contact.service.ts`) ha il numero (`WHATSAPP`), `waHref(text)` (codifica con `encodeURIComponent`, accenti e « » compresi) e i messaggi `waMsg`: articoli "ho letto l'articolo «titolo»…", servizi "mi interessa: <nome>…", altre pagine "ho visto il tuo sito (pagina: <data.pageName>)…". Mai scrivere link `wa.me` a mano.
 - `<app-wa-cta>`: `variant="box"` (articoli) o `"btn"`; `service="<id>"` prende il nome da `SERVICES`; `source` = posizione per il tracking. Nelle card di `/servizi` e `/google` c'è sotto il bottone principale; per verifica, prototipo e interventi è il bottone principale. FAB, footer, contatti e box autore usano il contesto della pagina (`ContactService.pageMsg`). Il preventivo tiene il suo messaggio col riepilogo del configuratore e accetta `?tipo=<id>` e `?google=profilo|ads|lsa` per preselezionare le voci. Ogni rotta non-articolo ha `data.pageName`.
 - **Tracking**: ogni click manda un ping cookieless (`TrackService.event('wa', source)` -> `?e=wa&p=<pagina>&src=<posizione>`) al Worker `ap-track`, che notifica su Telegram. Codice v2 del Worker e istruzioni nella guida privata `A:\dev\_business\tracking-cloudflare-worker.md`. Dichiarato in `/privacy` (sezione 3). Cloudflare Web Analytics non supporta eventi.
+
+**Regole interne per lavorare sui siti dei clienti con Claude Code**: `A:\dev\_business\regole-lavoro-siti-clienti.md` (fuori dal repo, che è pubblico; l'articolo `lavorare-sul-sito-con-ai-senza-rischi` non deve promettere nulla che quel file non preveda).
 
 ## Posizionamento e tono (copy)
 

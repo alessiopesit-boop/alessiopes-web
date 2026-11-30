@@ -11,6 +11,7 @@ const COSTO_ECOMMERCE = ARTICLE_BY_SLUG['quanto-costa-un-ecommerce'];
 const AI_SITO = ARTICLE_BY_SLUG['ai-per-fare-un-sito-web'];
 const RIFARE_SITO = ARTICLE_BY_SLUG['quando-rifare-il-sito-web'];
 const ACCESSIBILITA = ARTICLE_BY_SLUG['accessibilita-e-commerce-obbligo'];
+const AI_SENZA_RISCHI = ARTICLE_BY_SLUG['lavorare-sul-sito-con-ai-senza-rischi'];
 
 export const routes: Routes = [
   {
@@ -132,6 +133,15 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/blog/quando-rifare-il-sito-web/quando-rifare-il-sito-web').then(
         (m) => m.QuandoRifareIlSito,
+      ),
+  },
+  {
+    path: 'blog/lavorare-sul-sito-con-ai-senza-rischi',
+    title: AI_SENZA_RISCHI.title + ' · Alessio Pes',
+    data: { description: AI_SENZA_RISCHI.description, article: AI_SENZA_RISCHI },
+    loadComponent: () =>
+      import('./pages/blog/lavorare-sul-sito-con-ai-senza-rischi/lavorare-sul-sito-con-ai-senza-rischi').then(
+        (m) => m.LavorareSulSitoConAi,
       ),
   },
   {
