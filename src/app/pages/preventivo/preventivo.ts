@@ -2,6 +2,7 @@ import { Component, afterNextRender, computed, inject, signal } from '@angular/c
 import { ActivatedRoute } from '@angular/router';
 import { RevealDirective } from '../../core/reveal.directive';
 import { ContactService, waHref } from '../../core/contact.service';
+import { ADDON, GOOGLE_ADS_OLTRE, P, PAGINE, eur, prezzoLabel, type PrezzoId } from '../../core/prezzi';
 
 // Email usata dal configuratore (il numero WhatsApp sta in ContactService).
 const EMAIL = 'ciao@alessiopes.it';
@@ -29,6 +30,8 @@ interface TypeOpt {
   px: string;
   /** Costo annuo indicativo di terzi (hosting/server a nome del cliente). 0 = vedi annualNote. */
   annual: number;
+  /** true = "da ~X€/anno" (varia col traffico). */
+  annualDa?: boolean;
   annualLabel?: string;
   /** Testo ricorrente al posto della cifra (es. abbonamento Shopify, server "in base all'uso"). */
   annualNote?: string;
@@ -36,7 +39,7 @@ interface TypeOpt {
   maint: number;
   /** Sito o negozio: mostra pagine e funzioni extra. */
   site?: boolean;
-  /** Fino a 5 pagine incluse, +90€ per pagina oltre. */
+  /** Pagine incluse e prezzo di ogni pagina in più: PAGINE in core/prezzi.ts. */
   pages?: boolean;
 }
 interface AddonOpt {
@@ -70,18 +73,23 @@ interface SimpleOpt {
   templateUrl: './preventivo.html',
 })
 export class Preventivo {
+  // Prezzi, canoni e costi annui: unica fonte in core/prezzi.ts. Qui solo etichette e comportamento.
   readonly types: TypeOpt[] = [
-    { val: 'verifica', group: 'Parti da qui', base: 190, label: 'Verifica strumenti digitali e AI', short: 'Verifica strumenti e AI', px: '190€', annual: 0, maint: 0 },
-    { val: 'prototipo', group: 'Parti da qui', base: 900, label: 'Da prototipo AI a strumento affidabile', short: 'Prototipo AI', px: 'da 900€', annual: 0, annualNote: "server e servizi a tuo nome, in base all'uso", maint: 0 },
-    { val: 'interventi', group: 'Parti da qui', base: 150, label: 'Interventi su un sito che hai già', short: 'Interventi sul tuo sito', px: '150€ · 3 ore', annual: 0, maint: 0 },
-    { val: 'wordpress', group: 'Siti e negozi', base: 590, label: 'Sito WordPress essenziale', short: 'Sito WordPress', px: 'da 590€', annual: 90, annualLabel: 'hosting', maint: 25, site: true },
-    { val: 'vetrina', group: 'Siti e negozi', base: 890, label: 'Sito vetrina su misura', short: 'Sito vetrina su misura', px: 'da 890€', annual: 90, annualLabel: 'dominio + hosting', maint: 15, site: true, pages: true },
-    { val: 'gestione', group: 'Siti e negozi', base: 2400, label: 'Sito con area riservata', short: 'Sito con area riservata', px: 'da 2.400€', annual: 180, annualLabel: 'server + hosting', maint: 39, site: true },
-    { val: 'negozio', group: 'Siti e negozi', base: 1490, label: 'Negozio su Shopify o WooCommerce', short: 'Negozio Shopify / Woo', px: 'da 1.490€', annual: 0, annualNote: 'abbonamento Shopify (lo paghi tu a Shopify) oppure hosting WooCommerce <b>~120€/anno</b> a tuo nome', maint: 39, site: true },
-    { val: 'ecommerce', group: 'Siti e negozi', base: 2900, label: 'E-commerce headless (sul tuo gestionale)', short: 'E-commerce headless', px: 'da 2.900€', annual: 240, annualLabel: 'server + hosting', maint: 49, site: true },
-    { val: 'ecommerce-completo', group: 'Siti e negozi', base: 3900, label: 'E-commerce su misura completo', short: 'E-commerce su misura', px: 'da 3.900€', annual: 240, annualLabel: 'server + hosting', maint: 49, site: true },
-    { val: 'software', group: 'Software su misura', base: 4900, label: 'Gestionale su misura', short: 'Gestionale', px: 'da 4.900€', annual: 240, annualLabel: 'server + servizi', maint: 79 },
-    { val: 'app', group: 'Software su misura', base: 6900, label: 'App mobile su misura', short: 'App mobile', px: 'da 6.900€', annual: 240, annualLabel: 'server + servizi', maint: 99 },
+    t('verifica', 'verifica', 'Verifica strumenti digitali e AI', 'Verifica strumenti e AI'),
+    t('prototipo', 'prototipo', 'Da prototipo AI a strumento affidabile', 'Prototipo AI', { annualNote: "server e servizi a tuo nome, in base all'uso" }),
+    t('interventi', 'interventi', 'Interventi su un sito che hai già', 'Interventi sul tuo sito', { px: eur(P.interventi.prezzo) + ' · 3 ore' }),
+    t('wordpress', 'wordpress', 'Sito WordPress essenziale', 'Sito WordPress', { site: true }),
+    t('vetrina', 'vetrina', 'Sito vetrina su misura', 'Sito vetrina su misura', { site: true, pages: true }),
+    t('gestione', 'gestionale', 'Sito con area riservata', 'Sito con area riservata', { site: true }),
+    t('negozio', 'negozio', 'Negozio su Shopify o WooCommerce', 'Negozio Shopify / Woo', {
+      site: true,
+      annual: 0,
+      annualNote: 'abbonamento Shopify (lo paghi tu a Shopify) oppure hosting WooCommerce <b>~' + eur(P.negozio.costoAnnuo!.importo) + '/anno</b> a tuo nome',
+    }),
+    t('ecommerce', 'ecommerce', 'E-commerce headless (sul tuo gestionale)', 'E-commerce headless', { site: true }),
+    t('ecommerce-completo', 'ecommerce-completo', 'E-commerce su misura completo', 'E-commerce su misura', { site: true }),
+    t('software', 'software', 'Gestionale su misura', 'Gestionale'),
+    t('app', 'app', 'App mobile su misura', 'App mobile'),
   ];
   /** Tipi raggruppati come nel listino, per i bottoni della domanda 01. */
   readonly typeGroups = [...new Set(this.types.map((t) => t.group))].map((g) => ({
@@ -89,34 +97,18 @@ export class Preventivo {
     items: this.types.map((t, i) => ({ t, i })).filter((x) => x.t.group === g),
   }));
   private static readonly DEFAULT_TYPE = 4; // sito vetrina su misura
-  readonly addons: AddonOpt[] = [
-    { val: 'Prenotazioni online', price: 400, short: 'Prenotazioni online', px: '+400€' },
-    { val: 'Area riservata / login', price: 500, short: 'Area riservata', px: '+500€' },
-    { val: 'Blog / news gestibili', price: 250, short: 'Blog / news', px: '+250€' },
-    { val: 'Newsletter / raccolta contatti', price: 200, short: 'Newsletter', px: '+200€' },
-    { val: 'Galleria foto avanzata', price: 150, short: 'Galleria foto', px: '+150€' },
-    { val: 'Chat WhatsApp integrata', price: 120, short: 'Chat WhatsApp', px: '+120€' },
-    { val: 'Sito multilingua', price: 300, short: 'Multilingua', px: '+300€' },
-  ];
+  readonly addons: AddonOpt[] = ADDON.map((a) => ({ val: a.nome, price: a.prezzo, short: a.breve, px: '+' + eur(a.prezzo) }));
   readonly googleOpts: GoogleOpt[] = [
     { setup: 0, mo: 0, label: 'No, per ora solo il sito', short: 'No, per ora', px: '' },
-    { setup: 150, mo: 49, label: 'Profilo Google + Maps', short: 'Profilo Google', px: '+150€ · da 49€/mese' },
-    {
-      setup: 250,
-      mo: 190,
-      label: 'Google Ads',
-      short: 'Google Ads',
-      px: '+250€ · da 190€/mese',
-      budget: '~300-500€/mese a Google (≈10-15€/giorno), lo decidi tu. Gestione 190€/mese fino a 500€ di budget, oltre da 350€/mese',
-    },
-    {
-      setup: 200,
-      mo: 49,
-      label: 'Local Services Ads',
-      short: 'Local Services Ads',
-      px: '+200€ · da 49€/mese',
-      budget: 'paghi per contatto ~15-30€ (molti con tetto ~300€/mese)',
-    },
+    g('google-profilo', 'Profilo Google + Maps', 'Profilo Google'),
+    g(
+      'google-ads',
+      'Google Ads',
+      'Google Ads',
+      // Budget: cifra di mercato, pagata dal cliente a Google.
+      '~300-500€/mese a Google (≈10-15€/giorno), lo decidi tu. Gestione ' + eur(P['google-ads'].canone) + '/mese fino a ' + eur(GOOGLE_ADS_OLTRE.sogliaBudget) + ' di budget, oltre da ' + eur(GOOGLE_ADS_OLTRE.canone) + '/mese',
+    ),
+    g('google-lsa', 'Local Services Ads', 'Local Services Ads', 'paghi per contatto ~15-30€ (molti con tetto ~300€/mese)'),
   ];
   readonly maintOpts: MaintOpt[] = [
     { maint: false, label: 'No, interventi a pacchetto', short: 'No, a pacchetto' },
@@ -198,7 +190,7 @@ export class Preventivo {
     return n + (n === 1 ? ' pagina' : ' pagine');
   });
   private readonly pageExtra = computed(() =>
-    this.hasPages() ? Math.max(0, this.pages() - 5) * 90 : 0,
+    this.hasPages() ? Math.max(0, this.pages() - PAGINE.incluse) * PAGINE.extra : 0,
   );
   private readonly addonTotal = computed(() =>
     this.isSite() ? [...this.addonSel()].reduce((sum, i) => sum + this.addons[i].price, 0) : 0,
@@ -238,7 +230,7 @@ export class Preventivo {
     // Costi di terzi indicativi, a nome del cliente e pagati direttamente al fornitore:
     // il primo anno e' incluso solo per il sito vetrina su misura.
     if (t.annual) {
-      const prefix = t.val === 'vetrina' || t.val === 'wordpress' ? '~' : 'da ~';
+      const prefix = t.annualDa ? 'da ~' : '~';
       const suffix = prefix === '~' ? '' : ' · varia col traffico';
       parts.push(
         (this.isVetrina() ? 'Dal 2° anno: <b>' : 'Ogni anno: <b>') + prefix + this.fmt(t.annual) + '€/anno</b> di ' + t.annualLabel + suffix + ' (a tuo nome, indicativo: dipende dal fornitore).',
@@ -359,4 +351,27 @@ export class Preventivo {
   private round10(n: number): number {
     return Math.round(n / 10) * 10;
   }
+}
+
+/** Voce del configuratore dal listino (core/prezzi.ts): prezzo, canone e costo annuo vengono da lì. */
+function t(val: TypeVal, id: PrezzoId, label: string, short: string, extra: Partial<TypeOpt> = {}): TypeOpt {
+  const p = P[id];
+  return {
+    val,
+    group: p.gruppo,
+    base: p.prezzo,
+    label,
+    short,
+    px: prezzoLabel(p),
+    annual: p.costoAnnuo?.importo ?? 0,
+    annualDa: p.costoAnnuo?.da,
+    annualLabel: p.costoAnnuo?.voce,
+    maint: p.canone,
+    ...extra,
+  };
+}
+/** Opzione Google dal listino: setup una tantum + gestione mensile. */
+function g(id: PrezzoId, label: string, short: string, budget?: string): GoogleOpt {
+  const p = P[id];
+  return { setup: p.prezzo, mo: p.canone, label, short, px: '+' + eur(p.prezzo) + ' · da ' + eur(p.canone) + '/mese', budget };
 }

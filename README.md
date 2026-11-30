@@ -32,6 +32,7 @@ Online su **[alessiopes.it](https://alessiopes.it)**. Realizzato in **Angular** 
 npm install
 npm start        # dev server su http://localhost:4200
 npm run build    # build di produzione + prerender in dist/alessiopes-web/browser
+npm run check-prezzi  # cifre in euro fuori dal listino (prezzi in src/app/core/prezzi.ts)
 ```
 
 ## Deploy

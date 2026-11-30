@@ -66,12 +66,12 @@
           <aside class="price-side">
             <span class="label mono">A me · creazione</span>
             <div class="price-amount">
-              <span class="now mono">150€</span>
+              <span class="now mono">{{ eur(P['google-profilo'].prezzo) }}</span>
               <span class="from-lbl mono">creazione</span>
             </div>
-            <div class="mono" style="font-size:13px;color:var(--accent);margin-top:6px;">+ da 49€/mese di gestione (facoltativa)</div>
+            <div class="mono" style="font-size:13px;color:var(--accent);margin-top:6px;">+ da {{ eur(P['google-profilo'].canone) }}/mese di gestione (facoltativa)</div>
             <ul class="cost-lines">
-              <li><span class="k">Gestione mensile</span><span class="v">facoltativa · <b>da 49€/mese</b></span></li>
+              <li><span class="k">Gestione mensile</span><span class="v">facoltativa · <b>da {{ eur(P['google-profilo'].canone) }}/mese</b></span></li>
               <li><span class="k">Budget a Google</span><span class="v">non serve · è gratis</span></li>
               <li><span class="k">Quando conviene</span><span class="v">sempre, a tutti</span></li>
             </ul>
@@ -97,12 +97,12 @@
           <aside class="price-side">
             <span class="label mono">A me · gestione</span>
             <div class="price-amount">
-              <span class="now mono">250€</span>
+              <span class="now mono">{{ eur(P['google-ads'].prezzo) }}</span>
               <span class="from-lbl mono">setup</span>
             </div>
-            <div class="mono" style="font-size:13px;color:var(--accent);margin-top:6px;">+ da 190€/mese di gestione</div>
+            <div class="mono" style="font-size:13px;color:var(--accent);margin-top:6px;">+ da {{ eur(P['google-ads'].canone) }}/mese di gestione</div>
             <ul class="cost-lines">
-              <li><span class="k">Gestione</span><span class="v"><b>190€/mese</b> fino a 500€/mese di budget, <b>da 350€/mese</b> oltre</span></li>
+              <li><span class="k">Gestione</span><span class="v"><b>{{ eur(P['google-ads'].canone) }}/mese</b> fino a {{ eur(ADS.sogliaBudget) }}/mese di budget, <b>da {{ eur(ADS.canone) }}/mese</b> oltre</span></li>
               <li><span class="k">Budget a Google</span><span class="v"><b>~300-500€/mese</b> · lo decidi tu</span></li>
               <li><span class="k">In pratica</span><span class="v">≈ 10-15€ al giorno</span></li>
               <li><span class="k">Quando conviene</span><span class="v">per clienti subito</span></li>
@@ -129,10 +129,10 @@
           <aside class="price-side">
             <span class="label mono">A me · gestione</span>
             <div class="price-amount">
-              <span class="now mono">200€</span>
+              <span class="now mono">{{ eur(P['google-lsa'].prezzo) }}</span>
               <span class="from-lbl mono">setup</span>
             </div>
-            <div class="mono" style="font-size:13px;color:var(--accent);margin-top:6px;">+ da 49€/mese di gestione</div>
+            <div class="mono" style="font-size:13px;color:var(--accent);margin-top:6px;">+ da {{ eur(P['google-lsa'].canone) }}/mese di gestione</div>
             <ul class="cost-lines">
               <li><span class="k">Setup</span><span class="v">include il supporto a verifiche e documenti richiesti da Google</span></li>
               <li><span class="k">Budget a Google</span><span class="v"><b>~15-30€</b> a contatto</span></li>
