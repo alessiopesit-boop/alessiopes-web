@@ -84,7 +84,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: "Se l'AI sbaglia, il mio sito si rompe?",
-        a: 'No, perché lavoro su una copia e non sul sito online. Prima di iniziare faccio una copia di sicurezza e controllo che si possa ripristinare. Le modifiche vanno online solo dopo il controllo finale.',
+        a: 'Il sito online no: lavoro su una copia, non sul sito che usano i tuoi clienti. Prima di iniziare faccio una copia di sicurezza e controllo che si possa ripristinare. Le modifiche vanno online solo dopo il controllo finale.',
       },
       {
         q: 'Vedi i dati dei miei clienti?',
