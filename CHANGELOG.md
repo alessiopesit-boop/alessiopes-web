@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.15.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.14.1...v1.15.0) (2026-11-30)
+
+
+### Features
+
+* **blog:** guida con le 10 domande su uno strumento fatto con l'AI ([#105](https://github.com/alessiopesit-boop/alessiopes-web/issues/105)) ([cf748bb](https://github.com/alessiopesit-boop/alessiopes-web/commit/cf748bb4302e0e82ce54adbf59495ef9ffb5ceda))
+* **blog:** guida su quando il sito fai-da-te basta e quando no ([#107](https://github.com/alessiopesit-boop/alessiopes-web/issues/107)) ([9fcd684](https://github.com/alessiopesit-boop/alessiopes-web/commit/9fcd684b6c974530417d0ceb5960e7c85d52a8f1))
+
+
+### Bug Fixes
+
+* **blog:** precisazioni nella guida sulle 10 domande ([#108](https://github.com/alessiopesit-boop/alessiopes-web/issues/108)) ([9fad72e](https://github.com/alessiopesit-boop/alessiopes-web/commit/9fad72eaf7d79dcf2939064bb995d9512389d7a8))
+* **servizi:** la verifica copre anche password, automazioni e avvisi ([#109](https://github.com/alessiopesit-boop/alessiopes-web/issues/109)) ([43b6947](https://github.com/alessiopesit-boop/alessiopes-web/commit/43b69474869d1dccd1c2a772f71ddc0d821493aa))
+
 ## [1.14.1](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.14.0...v1.14.1) (2026-11-30)
 
 
