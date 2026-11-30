@@ -107,22 +107,22 @@
       <div class="sec-head reveal">
         <div>
           <h2 class="sec-title"><span class="num mono">03</span>Lavori recenti</h2>
-          <p class="sec-note" style="margin-top:10px;">// Un lavoro per un cliente e due progetti miei.</p>
+          <p class="sec-note" style="margin-top:10px;">// Un caso studio con un cliente vero e due progetti personali.</p>
         </div>
         <a routerLink="/progetti" class="btn btn-ghost">Tutti i progetti <span class="arrow">→</span></a>
       </div>
 
       <div class="proj-grid reveal">
-        <a class="card" href="https://generalservices2013.it" target="_blank" rel="noopener">
+        <a class="card" routerLink="/progetti" fragment="general-services-2013">
           <div class="card-media">
             <div class="media-status"><span class="status live"><span class="led"></span>Online</span></div>
             <img src="/projects/general-services-2013.webp" width="1000" height="625" loading="lazy" alt="Schermata del sito vetrina di General Services 2013, termoidraulico." />
           </div>
           <div class="card-content">
-            <div class="card-top"><span class="card-idx mono">/01</span><span class="ptype">Sito vetrina · cliente</span></div>
+            <div class="card-top"><span class="card-idx mono">/01</span><span class="ptype">Caso studio · cliente</span></div>
             <h3>General Services 2013</h3>
-            <p>Sito vetrina per un termoidraulico, in Angular: servizi, zona servita e contatti, ottimizzato per la ricerca locale.</p>
-            <span class="card-link ext mono">Visita il sito <span class="arrow">↗</span></span>
+            <p>Sito vetrina e Google Ads per un termoidraulico: oggi ha lavoro tutti i giorni e ha assunto un dipendente in più (riferito dal titolare).</p>
+            <span class="card-link mono">Leggi il caso studio <span class="arrow">→</span></span>
           </div>
         </a>
 
@@ -132,9 +132,9 @@
             <img src="/projects/krating-daeng.webp" width="1000" height="625" loading="lazy" alt="Schermata dell'e-commerce Suea Fai." />
           </div>
           <div class="card-content">
-            <div class="card-top"><span class="card-idx mono">/02</span><span class="ptype">E-commerce demo</span></div>
+            <div class="card-top"><span class="card-idx mono">/02</span><span class="ptype">Progetto personale · demo</span></div>
             <h3>Suea Fai · e-commerce</h3>
-            <p>E-commerce single-page in Angular per un brand di tonico energetico: catalogo, carrello e checkout simulato, bilingue.</p>
+            <p>E-commerce single-page in Angular per un brand (fittizio) di tonico energetico: catalogo, carrello e checkout simulato, bilingue.</p>
             <span class="card-link ext mono">Visita la demo <span class="arrow">↗</span></span>
           </div>
         </a>
@@ -145,7 +145,7 @@
             <img src="/projects/guess-the-char.webp" width="1000" height="625" loading="lazy" alt="Schermata della web app Guess the Char." />
           </div>
           <div class="card-content">
-            <div class="card-top"><span class="card-idx mono">/03</span><span class="ptype">Web app · PWA</span></div>
+            <div class="card-top"><span class="card-idx mono">/03</span><span class="ptype">Progetto personale · web app</span></div>
             <h3>Guess the Char</h3>
             <p>Quiz per riconoscere le scritture del mondo: quattro modalità, classifiche e sfide. Web app installabile, in Angular.</p>
             <span class="card-link ext mono">Apri la web app <span class="arrow">↗</span></span>
@@ -193,7 +193,7 @@
         <div class="review">
           <div class="stars" aria-label="5 stelle">★★★★★</div>
           <p class="quote">«Ottimo il livello e la professionalità. Si è subito notato la differenza con quanto avevo prima, devo dire pienamente soddisfatto.»</p>
-          <div class="who"><span class="av mono">G</span><div><div class="nm">Gavino Masala</div><div class="ac mono">Titolare, <a routerLink="/progetti">General Services 2013</a></div></div></div>
+          <div class="who"><span class="av mono">G</span><div><div class="nm">Gavino Masala</div><div class="ac mono">Titolare, <a routerLink="/progetti" fragment="general-services-2013">General Services 2013</a></div></div></div>
           <a class="gbadge mono" href="https://it.trustpilot.com/reviews/6a5dd418fcf7dfab3d1553dd" target="_blank" rel="noopener"><span class="tg">★</span> Recensione verificata su Trustpilot →</a>
         </div>
       </div>
