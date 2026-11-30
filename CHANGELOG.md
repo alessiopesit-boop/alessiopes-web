@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.13.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.12.0...v1.13.0) (2026-11-30)
+
+
+### Features
+
+* **posizionamento:** da "senza WordPress" a "quello che ti conviene" ([#88](https://github.com/alessiopesit-boop/alessiopes-web/issues/88)) ([cd95582](https://github.com/alessiopesit-boop/alessiopes-web/commit/cd95582c6a260f9335444c97f68fc89d286bafb1))
+* **progetti:** caso studio General Services 2013 ([#91](https://github.com/alessiopesit-boop/alessiopes-web/issues/91)) ([bfce283](https://github.com/alessiopesit-boop/alessiopes-web/commit/bfce28320e632e60b7f5442b348243c596f84284))
+* **progetti:** dati Google Ads verificati nel caso studio ([#95](https://github.com/alessiopesit-boop/alessiopes-web/issues/95)) ([b4716eb](https://github.com/alessiopesit-boop/alessiopes-web/commit/b4716ebbe98577d05114c4aa801d8fa01b2e4be3))
+* **servizi:** listino in tre gruppi con nuove offerte d'ingresso ([#89](https://github.com/alessiopesit-boop/alessiopes-web/issues/89)) ([4a94e6b](https://github.com/alessiopesit-boop/alessiopes-web/commit/4a94e6b5781dac8bd70ac9b1d0b7411238ca02d5))
+* **whatsapp:** CTA WhatsApp unica e tracciata in tutto il sito ([#90](https://github.com/alessiopesit-boop/alessiopes-web/issues/90)) ([0a83d01](https://github.com/alessiopesit-boop/alessiopes-web/commit/0a83d0192c747f45e102e1e9d49a7e3f333ab1ab))
+
+
+### Bug Fixes
+
+* **copy:** correzioni dalla verifica finale ([#93](https://github.com/alessiopesit-boop/alessiopes-web/issues/93)) ([cd382bb](https://github.com/alessiopesit-boop/alessiopes-web/commit/cd382bbc0ee3db7f75942d1732a331e80cd73931))
+* **progetti:** date corrette nel caso studio ([#97](https://github.com/alessiopesit-boop/alessiopes-web/issues/97)) ([411fd6b](https://github.com/alessiopesit-boop/alessiopes-web/commit/411fd6bbcdae2eca541350e19a9064f508fe35c5))
+* **promo:** rimuove la promo di lancio scaduta ([#86](https://github.com/alessiopesit-boop/alessiopes-web/issues/86)) ([9678bd5](https://github.com/alessiopesit-boop/alessiopes-web/commit/9678bd54270e4cc650bca3df47ee91cf0b3185fe))
+* **proprieta:** alla consegna il cliente riceve codice, dominio, contenuti e dati ([#87](https://github.com/alessiopesit-boop/alessiopes-web/issues/87)) ([6a6919f](https://github.com/alessiopesit-boop/alessiopes-web/commit/6a6919fe6807eec6f3fa9afe1b5085c0c1b03bbd))
+
 ## [1.12.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.11.0...v1.12.0) (2026-10-30)
 
 
