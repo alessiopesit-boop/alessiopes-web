@@ -16,16 +16,30 @@
 
           <div class="cfg-group">
             <div class="cfg-q mono"><span class="qn">01</span> Cosa ti serve?</div>
-            <div class="cfg-opts">
-              @for (t of types; track t.val; let i = $index) {
-                <button type="button" class="cfg-opt" [class.on]="typeIdx() === i" (click)="selectType(i)">{{ t.short }}<span class="px">{{ t.px }}</span></button>
-              }
-            </div>
+            @for (g of typeGroups; track g.name) {
+              <div class="cfg-sub mono">{{ g.name }}</div>
+              <div class="cfg-opts">
+                @for (x of g.items; track x.t.val) {
+                  <button type="button" class="cfg-opt" [class.on]="typeIdx() === x.i" (click)="selectType(x.i)">{{ x.t.short }}<span class="px">{{ x.t.px }}</span></button>
+                }
+              </div>
+            }
           </div>
 
-          @if (isVetrina()) {
+          @if (isPacks()) {
             <div class="cfg-group">
-              <div class="cfg-q mono"><span class="qn">02</span> Quante pagine, all'incirca?</div>
+              <div class="cfg-q mono"><span class="qn">{{ qn().qty }}</span> Quanti pacchetti da 3 ore?</div>
+              <div class="cfg-slider">
+                <input type="range" min="1" max="4" step="1" aria-label="Numero di pacchetti da 3 ore" [value]="packs()" (input)="onPacks($event)" />
+                <span class="val mono">{{ packs() * 3 }} ore</span>
+              </div>
+              <div class="cfg-hint mono">Le ore non usate restano valide 6 mesi. Prima di iniziare ti dico quante ne servono.</div>
+            </div>
+          }
+
+          @if (hasPages()) {
+            <div class="cfg-group">
+              <div class="cfg-q mono"><span class="qn">{{ qn().qty }}</span> Quante pagine, all'incirca?</div>
               <div class="cfg-slider">
                 <input type="range" min="3" max="12" step="1" aria-label="Numero di pagine del sito" [value]="pages()" (input)="onPages($event)" />
                 <span class="val mono">{{ pagesLabel() }}</span>
@@ -34,17 +48,19 @@
             </div>
           }
 
-          <div class="cfg-group">
-            <div class="cfg-q mono"><span class="qn">03</span> Funzioni extra <span style="color:var(--faint);font-size:12.5px;">(facoltative)</span></div>
-            <div class="cfg-opts">
-              @for (a of addons; track a.val; let i = $index) {
-                <button type="button" class="cfg-opt" [class.on]="isAddonOn(i)" (click)="toggleAddon(i)">{{ a.short }}<span class="px">{{ a.px }}</span></button>
-              }
+          @if (isSite()) {
+            <div class="cfg-group">
+              <div class="cfg-q mono"><span class="qn">{{ qn().addons }}</span> Funzioni extra <span style="color:var(--faint);font-size:12.5px;">(facoltative)</span></div>
+              <div class="cfg-opts">
+                @for (a of addons; track a.val; let i = $index) {
+                  <button type="button" class="cfg-opt" [class.on]="isAddonOn(i)" (click)="toggleAddon(i)">{{ a.short }}<span class="px">{{ a.px }}</span></button>
+                }
+              </div>
             </div>
-          </div>
+          }
 
           <div class="cfg-group">
-            <div class="cfg-q mono"><span class="qn">04</span> Vuoi farti trovare su Google?</div>
+            <div class="cfg-q mono"><span class="qn">{{ qn().google }}</span> Vuoi farti trovare su Google?</div>
             <div class="cfg-opts">
               @for (g of googleOpts; track g.label; let i = $index) {
                 <button type="button" class="cfg-opt" [class.on]="googleIdx() === i" (click)="googleIdx.set(i)">{{ g.short }}@if (g.px) {<span class="px">{{ g.px }}</span>}</button>
@@ -52,18 +68,20 @@
             </div>
           </div>
 
-          <div class="cfg-group">
-            <div class="cfg-q mono"><span class="qn">05</span> Manutenzione dopo i 3 mesi inclusi?</div>
-            <div class="cfg-opts">
-              @for (m of maintOpts; track m.label; let i = $index) {
-                <button type="button" class="cfg-opt" [class.on]="maintIdx() === i" (click)="maintIdx.set(i)">{{ m.short }}</button>
-              }
+          @if (hasMaint()) {
+            <div class="cfg-group">
+              <div class="cfg-q mono"><span class="qn">{{ qn().maint }}</span> Manutenzione dopo i 3 mesi inclusi?</div>
+              <div class="cfg-opts">
+                @for (m of maintOpts; track m.label; let i = $index) {
+                  <button type="button" class="cfg-opt" [class.on]="maintIdx() === i" (click)="maintIdx.set(i)">{{ m.short }}</button>
+                }
+              </div>
+              <div class="cfg-hint mono">Aggiornamenti, backup, sicurezza e piccole modifiche incluse. Sempre disdicibile.</div>
             </div>
-            <div class="cfg-hint mono">Aggiornamenti, backup, sicurezza e piccole modifiche incluse. Sempre disdicibile.</div>
-          </div>
+          }
 
           <div class="cfg-group">
-            <div class="cfg-q mono"><span class="qn">06</span> Da dove partiamo?</div>
+            <div class="cfg-q mono"><span class="qn">{{ qn().start }}</span> Da dove partiamo?</div>
             <div class="cfg-opts">
               @for (s of startOpts; track s.label; let i = $index) {
                 <button type="button" class="cfg-opt" [class.on]="startIdx() === i" (click)="startIdx.set(i)">{{ s.short }}</button>
@@ -72,7 +90,7 @@
           </div>
 
           <div class="cfg-group">
-            <div class="cfg-q mono"><span class="qn">07</span> Quando vorresti partire?</div>
+            <div class="cfg-q mono"><span class="qn">{{ qn().when }}</span> Quando vorresti partire?</div>
             <div class="cfg-opts">
               @for (w of whenOpts; track w.label; let i = $index) {
                 <button type="button" class="cfg-opt" [class.on]="whenIdx() === i" (click)="whenIdx.set(i)">{{ w.short }}</button>
@@ -81,7 +99,7 @@
           </div>
 
           <div class="cfg-group">
-            <div class="cfg-q mono"><span class="qn">08</span> Vuoi aggiungere due righe? <span style="color:var(--faint);font-size:12.5px;">(facoltativo)</span></div>
+            <div class="cfg-q mono"><span class="qn">{{ qn().note }}</span> Vuoi aggiungere due righe? <span style="color:var(--faint);font-size:12.5px;">(facoltativo)</span></div>
             <textarea maxlength="500" rows="4" aria-label="Due righe sulla tua attività (facoltativo)" [value]="note()" (input)="onNote($event)" placeholder="Raccontami in breve la tua attività, cosa ti piace, esempi di siti che ti piacciono..." style="width:100%;font-family:var(--sans);font-size:15px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;resize:vertical;"></textarea>
             <div class="cfg-hint mono" style="display:flex;justify-content:space-between;gap:12px;"><span>Niente dati sensibili: è solo una bozza per orientarci.</span><span>{{ noteLeft() }} caratteri</span></div>
           </div>
