@@ -19,6 +19,7 @@ export interface ServiceRef {
 
 const REGISTRY = {
   verifica: { name: 'Verifica degli strumenti digitali e AI', path: '/servizi', fragment: 'verifica', linkLabel: 'Vedi la verifica' },
+  accessibilita: { name: 'Verifica accessibilità e-commerce', path: '/servizi', fragment: 'accessibilita', linkLabel: "Vedi la verifica accessibilità" },
   prototipo: { name: 'Da prototipo AI a strumento affidabile', path: '/servizi', fragment: 'prototipo', linkLabel: 'Vedi come funziona' },
   interventi: { name: 'Interventi su un sito esistente', path: '/servizi', fragment: 'interventi', linkLabel: 'Vedi gli interventi' },
   wordpress: { name: 'Sito WordPress essenziale', path: '/servizi', fragment: 'wordpress', linkLabel: 'Vedi il sito WordPress' },

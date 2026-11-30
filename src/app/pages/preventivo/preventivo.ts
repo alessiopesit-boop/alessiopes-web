@@ -9,6 +9,7 @@ const EMAIL = 'ciao@alessiopes.it';
 
 type TypeVal =
   | 'verifica'
+  | 'accessibilita'
   | 'prototipo'
   | 'interventi'
   | 'wordpress'
@@ -76,6 +77,7 @@ export class Preventivo {
   // Prezzi, canoni e costi annui: unica fonte in core/prezzi.ts. Qui solo etichette e comportamento.
   readonly types: TypeOpt[] = [
     t('verifica', 'verifica', 'Verifica strumenti digitali e AI', 'Verifica strumenti e AI'),
+    t('accessibilita', 'accessibilita', 'Verifica accessibilità e-commerce', 'Verifica accessibilità'),
     t('prototipo', 'prototipo', 'Da prototipo AI a strumento affidabile', 'Prototipo AI', { annualNote: "server e servizi a tuo nome, in base all'uso" }),
     t('interventi', 'interventi', 'Interventi su un sito che hai già', 'Interventi sul tuo sito', { px: eur(P.interventi.prezzo) + ' · 3 ore' }),
     t('wordpress', 'wordpress', 'Sito WordPress essenziale', 'Sito WordPress', { site: true }),
