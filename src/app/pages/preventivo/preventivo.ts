@@ -192,8 +192,9 @@ export class Preventivo {
     const prefix = this.isVetrina() ? '~' : 'da ~';
     const suffix = this.isVetrina() ? '' : ' · varia col traffico';
     const parts: string[] = [];
+    // Hosting a nome del cliente, pagato direttamente al fornitore: il primo anno e' incluso solo per il vetrina.
     parts.push(
-      'Dal 2° anno: <b>' + prefix + this.fmt(this.annual()) + '€/anno</b> di ' + typeAnnualLabel[t] + suffix + ' (li gestisco io).',
+      (this.isVetrina() ? 'Dal 2° anno: <b>' : 'Ogni anno: <b>') + prefix + this.fmt(this.annual()) + '€/anno</b> di ' + typeAnnualLabel[t] + suffix + ' (a tuo nome, indicativo: dipende dal fornitore).',
     );
     const monthly = this.monthly();
     const gMo = this.google().mo;
