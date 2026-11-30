@@ -181,9 +181,11 @@ export class Preventivo {
   readonly isSite = computed(() => !!this.type().site);
   readonly isPacks = computed(() => this.type().val === 'interventi');
   readonly hasMaint = computed(() => this.type().maint > 0);
+  /** Verifica o verifica accessibilità: niente domande su Google e "da dove partiamo". */
+  readonly isCheck = computed(() => this.type().val === 'verifica' || this.type().val === 'accessibilita');
   // Numeri delle domande: progressivi sulle sole domande visibili per il tipo scelto.
   readonly qn = computed(() => {
-    const keys = ['type', this.isPacks() || this.hasPages() ? 'qty' : '', this.isSite() ? 'addons' : '', 'google', this.hasMaint() ? 'maint' : '', 'start', 'when', 'note'].filter(Boolean);
+    const keys = ['type', this.isPacks() || this.hasPages() ? 'qty' : '', this.isSite() ? 'addons' : '', this.isCheck() ? '' : 'google', this.hasMaint() ? 'maint' : '', this.isCheck() ? '' : 'start', 'when', 'note'].filter(Boolean);
     const n = (k: string) => String(keys.indexOf(k) + 1).padStart(2, '0');
     return { qty: n('qty'), addons: n('addons'), google: n('google'), maint: n('maint'), start: n('start'), when: n('when'), note: n('note') };
   });
@@ -197,7 +199,7 @@ export class Preventivo {
   private readonly addonTotal = computed(() =>
     this.isSite() ? [...this.addonSel()].reduce((sum, i) => sum + this.addons[i].price, 0) : 0,
   );
-  private readonly google = computed(() => this.googleOpts[this.googleIdx()]);
+  private readonly google = computed(() => this.googleOpts[this.isCheck() ? 0 : this.googleIdx()]);
   private readonly wantMaint = computed(() => this.hasMaint() && this.maintOpts[this.maintIdx()].maint);
 
   readonly oneTime = computed(() =>
@@ -216,12 +218,12 @@ export class Preventivo {
       const addonLabels = [...this.addonSel()].map((i) => this.addons[i].val);
       rows.push(['Funzioni extra', addonLabels.length ? addonLabels.join(', ') : 'nessuna']);
     }
-    rows.push(['Google', this.google().label]);
+    if (!this.isCheck()) rows.push(['Google', this.google().label]);
     if (this.hasMaint()) {
       const m = this.maintOpts[this.maintIdx()];
       rows.push(['Manutenzione', this.wantMaint() ? m.label + ' (' + t.maint + '€/mese)' : m.label]);
     }
-    rows.push(['Da dove', this.startOpts[this.startIdx()].label]);
+    if (!this.isCheck()) rows.push(['Da dove', this.startOpts[this.startIdx()].label]);
     rows.push(['Quando', this.whenOpts[this.whenIdx()].label]);
     return rows;
   });

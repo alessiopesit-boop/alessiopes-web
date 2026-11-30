@@ -59,14 +59,16 @@
             </div>
           }
 
-          <div class="cfg-group">
-            <div class="cfg-q mono"><span class="qn">{{ qn().google }}</span> Vuoi farti trovare su Google?</div>
-            <div class="cfg-opts">
-              @for (g of googleOpts; track g.label; let i = $index) {
-                <button type="button" class="cfg-opt" [class.on]="googleIdx() === i" (click)="googleIdx.set(i)">{{ g.short }}@if (g.px) {<span class="px">{{ g.px }}</span>}</button>
-              }
+          @if (!isCheck()) {
+            <div class="cfg-group">
+              <div class="cfg-q mono"><span class="qn">{{ qn().google }}</span> Vuoi farti trovare su Google?</div>
+              <div class="cfg-opts">
+                @for (g of googleOpts; track g.label; let i = $index) {
+                  <button type="button" class="cfg-opt" [class.on]="googleIdx() === i" (click)="googleIdx.set(i)">{{ g.short }}@if (g.px) {<span class="px">{{ g.px }}</span>}</button>
+                }
+              </div>
             </div>
-          </div>
+          }
 
           @if (hasMaint()) {
             <div class="cfg-group">
@@ -80,14 +82,16 @@
             </div>
           }
 
-          <div class="cfg-group">
-            <div class="cfg-q mono"><span class="qn">{{ qn().start }}</span> Da dove partiamo?</div>
-            <div class="cfg-opts">
-              @for (s of startOpts; track s.label; let i = $index) {
-                <button type="button" class="cfg-opt" [class.on]="startIdx() === i" (click)="startIdx.set(i)">{{ s.short }}</button>
-              }
+          @if (!isCheck()) {
+            <div class="cfg-group">
+              <div class="cfg-q mono"><span class="qn">{{ qn().start }}</span> Da dove partiamo?</div>
+              <div class="cfg-opts">
+                @for (s of startOpts; track s.label; let i = $index) {
+                  <button type="button" class="cfg-opt" [class.on]="startIdx() === i" (click)="startIdx.set(i)">{{ s.short }}</button>
+                }
+              </div>
             </div>
-          </div>
+          }
 
           <div class="cfg-group">
             <div class="cfg-q mono"><span class="qn">{{ qn().when }}</span> Quando vorresti partire?</div>
