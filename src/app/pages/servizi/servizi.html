@@ -59,7 +59,7 @@
           <aside class="price-side">
             <span class="label mono">Prezzo fisso</span>
             <div class="price-amount">
-              <span class="now mono">190€</span>
+              <span class="now mono">{{ eur(P.verifica.prezzo) }}</span>
             </div>
             <!-- Regime ORDINARIO? sostituisci la riga sotto con: prezzi + IVA 22% -->
             <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
@@ -92,7 +92,7 @@
             <span class="label mono">Su misura</span>
             <div class="price-amount">
               <span class="from-lbl mono">da</span>
-              <span class="now mono">900€</span>
+              <span class="now mono">{{ eur(P.prototipo.prezzo) }}</span>
             </div>
             <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
@@ -121,7 +121,7 @@
           <aside class="price-side">
             <span class="label mono">A pacchetto</span>
             <div class="price-amount">
-              <span class="now mono">150€</span>
+              <span class="now mono">{{ eur(P.interventi.prezzo) }}</span>
               <span class="from-lbl mono">3 ore</span>
             </div>
             <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
@@ -168,12 +168,12 @@
             <span class="label mono">Chiavi in mano</span>
             <div class="price-amount">
               <span class="from-lbl mono">da</span>
-              <span class="now mono">590€</span>
+              <span class="now mono">{{ eur(P.wordpress.prezzo) }}</span>
             </div>
             <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
-              <li><span class="k">Tuo, ogni anno</span><span class="v">hosting <b>~90€/anno</b>, a tuo nome</span></li>
-              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da 25€/mese</b></span></li>
+              <li><span class="k">Tuo, ogni anno</span><span class="v">hosting <b>{{ annuoLabel(P.wordpress.costoAnnuo!) }}</b>, a tuo nome</span></li>
+              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.wordpress.canone) }}/mese</b></span></li>
             </ul>
             <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Rispetto al su misura costa meno e parte prima, ma va aggiornato con regolarità ed è meno flessibile se poi ti servono funzioni particolari. Hosting indicativo: dipende dal fornitore.</p>
             <a routerLink="/preventivo" [queryParams]="{ tipo: 'wordpress' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
@@ -199,12 +199,12 @@
             <span class="label mono">Chiavi in mano</span>
             <div class="price-amount">
               <span class="from-lbl mono">da</span>
-              <span class="now mono">890€</span>
+              <span class="now mono">{{ eur(P.vetrina.prezzo) }}</span>
             </div>
             <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
-              <li><span class="k">Tuo, dal 2° anno</span><span class="v">dominio + hosting <b>~90€/anno</b></span></li>
-              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da 15€/mese</b></span></li>
+              <li><span class="k">Tuo, dal 2° anno</span><span class="v">dominio + hosting <b>{{ annuoLabel(P.vetrina.costoAnnuo!) }}</b></span></li>
+              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.vetrina.canone) }}/mese</b></span></li>
               <li><span class="k">Modifiche extra</span><span class="v">a pacchetto, su preventivo</span></li>
               <li><span class="k">Consegna</span><span class="v">1-2 settimane</span></li>
             </ul>
@@ -231,12 +231,12 @@
             <span class="label mono">Chiavi in mano</span>
             <div class="price-amount">
               <span class="from-lbl mono">da</span>
-              <span class="now mono">2.400€</span>
+              <span class="now mono">{{ eur(P.gestionale.prezzo) }}</span>
             </div>
             <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
-              <li><span class="k">Tuo, ogni anno</span><span class="v">server + hosting <b>da ~180€/anno</b></span></li>
-              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da 39€/mese</b></span></li>
+              <li><span class="k">Tuo, ogni anno</span><span class="v">server + hosting <b>{{ annuoLabel(P.gestionale.costoAnnuo!) }}</b></span></li>
+              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.gestionale.canone) }}/mese</b></span></li>
               <li><span class="k">Nuove funzioni</span><span class="v">sempre a preventivo</span></li>
               <li><span class="k">Consegna</span><span class="v">3-5 settimane</span></li>
             </ul>
@@ -264,13 +264,13 @@
             <span class="label mono">Chiavi in mano</span>
             <div class="price-amount">
               <span class="from-lbl mono">da</span>
-              <span class="now mono">1.490€</span>
+              <span class="now mono">{{ eur(P.negozio.prezzo) }}</span>
             </div>
             <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Shopify</span><span class="v">abbonamento pagato da te a Shopify</span></li>
-              <li><span class="k">WooCommerce</span><span class="v">hosting <b>~120€/anno</b>, a tuo nome</span></li>
-              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da 39€/mese</b></span></li>
+              <li><span class="k">WooCommerce</span><span class="v">hosting <b>{{ annuoLabel(P.negozio.costoAnnuo!) }}</b>, a tuo nome</span></li>
+              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.negozio.canone) }}/mese</b></span></li>
             </ul>
             <p class="contact-fine mono" style="text-align:left;margin-top:14px;">L'account è intestato a te. Abbonamento e hosting sono indicativi: dipendono dal piano e dal fornitore.</p>
             <a routerLink="/preventivo" [queryParams]="{ tipo: 'negozio' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
@@ -296,14 +296,14 @@
             <span class="label mono">Chiavi in mano</span>
             <div class="price-amount">
               <span class="from-lbl mono">da</span>
-              <span class="now mono">2.900€</span>
+              <span class="now mono">{{ eur(P.ecommerce.prezzo) }}</span>
             </div>
             <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
-              <li><span class="k">Headless</span><span class="v">sul tuo gestionale · <b>da 2.900€</b></span></li>
-              <li><span class="k">Su misura completo</span><span class="v"><b>da 3.900€</b></span></li>
-              <li><span class="k">Tuo, ogni anno</span><span class="v">server + hosting <b>da ~240€/anno</b></span></li>
-              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da 49€/mese</b></span></li>
+              <li><span class="k">Headless</span><span class="v">sul tuo gestionale · <b>{{ prezzoLabel(P.ecommerce) }}</b></span></li>
+              <li><span class="k">Su misura completo</span><span class="v"><b>{{ prezzoLabel(P['ecommerce-completo']) }}</b></span></li>
+              <li><span class="k">Tuo, ogni anno</span><span class="v">server + hosting <b>{{ annuoLabel(P.ecommerce.costoAnnuo!) }}</b></span></li>
+              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.ecommerce.canone) }}/mese</b></span></li>
               <li><span class="k">Consegna</span><span class="v">3-6 settimane</span></li>
             </ul>
             <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Il prezzo cresce col numero di prodotti e funzioni di vendita. Il costo annuo del server, a tuo nome, varia col traffico: più persone comprano, più serve il server.</p>
@@ -345,12 +345,12 @@
             <span class="label mono">Su misura</span>
             <div class="price-amount">
               <span class="from-lbl mono">da</span>
-              <span class="now mono">4.900€</span>
+              <span class="now mono">{{ eur(P.software.prezzo) }}</span>
             </div>
             <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
-              <li><span class="k">Tuo, ogni anno</span><span class="v">server + servizi <b>da ~240€/anno</b></span></li>
-              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da 79€/mese</b></span></li>
+              <li><span class="k">Tuo, ogni anno</span><span class="v">server + servizi <b>{{ annuoLabel(P.software.costoAnnuo!) }}</b></span></li>
+              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.software.canone) }}/mese</b></span></li>
               <li><span class="k">Tempi</span><span class="v">li definiamo insieme</span></li>
             </ul>
             <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Funzioni, tempi e prezzo li definiamo insieme prima di partire. Il costo annuo del server, a tuo nome, varia con l'uso.</p>
@@ -377,13 +377,13 @@
             <span class="label mono">Su misura</span>
             <div class="price-amount">
               <span class="from-lbl mono">da</span>
-              <span class="now mono">6.900€</span>
+              <span class="now mono">{{ eur(P.app.prezzo) }}</span>
             </div>
             <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
-              <li><span class="k">Tuo, ogni anno</span><span class="v">server + servizi <b>da ~240€/anno</b></span></li>
+              <li><span class="k">Tuo, ogni anno</span><span class="v">server + servizi <b>{{ annuoLabel(P.app.costoAnnuo!) }}</b></span></li>
               <li><span class="k">Pubblicazione store</span><span class="v">Google Play 25€ una tantum</span></li>
-              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da 99€/mese</b></span></li>
+              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.app.canone) }}/mese</b></span></li>
               <li><span class="k">Tempi</span><span class="v">li definiamo insieme</span></li>
             </ul>
             <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Funzioni, tempi e prezzo li definiamo insieme prima di partire. Il costo annuo del server, a tuo nome, varia con l'uso.</p>
@@ -431,21 +431,21 @@
           <span class="ix mono">/01</span>
           <h3>Profilo Google + Maps</h3>
           <p>La scheda che appare a destra quando ti cercano: orari, foto, recensioni e indicazioni. La creo e la ottimizzo una volta; se vuoi la tengo poi aggiornata io (foto, post, risposte alle recensioni) con una gestione mensile.</p>
-          <div class="mkt-price"><span class="ot mono">150€</span><span class="lbl mono">creazione</span><span class="mo mono">+ da <b>49€</b>/mese gestione</span></div>
+          <div class="mkt-price"><span class="ot mono">{{ eur(P['google-profilo'].prezzo) }}</span><span class="lbl mono">creazione</span><span class="mo mono">+ da <b>{{ eur(P['google-profilo'].canone) }}</b>/mese gestione</span></div>
           <span class="lbl mono">gestione mensile facoltativa</span>
         </a>
         <a class="mkt-card" routerLink="/google" fragment="ads">
           <span class="ix mono">/02</span>
           <h3>Google Ads</h3>
           <p>I tuoi annunci in cima a Google quando qualcuno cerca esattamente quello che offri. Imposto le campagne, scelgo le parole giuste e le ottimizzo nel tempo.</p>
-          <div class="mkt-price"><span class="ot mono">250€</span><span class="lbl mono">setup</span><span class="mo mono">+ da <b>190€</b>/mese gestione</span></div>
-          <span class="lbl mono">190€ fino a 500€/mese di budget, da 350€ oltre</span>
+          <div class="mkt-price"><span class="ot mono">{{ eur(P['google-ads'].prezzo) }}</span><span class="lbl mono">setup</span><span class="mo mono">+ da <b>{{ eur(P['google-ads'].canone) }}</b>/mese gestione</span></div>
+          <span class="lbl mono">{{ eur(P['google-ads'].canone) }} fino a {{ eur(ADS.sogliaBudget) }}/mese di budget, da {{ eur(ADS.canone) }} oltre</span>
         </a>
         <a class="mkt-card" routerLink="/google" fragment="lsa">
           <span class="ix mono">/03</span>
           <h3>Local Services Ads</h3>
           <p>Gli annunci "Garantito da Google" pensati per artigiani e servizi locali: compari in alto con recensioni e paghi solo per il contatto reale, non per il clic.</p>
-          <div class="mkt-price"><span class="ot mono">200€</span><span class="lbl mono">setup</span><span class="mo mono">+ da <b>49€</b>/mese gestione</span></div>
+          <div class="mkt-price"><span class="ot mono">{{ eur(P['google-lsa'].prezzo) }}</span><span class="lbl mono">setup</span><span class="mo mono">+ da <b>{{ eur(P['google-lsa'].canone) }}</b>/mese gestione</span></div>
           <span class="lbl mono">setup con supporto a verifiche e documenti</span>
         </a>
       </div>
@@ -494,7 +494,7 @@
         <a routerLink="/faq" class="btn btn-ghost">Tutte le domande <span class="arrow">→</span></a>
       </div>
       <div class="faq reveal">
-        <details><summary>Quanto costa mantenere il sito ogni anno? <span class="pm">+</span></summary><div class="ans">Per restare online servono dominio e hosting: per un sito vetrina circa 90€/anno, di più per portali e app perché richiedono un server. Sono costi indicativi, dipendono dal fornitore: dominio e hosting sono intestati a te e li paghi direttamente al fornitore. Per il sito vetrina il primo anno è incluso nel prezzo. Li attiviamo insieme, così non devi pensarci. La manutenzione (aggiornamenti, backup, piccole modifiche) è sempre facoltativa.</div></details>
+        <details><summary>Quanto costa mantenere il sito ogni anno? <span class="pm">+</span></summary><div class="ans">Per restare online servono dominio e hosting: per un sito vetrina circa {{ eur(P.vetrina.costoAnnuo!.importo) }}/anno, di più per portali e app perché richiedono un server. Sono costi indicativi, dipendono dal fornitore: dominio e hosting sono intestati a te e li paghi direttamente al fornitore. Per il sito vetrina il primo anno è incluso nel prezzo. Li attiviamo insieme, così non devi pensarci. La manutenzione (aggiornamenti, backup, piccole modifiche) è sempre facoltativa.</div></details>
         <details><summary>Come funziona il pagamento? <span class="pm">+</span></summary><div class="ans">Di solito chiedo un acconto del 50% alla conferma del progetto e il saldo alla consegna, prima di pubblicare il sito. Per i lavori più grandi (e-commerce, app) lo dividiamo in tre momenti: all'avvio, a metà e alla consegna. Tutto con regolare fattura. Niente da anticipare finché non ci siamo accordati su preventivo, tempi e cosa farò.</div></details>
         <details><summary>Quanto tempo ci vuole davvero? <span class="pm">+</span></summary><div class="ans">Un sito vetrina è di solito pronto in 1-2 settimane. Un sito con area riservata richiede 3-5 settimane, un e-commerce 3-6. Per app e software dipende dalle funzioni: lo stimiamo insieme prima di partire.</div></details>
         <details><summary>Dopo la consegna, chi aggiorna il sito? <span class="pm">+</span></summary><div class="ans">Sono inclusi 3 mesi di assistenza. Per il sito vetrina agli aggiornamenti penso io; con il portale di gestione aggiorni testi, foto e contenuti in autonomia da un pannello semplice. Dopo i 3 mesi puoi attivare un canone di manutenzione, oppure richiedere gli interventi a pacchetto quando ti servono.</div></details>

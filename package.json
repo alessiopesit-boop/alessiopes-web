@@ -11,7 +11,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "audit": "node scripts/audit.mjs"
+    "audit": "node scripts/audit.mjs",
+    "check-prezzi": "node scripts/check-prezzi.mjs"
   },
   "dependencies": {
     "@angular/common": "^22.0.0",
