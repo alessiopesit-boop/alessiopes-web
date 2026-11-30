@@ -39,7 +39,7 @@ export const routes: Routes = [
     data: {
       pageName: 'progetti',
       description:
-        'Caso studio: sito e Google Ads per un termoidraulico, General Services 2013. Più due progetti personali e demo. Esempi reali di come lavoro, online e visitabili.',
+        'Caso studio: sito e Google Ads per un termoidraulico, General Services 2013. Più due progetti personali e demo, online e visitabili davvero.',
     },
     loadComponent: () => import('./pages/progetti/progetti').then((m) => m.Progetti),
   },
@@ -49,7 +49,7 @@ export const routes: Routes = [
     data: {
       pageName: 'guide',
       description:
-        'Guide pratiche su siti web, costi e farsi trovare su Google, in parole semplici per chi ha un\'attività o una P.IVA. Niente fuffa, solo cose utili.',
+        'Guide pratiche su siti web, costi e farsi trovare su Google, in parole semplici per artigiani e piccole attività. Niente fuffa, solo cose utili.',
     },
     loadComponent: () => import('./pages/blog/blog').then((m) => m.Blog),
   },

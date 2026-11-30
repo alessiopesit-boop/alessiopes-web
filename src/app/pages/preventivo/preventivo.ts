@@ -76,7 +76,7 @@ export class Preventivo {
     { val: 'interventi', group: 'Parti da qui', base: 150, label: 'Interventi su un sito che hai già', short: 'Interventi sul tuo sito', px: '150€ · 3 ore', annual: 0, maint: 0 },
     { val: 'wordpress', group: 'Siti e negozi', base: 590, label: 'Sito WordPress essenziale', short: 'Sito WordPress', px: 'da 590€', annual: 90, annualLabel: 'hosting', maint: 25, site: true },
     { val: 'vetrina', group: 'Siti e negozi', base: 890, label: 'Sito vetrina su misura', short: 'Sito vetrina su misura', px: 'da 890€', annual: 90, annualLabel: 'dominio + hosting', maint: 15, site: true, pages: true },
-    { val: 'gestione', group: 'Siti e negozi', base: 2400, label: 'Sito + portale di gestione', short: 'Sito + gestione', px: 'da 2.400€', annual: 180, annualLabel: 'server + hosting', maint: 39, site: true },
+    { val: 'gestione', group: 'Siti e negozi', base: 2400, label: 'Sito con area riservata', short: 'Sito con area riservata', px: 'da 2.400€', annual: 180, annualLabel: 'server + hosting', maint: 39, site: true },
     { val: 'negozio', group: 'Siti e negozi', base: 1490, label: 'Negozio su Shopify o WooCommerce', short: 'Negozio Shopify / Woo', px: 'da 1.490€', annual: 0, annualNote: 'abbonamento Shopify (lo paghi tu a Shopify) oppure hosting WooCommerce <b>~120€/anno</b> a tuo nome', maint: 39, site: true },
     { val: 'ecommerce', group: 'Siti e negozi', base: 2900, label: 'E-commerce headless (sul tuo gestionale)', short: 'E-commerce headless', px: 'da 2.900€', annual: 240, annualLabel: 'server + hosting', maint: 49, site: true },
     { val: 'ecommerce-completo', group: 'Siti e negozi', base: 3900, label: 'E-commerce su misura completo', short: 'E-commerce su misura', px: 'da 3.900€', annual: 240, annualLabel: 'server + hosting', maint: 49, site: true },
@@ -107,7 +107,7 @@ export class Preventivo {
       label: 'Google Ads',
       short: 'Google Ads',
       px: '+250€ · da 190€/mese',
-      budget: '~300-500€/mese a Google (≈10-15€/giorno), lo decidi tu',
+      budget: '~300-500€/mese a Google (≈10-15€/giorno), lo decidi tu. Gestione 190€/mese fino a 500€ di budget, oltre da 350€/mese',
     },
     {
       setup: 200,
