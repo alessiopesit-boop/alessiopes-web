@@ -17,6 +17,7 @@ export const routes: Routes = [
     path: '',
     title: 'Siti web per artigiani e piccole attività · Alessio Pes',
     data: {
+      pageName: 'home',
       description:
         'Siti e negozi online per artigiani e piccole attività: su misura o su WordPress, WooCommerce, Shopify. Ti consiglio quello che conviene, e il codice è tuo.',
     },
@@ -26,6 +27,7 @@ export const routes: Routes = [
     path: 'servizi',
     title: 'Prezzi siti web, e-commerce e software · Alessio Pes',
     data: {
+      pageName: 'servizi e prezzi',
       description:
         'Quanto costa un sito web, un e-commerce o un intervento sul sito che hai già: su misura o su piattaforma, cosa include e prezzi chiari.',
     },
@@ -35,6 +37,7 @@ export const routes: Routes = [
     path: 'progetti',
     title: 'Progetti · Alessio Pes',
     data: {
+      pageName: 'progetti',
       description:
         'Il mio primo sito per un cliente (vetrina per un termoidraulico) più due progetti personali in Angular. Esempi reali di come lavoro, online e visitabili.',
     },
@@ -44,6 +47,7 @@ export const routes: Routes = [
     path: 'blog',
     title: 'Guide e articoli · Alessio Pes',
     data: {
+      pageName: 'guide',
       description:
         'Guide pratiche su siti web, costi e farsi trovare su Google, in parole semplici per chi ha un\'attività o una P.IVA. Niente fuffa, solo cose utili.',
     },
@@ -143,6 +147,7 @@ export const routes: Routes = [
     path: 'chi-sono',
     title: 'Chi sono · Alessio Pes',
     data: {
+      pageName: 'chi sono',
       description:
         'Sono Alessio Pes, sviluppatore full-stack: aiuto artigiani e piccole attività con siti, negozi online e strumenti digitali, su misura o su piattaforma.',
     },
@@ -152,6 +157,7 @@ export const routes: Routes = [
     path: 'preventivo',
     title: 'Preventivo sito web online e gratis · Alessio Pes',
     data: {
+      pageName: 'preventivo',
       description:
         'Calcola online il preventivo del tuo sito web in un minuto: scegli cosa ti serve e hai una stima chiara, gratis e senza impegno, poi me la mandi su WhatsApp.',
     },
@@ -161,6 +167,7 @@ export const routes: Routes = [
     path: 'google',
     title: 'Farsi trovare su Google: Profilo e Google Ads · Alessio Pes',
     data: {
+      pageName: 'farsi trovare su Google',
       description:
         'Farsi trovare su Google con Profilo Google, Google Ads e Local Services Ads: come funzionano, quanto costano e da dove conviene partire per la tua attività.',
     },
@@ -170,6 +177,7 @@ export const routes: Routes = [
     path: 'faq',
     title: 'Domande frequenti · Alessio Pes',
     data: {
+      pageName: 'domande frequenti',
       description:
         'Tutte le risposte su prezzi, tempi, pagamenti, proprietà del sito e assistenza. Quello che vuoi sapere prima ancora di scrivermi.',
     },
@@ -179,6 +187,7 @@ export const routes: Routes = [
     path: 'contatti',
     title: 'Contatti · Alessio Pes',
     data: {
+      pageName: 'contatti',
       description:
         'Scrivimi su WhatsApp o via email e raccontami la tua attività: ti rispondo con un\'idea concreta, tempi e prezzo, di solito in giornata.',
     },
@@ -188,6 +197,7 @@ export const routes: Routes = [
     path: 'privacy',
     title: 'Privacy & cookie · Alessio Pes',
     data: {
+      pageName: 'privacy',
       description:
         'Informativa privacy e cookie del sito di Alessio Pes: quali dati tratto, come e i tuoi diritti. Solo cookie tecnici e statistiche anonime, nessuna profilazione.',
     },
@@ -197,6 +207,7 @@ export const routes: Routes = [
     path: '**',
     title: 'Pagina non trovata · Alessio Pes',
     data: {
+      pageName: 'pagina non trovata',
       description:
         'La pagina che cerchi non esiste o è stata spostata. Torna alla home o esplora servizi, preventivo e contatti.',
     },

@@ -70,7 +70,7 @@
               <li><span class="k">Canone</span><span class="v">nessuno</span></li>
             </ul>
             <p class="contact-fine mono" style="text-align:left;margin-top:14px;">La verifica non sostituisce un consulente legale o fiscale: ti dico cosa va sistemato e, quando serve, a chi rivolgerti.</p>
-            <a routerLink="/preventivo" [queryParams]="{ tipo: 'verifica' }" class="btn btn-primary" style="width:100%;justify-content:center;">Prenota la verifica <span class="arrow">→</span></a>
+            <app-wa-cta service="verifica" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#verifica" />
           </aside>
         </article>
 
@@ -100,6 +100,7 @@
               <li><span class="k">Canone</span><span class="v">nessuno</span></li>
               <li><span class="k">Tempi</span><span class="v">li definiamo insieme</span></li>
             </ul>
+            <app-wa-cta service="prototipo" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#prototipo" />
             <a routerLink="/preventivo" [queryParams]="{ tipo: 'prototipo' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Raccontami lo strumento <span class="arrow">→</span></a>
           </aside>
         </article>
@@ -129,6 +130,7 @@
               <li><span class="k">Canone</span><span class="v">nessuno</span></li>
             </ul>
             <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Prima di iniziare ti dico quante ore servono. Se rifare il sito ti conviene di più, te lo dico.</p>
+            <app-wa-cta service="interventi" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#interventi" />
             <a routerLink="/preventivo" [queryParams]="{ tipo: 'interventi' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
           </aside>
         </article>
@@ -175,6 +177,7 @@
             </ul>
             <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Rispetto al su misura costa meno e parte prima, ma va aggiornato con regolarità ed è meno flessibile se poi ti servono funzioni particolari. Hosting indicativo: dipende dal fornitore.</p>
             <a routerLink="/preventivo" [queryParams]="{ tipo: 'wordpress' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
+            <app-wa-cta service="wordpress" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#wordpress" />
           </aside>
         </article>
 
@@ -206,6 +209,7 @@
               <li><span class="k">Consegna</span><span class="v">1-2 settimane</span></li>
             </ul>
             <a routerLink="/preventivo" [queryParams]="{ tipo: 'vetrina' }" class="btn btn-primary" style="width:100%;justify-content:center;">Lo voglio <span class="arrow">→</span></a>
+            <app-wa-cta service="vetrina" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#vetrina" />
           </aside>
         </article>
 
@@ -238,6 +242,7 @@
             </ul>
             <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Il prezzo dipende dalle funzioni del pannello. Il costo annuo del server, a tuo nome, cresce con il traffico e le prestazioni.</p>
             <a routerLink="/preventivo" [queryParams]="{ tipo: 'gestione' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
+            <app-wa-cta service="gestionale" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#gestionale" />
           </aside>
         </article>
 
@@ -269,6 +274,7 @@
             </ul>
             <p class="contact-fine mono" style="text-align:left;margin-top:14px;">L'account è intestato a te. Abbonamento e hosting sono indicativi: dipendono dal piano e dal fornitore.</p>
             <a routerLink="/preventivo" [queryParams]="{ tipo: 'negozio' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
+            <app-wa-cta service="negozio" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#negozio" />
           </aside>
         </article>
 
@@ -302,6 +308,7 @@
             </ul>
             <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Il prezzo cresce col numero di prodotti e funzioni di vendita. Il costo annuo del server, a tuo nome, varia col traffico: più persone comprano, più serve il server.</p>
             <a routerLink="/preventivo" [queryParams]="{ tipo: 'ecommerce' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
+            <app-wa-cta service="ecommerce" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#ecommerce" />
           </aside>
         </article>
 
@@ -348,6 +355,7 @@
             </ul>
             <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Funzioni, tempi e prezzo li definiamo insieme prima di partire. Il costo annuo del server, a tuo nome, varia con l'uso.</p>
             <a routerLink="/preventivo" [queryParams]="{ tipo: 'software' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Raccontami l'idea <span class="arrow">→</span></a>
+            <app-wa-cta service="software" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#software" />
           </aside>
         </article>
 
@@ -380,6 +388,7 @@
             </ul>
             <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Funzioni, tempi e prezzo li definiamo insieme prima di partire. Il costo annuo del server, a tuo nome, varia con l'uso.</p>
             <a routerLink="/preventivo" [queryParams]="{ tipo: 'app' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Raccontami l'idea <span class="arrow">→</span></a>
+            <app-wa-cta service="app" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#app" />
           </aside>
         </article>
 

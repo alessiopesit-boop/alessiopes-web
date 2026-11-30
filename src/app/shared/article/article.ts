@@ -1,6 +1,8 @@
 import { Component, ElementRef, afterNextRender, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ARTICLE_BY_SLUG, ARTICLES, type Article } from '../../core/blog.data';
+import { ARTICLE_BY_SLUG, ARTICLES, type Article, type ArticleCta } from '../../core/blog.data';
+import { ContactService, waHref, waMsg } from '../../core/contact.service';
+import { WaCta } from '../wa-cta/wa-cta';
 
 const MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 
@@ -15,15 +17,31 @@ const MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'l
  */
 @Component({
   selector: 'app-article',
-  imports: [RouterLink],
+  imports: [RouterLink, WaCta],
   templateUrl: './article.html',
 })
 export class ArticleComponent {
   readonly slug = input.required<string>();
   private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly contact = inject(ContactService);
 
   get article(): Article {
     return ARTICLE_BY_SLUG[this.slug()];
+  }
+  /** CTA del box a metà articolo: testo proprio dal registro, altrimenti il default. */
+  get cta(): Required<Pick<ArticleCta, 'heading' | 'text'>> & ArticleCta {
+    const c = this.article.cta ?? {};
+    return {
+      service: c.service,
+      heading: c.heading ?? 'Vuoi parlarne con me?',
+      text: c.text ?? 'Scrivimi su WhatsApp: ti rispondo io, senza impegno.',
+    };
+  }
+  get authorWa(): string {
+    return waHref(waMsg.article(this.article.title));
+  }
+  trackWa(source: string): void {
+    this.contact.trackWa(source);
   }
   /** "30 novembre 2026" se l'articolo e' stato rivisto dopo la pubblicazione, altrimenti vuoto. */
   get modLabel(): string {
@@ -92,6 +110,32 @@ export class ArticleComponent {
           li.appendChild(a);
           tocList.appendChild(li);
         });
+      }
+
+      // Box WhatsApp a metà: prima dell'h2 (di primo livello, quindi mai dentro un elenco)
+      // più vicino al 50% del testo. Esclusa la prima sezione e le FAQ finali.
+      const mid = root.querySelector('[data-wa-mid]') as HTMLElement | null;
+      if (mid) {
+        const total = (prose.textContent || '').length;
+        const h2s = (Array.from(prose.querySelectorAll(':scope > h2')) as HTMLElement[]).filter(
+          (h, i) => i > 0 && !/domande frequenti/i.test(h.textContent || ''),
+        );
+        let best: HTMLElement | null = null;
+        let bestDist = Infinity;
+        for (const h of h2s) {
+          const range = document.createRange();
+          range.setStart(prose, 0);
+          range.setEndBefore(h);
+          const dist = Math.abs(range.toString().length / total - 0.5);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = h;
+          }
+        }
+        if (best) {
+          prose.insertBefore(mid, best);
+          mid.hidden = false;
+        }
       }
 
       // Barra di avanzamento lettura
