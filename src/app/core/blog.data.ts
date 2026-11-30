@@ -51,7 +51,7 @@ export const ARTICLES: Article[] = [
     category: 'Guida · Normativa',
     crumb: 'Accessibilità e-commerce',
     datePublished: '2026-10-30',
-    dateModified: '2026-10-30',
+    dateModified: '2026-11-30',
     dateLabel: '30 ottobre 2026',
     readingMin: 6,
     keywords:
@@ -85,7 +85,7 @@ export const ARTICLES: Article[] = [
     category: 'Guida · Prezzi',
     crumb: 'Quanto costa un e-commerce',
     datePublished: '2026-07-24',
-    dateModified: '2026-09-25',
+    dateModified: '2026-11-30',
     dateLabel: '24 luglio 2026',
     readingMin: 5,
     keywords:
@@ -93,7 +93,7 @@ export const ARTICLES: Article[] = [
     faq: [
       {
         q: 'Meglio una piattaforma pronta (Shopify) o un e-commerce su misura?',
-        a: "Una piattaforma pronta parte in fretta, ma ha un canone che cresce con app e commissioni e resta \"in affitto\". Un e-commerce su misura costa di più all'inizio ma è tuo, più veloce e senza canoni a sorpresa: si può anche costruire sopra la piattaforma o il gestionale che già usi, così non rifai il magazzino. Conviene quando fai volumi o vuoi qualcosa di diverso dal negozio standard.",
+        a: "Shopify è ottimo per partire e per molti basta: si apre in fretta e costa poco all'inizio, anche se il canone cresce con le app e le commissioni. Un e-commerce su misura costa di più all'inizio ma è tuo, più veloce e senza canoni a sorpresa: si può anche costruire sopra la piattaforma o il gestionale che già usi, così non rifai il magazzino. Conviene quando fai volumi o vuoi qualcosa di diverso dal negozio standard.",
       },
       {
         q: 'Ho già un gestionale: posso venderci online sopra?',
@@ -145,7 +145,7 @@ export const ARTICLES: Article[] = [
     category: 'Guida · Prezzi',
     crumb: 'Quanto costa un sito web',
     datePublished: '2026-06-24',
-    dateModified: '2026-09-25',
+    dateModified: '2026-11-30',
     dateLabel: '24 giugno 2026',
     readingMin: 4,
     keywords: 'quanto costa un sito web, prezzi sito web, costo e-commerce, preventivo sito',
@@ -159,33 +159,33 @@ export const ARTICLES: Article[] = [
         a: 'Per un sito vetrina servono dominio e hosting, circa 90€/anno. Portali ed e-commerce costano di più perché richiedono un server. La manutenzione è sempre facoltativa.',
       },
       {
-        q: 'Perché non usi WordPress se costa meno?',
-        a: "All'inizio sembra più economico, ma porta plugin a pagamento, aggiornamenti continui e i problemi di sicurezza più diffusi al mondo. Su misura è più veloce, più sicuro e davvero tuo.",
+        q: 'Meglio WordPress o su misura?',
+        a: 'Dipende. Per un sito semplice WordPress può bastare e costa meno; il su misura conviene quando contano velocità, funzioni particolari o il collegamento al tuo gestionale.',
       },
     ],
   },
   {
     slug: 'wordpress-o-sito-su-misura',
-    title: 'WordPress o sito su misura: cosa conviene davvero',
-    h1: 'WordPress o sito su misura: cosa conviene davvero',
-    dek: 'Quando WordPress basta e quando ti costa più di quello che risparmi: velocità, sicurezza, controllo e costi nel tempo, spiegati senza tecnicismi.',
+    title: 'WordPress o sito su misura: quale conviene davvero?',
+    h1: 'WordPress o sito su misura: quale conviene davvero?',
+    dek: 'Quando WordPress basta e quando conviene il su misura: costi, velocità, sicurezza e limiti, spiegati senza tecnicismi.',
     description:
-      'WordPress o sito su misura per la tua attività? Differenze reali su velocità, sicurezza, costi nel tempo e proprietà, spiegate semplici per scegliere bene.',
+      'WordPress o sito su misura per la tua attività? Un confronto onesto su costi, velocità, sicurezza e limiti, per scegliere quello che ti conviene davvero.',
     category: 'Guida · Scelte',
     crumb: 'WordPress o sito su misura',
     datePublished: '2026-06-24',
-    dateModified: '2026-09-25',
+    dateModified: '2026-11-30',
     dateLabel: '24 giugno 2026',
     readingMin: 4,
     keywords: 'wordpress o sito su misura, sito custom, wordpress sicurezza, sito veloce',
     faq: [
       {
-        q: 'WordPress è davvero meno sicuro?',
-        a: 'È il sistema più usato al mondo, quindi anche il più attaccato: i plugin di terze parti sono la porta d\'ingresso più comune. Va aggiornato spesso e con attenzione. Un sito su misura non espone quelle stesse falle note.',
+        q: 'WordPress è sicuro?',
+        a: "Sì, se è aggiornato e usa pochi plugin affidabili. Essendo il sistema più usato al mondo è anche il più preso di mira, quindi gli aggiornamenti non vanno rimandati. Un sito su misura non ha plugin di terzi da aggiornare, ma va comunque curato nel tempo.",
       },
       {
         q: 'Ho già un sito WordPress: devo per forza rifarlo?',
-        a: 'No. Se funziona, è veloce e lo gestisci bene, tienilo. Ha senso rifarlo quando è lento, ti dà problemi di sicurezza o ti blocca: in quel caso, partire da una base su misura ti evita di rifarlo di nuovo tra un anno.',
+        a: 'No. Se funziona e ti porta clienti, lo miglioriamo invece di rifarlo. Ha senso rifarlo solo quando ti costa più di quello che ti rende: è lento, ti dà problemi o ti blocca quando vuoi crescere.',
       },
     ],
   },
@@ -249,7 +249,7 @@ export const ARTICLES: Article[] = [
     category: 'Guida · Basi',
     crumb: "Sito vetrina: cos'è",
     datePublished: '2026-06-24',
-    dateModified: '2026-09-25',
+    dateModified: '2026-11-30',
     dateLabel: '24 giugno 2026',
     readingMin: 4,
     keywords: "sito vetrina, cos'è un sito vetrina, sito vetrina prezzo, sito per piccola attività",
@@ -274,7 +274,7 @@ export const ARTICLES: Article[] = [
     category: 'Guida · Scelte',
     crumb: "L'AI mi fa il sito?",
     datePublished: '2026-09-16',
-    dateModified: '2026-09-25',
+    dateModified: '2026-11-30',
     dateLabel: '16 settembre 2026',
     readingMin: 5,
     keywords:
@@ -282,7 +282,7 @@ export const ARTICLES: Article[] = [
     faq: [
       {
         q: 'Posso farmi il sito da solo con ChatGPT o un generatore AI?',
-        a: "Puoi ottenere in fretta una bozza o un sito-template, e per un esperimento va bene. Il problema arriva dopo: un sito davvero veloce, sicuro, che si faccia trovare su Google e porti contatti richiede scelte e responsabilità che l'AI da sola non prende. Spesso ti ritrovi un sito uguale a mille altri, da rifare.",
+        a: "Puoi ottenere in fretta una bozza o un sito-template, e per un esperimento va bene. Il problema arriva dopo: un sito davvero veloce, sicuro, che si faccia trovare su Google e porti contatti richiede scelte e responsabilità che l'AI da sola non prende. Se l'hai già fatto, non buttarlo: si può partire da lì, verificarlo e renderlo solido.",
       },
       {
         q: "L'AI sostituirà i programmatori?",
@@ -304,7 +304,7 @@ export const ARTICLES: Article[] = [
     category: 'Guida · Scelte',
     crumb: 'Quando rifare il sito',
     datePublished: '2026-09-16',
-    dateModified: '2026-09-25',
+    dateModified: '2026-11-30',
     dateLabel: '16 settembre 2026',
     readingMin: 5,
     keywords: 'quando rifare il sito, sito web vecchio, rifare sito web, restyling sito',

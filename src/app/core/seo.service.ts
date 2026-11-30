@@ -7,7 +7,7 @@ import type { Article } from './blog.data';
 /** Dominio di produzione: usato per canonical e og:url assoluti. */
 const ORIGIN = 'https://alessiopes.it';
 const DEFAULT_DESC =
-  'Siti web, gestionali e app su misura per attività e aziende: veloci, sicuri e davvero tuoi, senza WordPress. Sviluppo e infrastruttura, sempre io.';
+  'Siti e negozi online per artigiani e piccole attività: su misura o sulla piattaforma che hai già. Ti consiglio quello che ti conviene, e il codice è tuo.';
 
 /**
  * Aggiorna description, Open Graph, Twitter card e link canonical a ogni
@@ -101,7 +101,7 @@ export class SeoService {
         author: {
           '@type': 'Person',
           name: 'Alessio Pes',
-          jobTitle: 'Sviluppatore web e software su misura',
+          jobTitle: 'Sviluppatore web per artigiani e piccole attività',
           url: ORIGIN + '/chi-sono/',
         },
         publisher: { '@type': 'Person', name: 'Alessio Pes', url: ORIGIN + '/' },

@@ -15,10 +15,10 @@ const ACCESSIBILITA = ARTICLE_BY_SLUG['accessibilita-e-commerce-obbligo'];
 export const routes: Routes = [
   {
     path: '',
-    title: 'Realizzazione siti web e software su misura · Alessio Pes',
+    title: 'Siti web per artigiani e piccole attività · Alessio Pes',
     data: {
       description:
-        'Realizzazione di siti web, gestionali e app su misura per attività e aziende: veloci, sicuri e davvero tuoi, senza WordPress. Segue tutto una persona sola.',
+        'Siti e negozi online per artigiani e piccole attività: su misura o su WordPress, WooCommerce, Shopify. Ti consiglio quello che conviene, e il codice è tuo.',
     },
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
@@ -27,7 +27,7 @@ export const routes: Routes = [
     title: 'Prezzi siti web, e-commerce e software · Alessio Pes',
     data: {
       description:
-        'Quanto costa un sito web, un e-commerce o un gestionale su misura: servizi, cosa includono e prezzi chiari. Niente WordPress, tutto davvero tuo.',
+        'Quanto costa un sito web, un e-commerce o un intervento sul sito che hai già: su misura o su piattaforma, cosa include e prezzi chiari.',
     },
     loadComponent: () => import('./pages/servizi/servizi').then((m) => m.Servizi),
   },
@@ -144,7 +144,7 @@ export const routes: Routes = [
     title: 'Chi sono · Alessio Pes',
     data: {
       description:
-        'Sono Alessio Pes: sviluppatore full-stack che costruisce siti, gestionali e app su misura per attività e aziende, seguendo ogni progetto dallo sviluppo fino all\'infrastruttura online.',
+        'Sono Alessio Pes, sviluppatore full-stack: aiuto artigiani e piccole attività con siti, negozi online e strumenti digitali, su misura o su piattaforma.',
     },
     loadComponent: () => import('./pages/chi-sono/chi-sono').then((m) => m.ChiSono),
   },
