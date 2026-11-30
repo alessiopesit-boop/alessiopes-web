@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.14.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.13.0...v1.14.0) (2026-11-30)
+
+
+### Features
+
+* **blog:** guida su come lavoro con l'AI sui siti WordPress e Shopify ([#99](https://github.com/alessiopesit-boop/alessiopes-web/issues/99)) ([d0d1ffc](https://github.com/alessiopesit-boop/alessiopes-web/commit/d0d1ffc923d3f675192908f8e497203760600977))
+
+
+### Bug Fixes
+
+* **blog:** guida sul metodo più leggibile e con nuovo indirizzo ([#101](https://github.com/alessiopesit-boop/alessiopes-web/issues/101)) ([a215bfb](https://github.com/alessiopesit-boop/alessiopes-web/commit/a215bfb7c5cd7fdb42e9dfa395cde0764d43d5b4))
+
 ## [1.13.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.12.0...v1.13.0) (2026-11-30)
 
 
