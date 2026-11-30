@@ -44,6 +44,8 @@ Niente ambiente di staging: si testa **in locale** (`npm start`). La **produzion
 
 **Push su `main`** - nessun deploy (solo integrazione + test locale).
 
+**Release PR**: release-please la apre/aggiorna a ogni push su `main`; si mergia **a mano** (niente auto-merge: il workflow `auto-merge-release.yml` è stato rimosso il 2026-11-30 perché non scattava mai). È il cancello prima della produzione.
+
 **Release pubblicata** (da release-please) - build + deploy su GitHub Pages (custom domain `alessiopes.it`). C'è anche `workflow_dispatch` per un deploy manuale d'emergenza.
 Il workflow `deploy.yml`: `npm ci` -> `npm run build -- --base-href=/` -> copia `index.csr.html` in `404.html` -> `.nojekyll` -> upload di `dist/alessiopes-web/browser`. Il custom domain + HTTPS sono impostati in *Settings > Pages*; `public/CNAME` contiene `alessiopes.it`.
 
