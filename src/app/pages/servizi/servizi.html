@@ -44,9 +44,6 @@
         <!-- VETRINA -->
         <article class="price featured reveal" id="vetrina">
           <div>
-            @if (promo.active()) {
-              <span class="badge mono"><span class="led"></span>Prezzo di lancio</span>
-            }
             <span class="ix mono">/01 · Sito vetrina</span>
             <h3>Sito vetrina su misura</h3>
             <p class="case"><b>Sei un professionista, un'attività o uno studio.</b> Le persone ti cercano su Google ma non ti trovano, o trovano solo la pagina Facebook. Ti serve un sito che dica chi sei, cosa fai e come contattarti, e che ti faccia sembrare professionale come sei davvero.</p>
@@ -62,31 +59,13 @@
             <span class="label mono">Chiavi in mano</span>
             <div class="price-amount">
               <span class="from-lbl mono">da</span>
-              @if (promo.active()) {
-                <span class="now mono">890€</span>
-                <span class="was mono">1.290€</span>
-              } @else {
-                <span class="now mono">1.290€</span>
-              }
+              <span class="now mono">890€</span>
             </div>
             <!-- Regime ORDINARIO? sostituisci la riga sotto con: prezzi + IVA 22% -->
             <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
-            @if (promo.active()) {
-              <div class="launch-note">
-                <span class="lh mono"><span style="font-size:10px;">●</span> Perché questo prezzo</span>
-                <p>Sto inaugurando la mia attività di sviluppo freelance. Per i primi <b>5 clienti</b> riduco al minimo il mio margine in cambio di una recensione onesta e del permesso di mostrare il lavoro qui nel portfolio. È un'occasione a tempo per avere un sito professionale a un prezzo che dopo il lancio non rifarò.</p>
-                <p class="promo-deadline mono">
-                  <span class="led"></span> Promo di lancio valida fino al {{ promo.endLabel }}@if (promo.daysLeft()) {<b> · ancora {{ promo.daysLeft() }} {{ promo.daysLeft() === 1 ? 'giorno' : 'giorni' }}</b>}
-                </p>
-              </div>
-            }
             <ul class="cost-lines">
               <li><span class="k">Tuo, dal 2° anno</span><span class="v">dominio + hosting <b>~90€/anno</b></span></li>
-              @if (promo.active()) {
-                <li><span class="k">Manutenzione</span><span class="v"><b>6 mesi inclusi</b> (promo lancio), poi da 15€/mese</span></li>
-              } @else {
-                <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da 15€/mese</b></span></li>
-              }
+              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da 15€/mese</b></span></li>
               <li><span class="k">Modifiche extra</span><span class="v">a pacchetto, su preventivo</span></li>
               <li><span class="k">Consegna</span><span class="v">1-2 settimane</span></li>
             </ul>

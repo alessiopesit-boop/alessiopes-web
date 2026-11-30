@@ -1,7 +1,6 @@
 import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { RevealDirective } from '../../core/reveal.directive';
-import { PromoService } from '../../core/promo.service';
 
 // Recapiti reali usati per i link WhatsApp/email del configuratore.
 const WHATSAPP = '393897979420'; // numero WhatsApp (prefisso internazionale, senza +)
@@ -107,10 +106,7 @@ export class Preventivo {
     { label: 'Sto solo valutando', short: 'Sto solo valutando' },
   ];
 
-  readonly promo = inject(PromoService);
   private readonly route = inject(ActivatedRoute);
-  // Prezzo pieno del sito vetrina fuori promo (la base nei `types` e' quella di lancio).
-  private static readonly VETRINA_FULL = 1290;
 
   constructor() {
     // Preseleziona il pacchetto se arrivo da /servizi con ?tipo=... (solo lato browser, no mismatch SSG).
@@ -154,15 +150,6 @@ export class Preventivo {
   // derivati
   readonly type = computed(() => this.types[this.typeIdx()]);
   readonly isVetrina = computed(() => this.type().val === 'vetrina');
-  // Base effettiva: il vetrina usa il prezzo di lancio finche' la promo e' attiva, poi quello pieno.
-  private readonly effectiveBase = computed(() =>
-    this.isVetrina() && !this.promo.active() ? Preventivo.VETRINA_FULL : this.type().base,
-  );
-  // Etichetta prezzo per i bottoni: il vetrina segue la promo.
-  pxOf(t: TypeOpt): string {
-    if (t.val === 'vetrina' && !this.promo.active()) return 'da ' + this.fmt(Preventivo.VETRINA_FULL) + '€';
-    return t.px;
-  }
   readonly pagesLabel = computed(() => {
     const n = this.pages();
     return n + (n === 1 ? ' pagina' : ' pagine');
@@ -177,7 +164,7 @@ export class Preventivo {
   private readonly wantMaint = computed(() => this.maintOpts[this.maintIdx()].maint);
 
   readonly oneTime = computed(() =>
-    this.round10(this.effectiveBase() + this.pageExtra() + this.addonTotal() + this.google().setup),
+    this.round10(this.type().base + this.pageExtra() + this.addonTotal() + this.google().setup),
   );
   private readonly annual = computed(() => recurringAnnual[this.type().val]);
   private readonly monthly = computed(
