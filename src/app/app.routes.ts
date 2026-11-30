@@ -13,6 +13,7 @@ const RIFARE_SITO = ARTICLE_BY_SLUG['quando-rifare-il-sito-web'];
 const ACCESSIBILITA = ARTICLE_BY_SLUG['accessibilita-e-commerce-obbligo'];
 const SITO_SENZA_RISCHI = ARTICLE_BY_SLUG['lavorare-sul-tuo-sito-senza-rischi'];
 const STRUMENTO_AI = ARTICLE_BY_SLUG['strumento-fatto-con-ai-10-domande'];
+const FAI_DA_TE = ARTICLE_BY_SLUG['fai-da-te-quando-basta'];
 
 export const routes: Routes = [
   {
@@ -135,6 +136,13 @@ export const routes: Routes = [
       import('./pages/blog/quando-rifare-il-sito-web/quando-rifare-il-sito-web').then(
         (m) => m.QuandoRifareIlSito,
       ),
+  },
+  {
+    path: 'blog/fai-da-te-quando-basta',
+    title: FAI_DA_TE.title + ' · Alessio Pes',
+    data: { description: FAI_DA_TE.description, article: FAI_DA_TE },
+    loadComponent: () =>
+      import('./pages/blog/fai-da-te-quando-basta/fai-da-te-quando-basta').then((m) => m.FaiDaTeQuandoBasta),
   },
   {
     path: 'blog/strumento-fatto-con-ai-10-domande',
