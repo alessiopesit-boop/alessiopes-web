@@ -10,7 +10,7 @@
     <div class="art-meta">
       <span class="au"><span class="av mono"><span class="gt">&gt;</span>_</span> Alessio Pes</span>
       <span class="dot"></span>
-      <time class="mi" [attr.datetime]="article.datePublished">{{ article.dateLabel }}</time>
+      <span class="mi"><time [attr.datetime]="article.datePublished">{{ article.dateLabel }}</time>@if (modLabel) {, aggiornato il <time [attr.datetime]="article.dateModified">{{ modLabel }}</time>}</span>
       <span class="dot"></span>
       <span class="mi" data-reading-time>{{ article.readingMin }} min di lettura</span>
     </div>
@@ -34,8 +34,8 @@
       <div class="av-lg mono"><span class="gt">&gt;</span>_</div>
       <div>
         <div class="ab-name">Alessio Pes</div>
-        <div class="ab-role mono">Sviluppatore · siti e software su misura</div>
-        <p>Costruisco siti, gestionali e app su misura per attività e aziende. Una persona sola, dallo sviluppo al server online: parli sempre con me, niente call center e niente WordPress.</p>
+        <div class="ab-role mono">Sviluppatore · siti e strumenti per piccole attività</div>
+        <p>Aiuto artigiani, impiantisti e piccole attività con siti, negozi online e strumenti digitali: su misura o sulla piattaforma che ti conviene. Una persona sola, dallo sviluppo al server online: parli sempre con me.</p>
         <div class="ab-links">
           <a routerLink="/chi-sono">Chi sono <span class="arrow">→</span></a>
           <a href="https://wa.me/393897979420" target="_blank" rel="noopener">Scrivimi su WhatsApp <span class="arrow">→</span></a>

@@ -2,6 +2,8 @@ import { Component, ElementRef, afterNextRender, inject, input } from '@angular/
 import { RouterLink } from '@angular/router';
 import { ARTICLE_BY_SLUG, ARTICLES, type Article } from '../../core/blog.data';
 
+const MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+
 /**
  * Layout condiviso di un articolo/guida. Ogni pagina-articolo lo usa come
  * <app-article slug="..."> e proietta dentro il contenuto `.prose`.
@@ -22,6 +24,13 @@ export class ArticleComponent {
 
   get article(): Article {
     return ARTICLE_BY_SLUG[this.slug()];
+  }
+  /** "30 novembre 2026" se l'articolo e' stato rivisto dopo la pubblicazione, altrimenti vuoto. */
+  get modLabel(): string {
+    const { datePublished, dateModified } = this.article;
+    if (!dateModified || dateModified <= datePublished) return '';
+    const [y, m, d] = dateModified.split('-').map(Number);
+    return d + ' ' + MONTHS[m - 1] + ' ' + y;
   }
   get related(): Article[] {
     return ARTICLES.filter((a) => a.slug !== this.slug()).slice(0, 3);

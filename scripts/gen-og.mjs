@@ -26,10 +26,10 @@ const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http:/
   <rect width="1200" height="630" fill="#14161f"/>
   <circle cx="1080" cy="80" r="300" fill="#00d8ff" opacity="0.06"/>
   <rect x="0" y="0" width="1200" height="6" fill="#00d8ff" opacity="0.9"/>
-  <text x="80" y="132" font-family="JetBrains Mono" font-size="26" font-weight="500" fill="#00d8ff">// sviluppo web su misura · per P.IVA e piccole attività</text>
+  <text x="80" y="132" font-family="JetBrains Mono" font-size="26" font-weight="500" fill="#00d8ff">// siti e strumenti digitali · per artigiani e piccole attività</text>
   <text x="76" y="330" font-family="JetBrains Mono" font-weight="800" font-size="92" letter-spacing="-3"><tspan fill="#00d8ff">&gt;</tspan><tspan fill="#e2e8f8" dx="20">alessiopes</tspan><tspan fill="#00d8ff">.it</tspan><tspan fill="#00d8ff" dx="10">_</tspan></text>
-  <text x="80" y="430" font-family="JetBrains Mono" font-size="38" font-weight="700" fill="#e2e8f8">Siti web, gestionali e app su misura.</text>
-  <text x="80" y="486" font-family="JetBrains Mono" font-size="30" font-weight="400" fill="#9aa3bd">Niente WordPress. Dal primo incontro al sito, sempre io.</text>
+  <text x="80" y="430" font-family="JetBrains Mono" font-size="38" font-weight="700" fill="#e2e8f8">Su misura o sulla piattaforma che hai già.</text>
+  <text x="80" y="486" font-family="JetBrains Mono" font-size="30" font-weight="400" fill="#9aa3bd">Ti consiglio quello che ti conviene. Sempre io.</text>
   <text x="80" y="566" font-family="JetBrains Mono" font-size="24" font-weight="500" fill="#7e88a3">Alessio Pes</text>
 </svg>`;
 
