@@ -1,17 +1,18 @@
 # alessiopes.it
 
-Sito commerciale personale di Alessio Pes, sviluppatore web e software freelance.
+Sito commerciale personale di Alessio Pes, sviluppatore web freelance per artigiani e piccole attività: siti e negozi online su misura o su WordPress, WooCommerce e Shopify, verifica degli strumenti digitali e AI.
 
 Online su **[alessiopes.it](https://alessiopes.it)**. Realizzato in **Angular** (standalone components) con **prerendering statico (SSG)** per un buon SEO, servito come sito statico su GitHub Pages con dominio personalizzato.
 
 ## Pagine
 
 - `/` - Home
-- `/servizi` - Servizi e prezzi
+- `/servizi` - Servizi e prezzi (tre gruppi: parti da qui, siti e negozi, software su misura)
 - `/preventivo` - Configuratore preventivo interattivo
-- `/progetti` - Portfolio progetti *(nascosto per l'MVP, in arrivo)*
+- `/progetti` - Caso studio cliente + progetti personali e demo
 - `/chi-sono` - Bio
 - `/contatti` - Contatti (WhatsApp + email)
+- `/blog` - Guide e articoli (`/blog/<slug>`)
 - `/faq` - Domande frequenti
 - `/google` - Servizi Google (Ads, LSA, Profilo)
 - `/privacy` - Privacy & cookie
@@ -22,7 +23,8 @@ Online su **[alessiopes.it](https://alessiopes.it)**. Realizzato in **Angular** 
 - Angular 22, componenti standalone, routing lazy per pagina
 - Prerendering statico: ogni pagina è HTML pronto al build (`outputMode: static`)
 - Design system in CSS globale (`src/styles.css`), tema dark/light persistente
-- Nessun CMS, nessun backend (storage immagini previsto in futuro)
+- Nessun CMS, nessun backend
+- CTA WhatsApp unica con messaggio precompilato e click tracciati senza cookie (Cloudflare Worker)
 
 ## Setup locale
 
@@ -52,4 +54,4 @@ Checklist completa e dettagli per gli articoli blog in `CLAUDE.md`.
 
 ## Stato
 
-Online (MVP). Recapiti reali (WhatsApp, email sul dominio). Progetti, recensioni e foto restano nascosti finché non ci sono contenuti reali (dettagli in `CLAUDE.md`).
+Online. Recapiti reali (WhatsApp, email sul dominio), caso studio e recensione verificata su Trustpilot (dettagli in `CLAUDE.md`).
