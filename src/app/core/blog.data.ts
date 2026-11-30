@@ -72,8 +72,8 @@ export const ARTICLES: Article[] = [
     cta: {
       service: 'interventi',
       heading: 'Il tuo cancello regge ma cigola?',
-      text: 'Lo sistemiamo senza rifarlo: prima ti dico quante ore servono.',
-      end: { service: 'verifica', heading: 'Non sai quanto regge?', text: 'Te lo dico io, con una verifica.' },
+      text: 'Se si può, lo sistemiamo senza rifarlo: prima ti dico quante ore servono.',
+      end: { service: 'verifica', heading: 'Non sai quanto regge?', text: 'Te lo dico io, con una verifica di dati, backup e privacy.' },
     },
     keywords: 'sito fai da te, rifare o sistemare il sito, sito wordpress fatto da me, conviene rifare il sito',
     faq: [
