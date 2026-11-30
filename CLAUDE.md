@@ -151,7 +151,7 @@ Da rispettare sempre, per non rovinare la SEO e l'accessibilità:
 - `<app-wa-cta>`: `variant="box"` (articoli) o `"btn"`; `service="<id>"` prende il nome da `SERVICES`; `source` = posizione per il tracking. Nelle card di `/servizi` e `/google` c'è sotto il bottone principale; per verifica, prototipo e interventi è il bottone principale. FAB, footer, contatti e box autore usano il contesto della pagina (`ContactService.pageMsg`). Il preventivo tiene il suo messaggio col riepilogo del configuratore e accetta `?tipo=<id>` e `?google=profilo|ads|lsa` per preselezionare le voci. Ogni rotta non-articolo ha `data.pageName`.
 - **Tracking**: ogni click manda un ping cookieless (`TrackService.event('wa', source)` -> `?e=wa&p=<pagina>&src=<posizione>`) al Worker `ap-track`, che notifica su Telegram. Codice v2 del Worker e istruzioni nella guida privata `A:\dev\_business\tracking-cloudflare-worker.md`. Dichiarato in `/privacy` (sezione 3). Cloudflare Web Analytics non supporta eventi.
 
-**Regole interne per lavorare sui siti dei clienti con Claude Code**: `A:\dev\_business\regole-lavoro-siti-clienti.md` (fuori dal repo, che è pubblico; l'articolo `lavorare-sul-sito-con-ai-senza-rischi` non deve promettere nulla che quel file non preveda).
+**Regole interne per lavorare sui siti dei clienti con Claude Code**: `A:\dev\_business\regole-lavoro-siti-clienti.md` (fuori dal repo, che è pubblico; l'articolo `lavorare-sul-tuo-sito-senza-rischi` non deve promettere nulla che quel file non preveda).
 
 ## Posizionamento e tono (copy)
 

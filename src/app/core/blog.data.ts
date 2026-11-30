@@ -57,18 +57,18 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
-    slug: 'lavorare-sul-sito-con-ai-senza-rischi',
-    title: "WordPress o Shopify con l'AI, senza rischi",
-    h1: "Come lavoro sul tuo sito WordPress o Shopify con l'AI, senza rischi",
-    dek: "L'AI rende i lavori sul sito più veloci e meno costosi. Le regole che seguo perché il tuo sito, e i dati dei tuoi clienti, non diventino un esperimento.",
+    slug: 'lavorare-sul-tuo-sito-senza-rischi',
+    title: 'Lavorare sul tuo sito, senza rischi',
+    h1: 'Come lavoro sul tuo sito WordPress o Shopify, senza rischi',
+    dek: 'Le regole che seguo ogni volta che metto le mani su un sito: perché il tuo sito, e i dati dei tuoi clienti, restino al sicuro.',
     description:
-      "Come lavoro con l'AI sul tuo sito WordPress, WooCommerce o Shopify: copia di sicurezza, accessi minimi, niente azioni senza conferma e un controllo finale.",
+      'Come lavoro sul tuo sito WordPress, WooCommerce o Shopify: copia di sicurezza, lavoro su una copia, accessi minimi, niente azioni senza conferma e report.',
     category: 'Guida · Metodo',
-    crumb: "Il tuo sito e l'AI, senza rischi",
+    crumb: 'Lavorare sul sito senza rischi',
     datePublished: '2026-11-30',
     dateModified: '2026-11-30',
     dateLabel: '30 novembre 2026',
-    readingMin: 6,
+    readingMin: 4,
     cta: {
       service: 'interventi',
       heading: 'Hai un sito WordPress, WooCommerce o Shopify da sistemare?',
@@ -76,14 +76,14 @@ export const ARTICLES: Article[] = [
       end: { service: 'verifica', heading: "Ti sei fatto qualcosa da solo con l'AI?", text: 'Te lo verifico io, con le stesse regole.' },
     },
     keywords:
-      "modificare sito wordpress con ai, ai shopify sicurezza, dare accesso al sito a uno sviluppatore, prompt injection sito",
+      'modifiche sito wordpress sicurezza, dare accesso al sito a uno sviluppatore, backup sito prima delle modifiche, lavorare su shopify in sicurezza',
     faq: [
       {
-        q: 'Devo darti la password di amministratore del sito?',
-        a: 'No. Creiamo un accesso dedicato solo a me, con i permessi che servono per quel lavoro. Su WordPress è una password per le applicazioni, su Shopify un account collaboratore. A fine lavoro lo chiudo e ti dico quando.',
+        q: 'Devo darti la password di amministratore?',
+        a: 'No. Creiamo un accesso dedicato solo a me, con i permessi che servono per quel lavoro: su WordPress una password per le applicazioni, su Shopify un account collaboratore. A fine lavoro lo chiudo.',
       },
       {
-        q: "Se l'AI sbaglia, il mio sito si rompe?",
+        q: 'Se qualcosa va storto, il mio sito si rompe?',
         a: 'Il sito online no: lavoro su una copia, non sul sito che usano i tuoi clienti. Prima di iniziare faccio una copia di sicurezza e controllo che si possa ripristinare. Le modifiche vanno online solo dopo il controllo finale.',
       },
       {
