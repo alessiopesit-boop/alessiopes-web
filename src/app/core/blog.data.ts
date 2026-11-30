@@ -154,7 +154,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: 'Quanto costa mantenere un e-commerce ogni anno?',
-        a: "Più di una vetrina: serve un server vero (qualche centinaio di euro l'anno) perché il negozio deve reggere traffico, pagamenti e ordini insieme. A parte c'è il budget pubblicitario, che va a Google o Meta e decidi tu: un negozio senza visite non vende.",
+        a: "Più di una vetrina: serve un server vero, perché il negozio deve reggere traffico, pagamenti e ordini insieme. I costi annui sono nel listino, nella pagina servizi. A parte c'è il budget pubblicitario, che va a Google o Meta e decidi tu: un negozio senza visite non vende.",
       },
     ],
   },
@@ -211,7 +211,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: 'Quanto costa mantenere il sito ogni anno?',
-        a: 'Per un sito vetrina servono dominio e hosting, circa 90€/anno. Portali ed e-commerce costano di più perché richiedono un server. La manutenzione è sempre facoltativa.',
+        a: 'Per un sito vetrina servono dominio e hosting; portali ed e-commerce costano di più perché richiedono un server. I costi annui sono nel listino, nella pagina servizi. La manutenzione è sempre facoltativa.',
       },
       {
         q: 'Meglio WordPress o su misura?',
@@ -293,7 +293,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: 'Quanto budget serve per la pubblicità?',
-        a: 'Molte attività locali partono con ~10-15€ al giorno su Google Ads. Il budget è tuo, va direttamente a Google e lo decidi (e lo fermi) tu quando vuoi.',
+        a: 'Molte attività locali partono con ~10-15€ al giorno su Google Ads. Il budget è tuo, va direttamente a Google e lo decidi (e lo fermi) tu quando vuoi.', // check-prezzi: mercato
       },
     ],
   },
