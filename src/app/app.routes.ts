@@ -39,7 +39,7 @@ export const routes: Routes = [
     data: {
       pageName: 'progetti',
       description:
-        'Il mio primo sito per un cliente (vetrina per un termoidraulico) più due progetti personali in Angular. Esempi reali di come lavoro, online e visitabili.',
+        'Caso studio: sito e Google Ads per un termoidraulico, General Services 2013. Più due progetti personali e demo. Esempi reali di come lavoro, online e visitabili.',
     },
     loadComponent: () => import('./pages/progetti/progetti').then((m) => m.Progetti),
   },

@@ -3,17 +3,85 @@
   <div class="wrap inner">
     <span class="kicker">Progetti</span>
     <h1>Cose che ho già <span class="brace">messo online</span>.</h1>
-    <p>Il primo sito online per un cliente vero, più due progetti costruiti da zero per mostrare cosa so fare: un e-commerce completo e una web app installabile. Tutto online e visitabile davvero.</p>
+    <p>Un caso reale, con un cliente vero e i risultati che mi ha raccontato, più due progetti personali costruiti da zero per mostrare cosa so fare. Tutto online e visitabile davvero.</p>
   </div>
 </header>
 
 <main>
+  <!-- CASO STUDIO: General Services 2013 (fatti approvati dal titolare, novembre 2026) -->
+  <section class="block tight" id="general-services-2013">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <h2 class="sec-title"><span class="num mono">01</span>Caso studio: General Services 2013</h2>
+          <p class="sec-note" style="margin-top:10px;">// Termoidraulico · sito vetrina su misura + Google Ads.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://www.generalservices2013.it" target="_blank" rel="noopener">Visita il sito <span class="arrow">↗</span></a>
+      </div>
+
+      <div class="case-head reveal">
+        <div class="card-media">
+          <div class="media-status"><span class="status live"><span class="led"></span>Online</span></div>
+          <img src="/projects/general-services-2013.webp" width="1000" height="625" alt="Schermata del sito di General Services 2013, termoidraulico: chiamata e WhatsApp in evidenza, servizi e zone servite." />
+        </div>
+        <div class="case-steps">
+          <div class="why">
+            <span class="g mono">01 · situazione</span>
+            <h3>Da dove partiva</h3>
+            <p>Aveva un sito WordPress di 2-3 anni prima, costruito su un tema con i contenuti dimostrativi: secondo il titolare era vecchio, non funzionava bene e non portava richieste. L'attività era solida, ma c'erano fasce orarie senza lavoro e qualche preoccupazione per il futuro. Stava valutando un'agenzia con un canone di circa 2.500€ l'anno per sito e marketing, ma gli sembrava un costo troppo alto.</p>
+          </div>
+          <div class="why">
+            <span class="g mono">02 · cosa ho fatto</span>
+            <h3>Sito nuovo e annunci su Google</h3>
+            <ul class="case-list">
+              <li><b>Nuovo sito, online da inizio 2026</b>: una pagina veloce, pensata per il telefono, con chiamata e WhatsApp sempre in vista, servizi, zone servite, recensioni Google e certificazioni (centro assistenza autorizzato Baltur, F-Gas, DM 37/2008).</li>
+              <li><b>Campagne Google Ads</b>, attive da febbraio 2026 e gestite da me: ricerca per caldaie, climatizzatori e idraulica, più una campagna per urgenze e allacci, sulle zone del litorale sud di Roma e dei Castelli.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="why case-results reveal">
+        <span class="g mono">03 · risultati · riferiti dal titolare, novembre 2026</span>
+        <h3>Cosa è cambiato</h3>
+        <ul class="case-list">
+          <li>Ha lavoro tutti i giorni e fissa circa <b>2-3 appuntamenti al giorno</b> da sito e annunci.</li>
+          <li>Non ha più fasce orarie vuote e ha <b>assunto un dipendente in più</b>.</li>
+          <li>Ha rinunciato all'agenzia.</li>
+          <li>Una cliente gli ha raccontato che, qualunque cosa cercasse, su Google trovava sempre lui.</li>
+        </ul>
+        <!-- [DATI GOOGLE ADS: DA AGGIUNGERE DOPO VERIFICA] - conversioni, costi, clic: non pubblicare finché non sono verificati. -->
+        @if (false) {
+          <p class="case-ads mono">[DATI GOOGLE ADS: DA AGGIUNGERE DOPO VERIFICA]</p>
+        }
+        <p class="vs-line mono">La crescita arriva soprattutto da annunci e chiamate dirette. <b>La ricerca naturale su Google è il prossimo passo.</b></p>
+      </div>
+
+      <div class="case-foot reveal">
+        <div class="review">
+          <div class="stars" aria-label="5 stelle">★★★★★</div>
+          <p class="quote">«Ottimo il livello e la professionalità. Si è subito notato la differenza con quanto avevo prima, devo dire pienamente soddisfatto.»</p>
+          <div class="who"><span class="av mono">G</span><div><div class="nm">Gavino Masala</div><div class="ac mono">Titolare, General Services 2013</div></div></div>
+          <a class="gbadge mono" href="https://it.trustpilot.com/reviews/6a5dd418fcf7dfab3d1553dd" target="_blank" rel="noopener"><span class="tg">★</span> Recensione verificata su Trustpilot →</a>
+        </div>
+        <!-- [CITAZIONE DA CONFERMARE CON IL CLIENTE]: eventuale frase del titolare, solo se approvata parola per parola. -->
+        <div class="case-cta">
+          <p>Fai un lavoro simile e vuoi lo stesso risultato?</p>
+          <div class="hero-cta">
+            <a routerLink="/servizi" fragment="vetrina" class="btn btn-primary">Il sito vetrina <span class="arrow">→</span></a>
+            <a routerLink="/google" fragment="ads" class="btn btn-ghost">Google Ads <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block tight">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <h2 class="sec-title"><span class="num mono">01</span>Tutti i lavori</h2>
-          <p class="sec-note" style="margin-top:10px;">// Un cliente reale e due progetti che mostrano le mie capacità.</p>
+          <h2 class="sec-title"><span class="num mono">02</span>Progetti personali e demo</h2>
+          <p class="sec-note" style="margin-top:10px;">// Non sono lavori per clienti: li ho costruiti io per mostrare cosa so fare.</p>
         </div>
         <div class="view-toggle" role="tablist" aria-label="Modalità vista progetti">
           <button type="button" [class.active]="view() === 'grid'" [attr.aria-pressed]="view() === 'grid'" (click)="setView('grid')">
@@ -29,19 +97,6 @@
 
       <div class="proj-grid reveal" [class.is-list]="view() === 'list'">
 
-        <a class="card" href="https://generalservices2013.it" target="_blank" rel="noopener">
-          <div class="card-media">
-            <div class="media-status"><span class="status live"><span class="led"></span>Online</span></div>
-            <img src="/projects/general-services-2013.webp" width="1000" height="625" loading="lazy" alt="Schermata del sito vetrina di General Services 2013, termoidraulico: servizi e contatti in evidenza." />
-          </div>
-          <div class="card-content">
-            <div class="card-top"><span class="card-idx mono">/01</span><span class="ptype">Sito vetrina · cliente</span></div>
-            <h3>General Services 2013</h3>
-            <p>Sito vetrina per un termoidraulico: servizi, zona di intervento e contatti in evidenza, pensato per farsi trovare su Google in zona. Costruito in Angular con prerendering statico.</p>
-            <div class="tags"><span class="tag">Angular</span><span class="tag">Sito vetrina</span><span class="tag">SEO locale</span></div>
-            <span class="card-link ext mono">Visita il sito <span class="arrow">↗</span></span>
-          </div>
-        </a>
 
         <a class="card" href="https://alessiopesit-boop.github.io/krating-daeng/" target="_blank" rel="noopener">
           <div class="card-media">
@@ -49,9 +104,10 @@
             <img src="/projects/krating-daeng.webp" width="1000" height="625" loading="lazy" alt="Schermata dell'e-commerce Suea Fai: hero rosso con la bottiglia del tonico energetico in vetro." />
           </div>
           <div class="card-content">
-            <div class="card-top"><span class="card-idx mono">/02</span><span class="ptype">E-commerce demo · progetto personale</span></div>
+            <div class="card-top"><span class="card-idx mono">/01</span><span class="ptype">Progetto personale · demo</span></div>
             <h3>Suea Fai · e-commerce</h3>
             <p>E-commerce single-page per un brand (fittizio) di tonico energetico: catalogo, schede prodotto, carrello e checkout simulato, bilingue. Costruito in Angular, senza backend.</p>
+            <p class="demo-why mono">Dimostra: un negozio completo, dal catalogo al checkout, veloce e in due lingue.</p>
             <div class="tags"><span class="tag">Angular</span><span class="tag">E-commerce</span><span class="tag">Bilingue</span></div>
             <span class="card-link ext mono">Visita la demo <span class="arrow">↗</span></span>
           </div>
@@ -63,9 +119,10 @@
             <img src="/projects/guess-the-char.webp" width="1000" height="625" loading="lazy" alt="Schermata della web app Guess the Char: griglia di caratteri di diverse scritture del mondo." />
           </div>
           <div class="card-content">
-            <div class="card-top"><span class="card-idx mono">/03</span><span class="ptype">Web app · PWA · progetto personale</span></div>
+            <div class="card-top"><span class="card-idx mono">/02</span><span class="ptype">Progetto personale · demo · web app</span></div>
             <h3>Guess the Char</h3>
             <p>Quiz per riconoscere i sistemi di scrittura del mondo (hiragana, hangul, arabo…): quattro modalità di gioco, classifiche e sfide. Web app installabile, costruita in Angular.</p>
+            <p class="demo-why mono">Dimostra: un'app che si installa sul telefono, con più modalità e classifiche.</p>
             <div class="tags"><span class="tag">Angular</span><span class="tag">PWA</span><span class="tag">Gioco</span></div>
             <span class="card-link ext mono">Apri la web app <span class="arrow">↗</span></span>
           </div>
