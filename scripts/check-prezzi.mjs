@@ -20,10 +20,15 @@ const ALLOWED = [
   'src/app/pages/preventivo/',
 ];
 const EXT = /\.(html|ts|mjs)$/;
-// Cifra + € / euro / EUR, oppure € + cifra. "2 milioni di euro" e "qualche centinaio di euro" non sono prezzi.
-const MONEY = /\d[\d.,]*\s*(?:€|euro\b|EUR\b)|€\s*\d/i;
+// Cifra + € / euro / EUR (anche "k€", "euros"), oppure €/EUR/euro + cifra, e le entità HTML dell'euro.
+// "2 milioni di euro" e "qualche centinaio di euro" non sono prezzi.
+const MONEY = /\d[\d.,]*\s*k?(?:€|euros?\b|EUR\b|&euro;|&#8364;|\\u20ac)|(?:€|&euro;|&#8364;|\bEUR|\beuro)\s*\d/i;
 const MARK_TS = /\/\/\s*check-prezzi:\s*mercato/;
-const MARK_HTML = /<([a-z][a-z0-9-]*)\b[^>]*\bdata-mercato\b[^>]*>[\s\S]*?<\/\1>/gi;
+// Solo elementi "in linea" (span, b, strong, em): un contenitore marcato nasconderebbe anche i miei prezzi.
+const MARK_HTML = /<(span|b|strong|em)\b[^>]*\sdata-mercato(?=[\s>=])[^>]*>[\s\S]*?<\/\1>/gi;
+// Chi può importare il listino: le tre pagine ammesse e il SeoService (JSON-LD).
+const IMPORT_PREZZI = /from\s+['"][^'"]*core\/prezzi['"]/;
+const IMPORT_OK = ['src/app/core/seo.service.ts'];
 
 function walk(p, out = []) {
   const abs = join(ROOT, p);
@@ -40,6 +45,7 @@ for (const file of SCAN.flatMap((p) => walk(p))) {
   // Toglie le cifre marcate come mercato mantenendo le righe (per i numeri di riga).
   if (file.endsWith('.html')) text = text.replace(MARK_HTML, (m) => m.replace(/[^\n]/g, ' '));
   text.split(/\r?\n/).forEach((line, i) => {
+    if (IMPORT_PREZZI.test(line) && !IMPORT_OK.includes(file)) found.push(`${file}:${i + 1}  importa prezzi.ts fuori da /servizi, /google, /preventivo`);
     if (MARK_TS.test(line)) return;
     const m = line.match(MONEY);
     if (m) found.push(`${file}:${i + 1}  ${line.trim().slice(0, 140)}`);

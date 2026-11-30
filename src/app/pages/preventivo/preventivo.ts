@@ -345,8 +345,9 @@ export class Preventivo {
     this.note.set('');
   }
 
+  /** 1740 -> "1.740" (stesso formato del listino). */
   private fmt(n: number): string {
-    return n.toLocaleString('it-IT');
+    return eur(n).slice(0, -1);
   }
   private round10(n: number): number {
     return Math.round(n / 10) * 10;
