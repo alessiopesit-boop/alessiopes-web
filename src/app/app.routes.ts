@@ -12,6 +12,7 @@ const AI_SITO = ARTICLE_BY_SLUG['ai-per-fare-un-sito-web'];
 const RIFARE_SITO = ARTICLE_BY_SLUG['quando-rifare-il-sito-web'];
 const ACCESSIBILITA = ARTICLE_BY_SLUG['accessibilita-e-commerce-obbligo'];
 const SITO_SENZA_RISCHI = ARTICLE_BY_SLUG['lavorare-sul-tuo-sito-senza-rischi'];
+const STRUMENTO_AI = ARTICLE_BY_SLUG['strumento-fatto-con-ai-10-domande'];
 
 export const routes: Routes = [
   {
@@ -133,6 +134,15 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/blog/quando-rifare-il-sito-web/quando-rifare-il-sito-web').then(
         (m) => m.QuandoRifareIlSito,
+      ),
+  },
+  {
+    path: 'blog/strumento-fatto-con-ai-10-domande',
+    title: STRUMENTO_AI.title + ' · Alessio Pes',
+    data: { description: STRUMENTO_AI.description, article: STRUMENTO_AI },
+    loadComponent: () =>
+      import('./pages/blog/strumento-fatto-con-ai-10-domande/strumento-fatto-con-ai-10-domande').then(
+        (m) => m.StrumentoFattoConAi,
       ),
   },
   {

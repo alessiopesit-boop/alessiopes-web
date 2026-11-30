@@ -121,10 +121,15 @@ export class ArticleComponent {
         });
       }
 
-      // Box WhatsApp a metà: prima dell'h2 (di primo livello, quindi mai dentro un elenco)
-      // più vicino al 50% del testo. Esclusa la prima sezione e le FAQ finali.
+      // Box WhatsApp a metà: prima dell'h2 marcato `data-cta-before`, se l'articolo lo fissa;
+      // altrimenti prima dell'h2 (di primo livello, quindi mai dentro un elenco) più vicino
+      // al 50% del testo. Esclusa la prima sezione e le FAQ finali.
       const mid = root.querySelector('[data-wa-mid]') as HTMLElement | null;
-      if (mid) {
+      const fixed = prose.querySelector(':scope > h2[data-cta-before]');
+      if (mid && fixed) {
+        prose.insertBefore(mid, fixed);
+        mid.hidden = false;
+      } else if (mid) {
         const total = (prose.textContent || '').length;
         const h2s = (Array.from(prose.querySelectorAll(':scope > h2')) as HTMLElement[]).filter(
           (h, i) => i > 0 && !/domande frequenti/i.test(h.textContent || ''),
