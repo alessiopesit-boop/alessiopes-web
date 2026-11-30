@@ -143,6 +143,9 @@ export class Preventivo {
       const q = this.route.snapshot.queryParamMap;
       const i = this.types.findIndex((t) => t.val === q.get('tipo'));
       if (i >= 0) this.typeIdx.set(i);
+      // Arrivo da /google con ?google=profilo|ads|lsa: preseleziono la voce Google.
+      const g = ['', 'profilo', 'ads', 'lsa'].indexOf(q.get('google') || '');
+      if (g > 0) this.googleIdx.set(g);
       // Provenienza da campagne (UTM): la infilo nel messaggio precompilato per il tracking manuale.
       // Cookieless: leggo solo i query param dell'URL, nessun cookie/tag.
       const parts = [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean);

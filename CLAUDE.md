@@ -117,7 +117,7 @@ Attuali:
 Da rispettare sempre, per non rovinare la SEO e l'accessibilità:
 
 1. **Una sola `<h1>` per pagina**, poi heading **senza salti** (`h1` -> `h2` -> `h3`, mai `h2` -> `h4`). Lighthouse penalizza i salti.
-2. **`title` e `data.description` univoci** su ogni rotta (`app.routes.ts`): li legge il `SeoService`. Title ~50-60 caratteri, description ~150-160, con le parole che la gente cerca davvero (una keyword principale per pagina).
+2. **`title` e `data.description` univoci** su ogni rotta (`app.routes.ts`): li legge il `SeoService`. Title entro 60 caratteri **compreso il suffisso " · Alessio Pes"** (negli articoli il `title` del registro resta quindi entro ~46), description entro 155, con le parole che la gente cerca davvero (una keyword principale per pagina).
 3. **Aggiungi la nuova rotta a `public/sitemap.xml`** (e, se serve, a `robots.txt`).
 4. **Link interni** tra pagine correlate, con testo descrittivo (no "clicca qui").
 5. **Immagini**: `alt` sensato, formato **WebP**, **dimensioni esplicite** (`width`/`height` anti-CLS), `loading="lazy"` sotto la piega.
@@ -145,7 +145,7 @@ Da rispettare sempre, per non rovinare la SEO e l'accessibilità:
 ## CTA WhatsApp e tracciamento click
 
 - **Un solo punto**: `ContactService` (`core/contact.service.ts`) ha il numero (`WHATSAPP`), `waHref(text)` (codifica con `encodeURIComponent`, accenti e « » compresi) e i messaggi `waMsg`: articoli "ho letto l'articolo «titolo»…", servizi "mi interessa: <nome>…", altre pagine "ho visto il tuo sito (pagina: <data.pageName>)…". Mai scrivere link `wa.me` a mano.
-- `<app-wa-cta>`: `variant="box"` (articoli) o `"btn"`; `service="<id>"` prende il nome da `SERVICES`; `source` = posizione per il tracking. Nelle card di `/servizi` e `/google` c'è sotto il bottone principale; per verifica, prototipo e interventi è il bottone principale. FAB, footer, contatti e box autore usano il contesto della pagina (`ContactService.pageMsg`). Il preventivo tiene il suo messaggio col riepilogo del configuratore. Ogni rotta non-articolo ha `data.pageName`.
+- `<app-wa-cta>`: `variant="box"` (articoli) o `"btn"`; `service="<id>"` prende il nome da `SERVICES`; `source` = posizione per il tracking. Nelle card di `/servizi` e `/google` c'è sotto il bottone principale; per verifica, prototipo e interventi è il bottone principale. FAB, footer, contatti e box autore usano il contesto della pagina (`ContactService.pageMsg`). Il preventivo tiene il suo messaggio col riepilogo del configuratore e accetta `?tipo=<id>` e `?google=profilo|ads|lsa` per preselezionare le voci. Ogni rotta non-articolo ha `data.pageName`.
 - **Tracking**: ogni click manda un ping cookieless (`TrackService.event('wa', source)` -> `?e=wa&p=<pagina>&src=<posizione>`) al Worker `ap-track`, che notifica su Telegram. Codice v2 del Worker e istruzioni nella guida privata `A:\dev\_business\tracking-cloudflare-worker.md`. Dichiarato in `/privacy` (sezione 3). Cloudflare Web Analytics non supporta eventi.
 
 ## Posizionamento e tono (copy)
