@@ -159,7 +159,7 @@ export const routes: Routes = [
     data: {
       pageName: 'preventivo',
       description:
-        'Calcola online il preventivo del tuo sito web in un minuto: scegli cosa ti serve e hai una stima chiara, gratis e senza impegno, poi me la mandi su WhatsApp.',
+        'Calcola online il preventivo del tuo sito web in un minuto: scegli cosa ti serve e hai una stima chiara, gratis e senza impegno, da mandarmi su WhatsApp.',
     },
     loadComponent: () => import('./pages/preventivo/preventivo').then((m) => m.Preventivo),
   },
@@ -169,7 +169,7 @@ export const routes: Routes = [
     data: {
       pageName: 'farsi trovare su Google',
       description:
-        'Farsi trovare su Google con Profilo Google, Google Ads e Local Services Ads: come funzionano, quanto costano e da dove conviene partire per la tua attività.',
+        'Farsi trovare su Google con Profilo Google, Google Ads e Local Services Ads: come funzionano, quanto costano e da dove conviene partire per la tua zona.',
     },
     loadComponent: () => import('./pages/google/google').then((m) => m.Google),
   },
@@ -199,7 +199,7 @@ export const routes: Routes = [
     data: {
       pageName: 'privacy',
       description:
-        'Informativa privacy e cookie del sito di Alessio Pes: quali dati tratto, come e i tuoi diritti. Solo cookie tecnici e statistiche anonime, nessuna profilazione.',
+        'Informativa privacy e cookie di Alessio Pes: quali dati tratto, come e i tuoi diritti. Solo cookie tecnici e statistiche anonime, nessuna profilazione.',
     },
     loadComponent: () => import('./pages/privacy/privacy').then((m) => m.Privacy),
   },

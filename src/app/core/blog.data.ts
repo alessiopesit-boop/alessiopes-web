@@ -56,11 +56,11 @@ export interface Article {
 export const ARTICLES: Article[] = [
   {
     slug: 'accessibilita-e-commerce-obbligo',
-    title: "Accessibilità e-commerce: l'obbligo EAA spiegato chiaro",
+    title: "Accessibilità e-commerce: l'obbligo EAA",
     h1: 'Accessibilità del sito e-commerce: cosa chiede la legge e come metterti in regola',
     dek: "Dal 28 giugno 2025 chi vende online ai consumatori deve avere un sito accessibile. Chi è obbligato, chi è esentato, cosa controllare davvero e perché un widget non basta.",
     description:
-      "Accessibilità e-commerce: cosa prevede l'European Accessibility Act (D.Lgs. 82/2022), chi è obbligato e chi è esentato, cosa controllare e come metterti in regola.",
+      "Accessibilità e-commerce: cosa prevede l'European Accessibility Act (D.Lgs. 82/2022), chi è obbligato, chi è esentato e come metterti in regola.",
     category: 'Guida · Normativa',
     crumb: 'Accessibilità e-commerce',
     datePublished: '2026-10-30',
@@ -91,11 +91,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'quanto-costa-un-ecommerce',
-    title: 'Quanto costa un e-commerce? Costi e prezzi reali 2026',
+    title: 'Quanto costa un e-commerce nel 2026?',
     h1: 'Quanto costa un e-commerce? La guida a costi e prezzi reali',
     dek: 'Aprire un negozio online: cifre vere per un e-commerce sul tuo gestionale o su misura, cosa fa salire il conto, i costi che restano ogni anno e dove si perdono (o si guadagnano) le vendite.',
     description:
-      'Quanto costa un e-commerce? Costi e prezzi reali di un negozio online su misura o sul tuo gestionale, cosa fa salire il conto e le voci che restano ogni anno.',
+      'Quanto costa un e-commerce? Prezzi reali di un negozio online su misura o sul tuo gestionale, cosa fa salire il conto e le voci che restano ogni anno.',
     category: 'Guida · Prezzi',
     crumb: 'Quanto costa un e-commerce',
     datePublished: '2026-07-24',
@@ -122,15 +122,15 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'magazzino-unico-negozio-e-ecommerce',
-    title: 'Magazzino unico tra negozio ed e-commerce: come farlo',
+    title: 'Magazzino unico tra negozio ed e-commerce',
     h1: 'Magazzino unico tra negozio ed e-commerce: come smettere di vendere ciò che non hai',
     dek: "Vendi in negozio e online, ma le giacenze non tornano mai: ordini su prodotti finiti, rimborsi, clienti delusi. Come collegare cassa, gestionale e sito perché il magazzino sia uno solo.",
     description:
-      "Magazzino unico tra negozio fisico ed e-commerce: come collegare cassa, gestionale e sito per avere giacenze sempre giuste ed evitare ordini su prodotti esauriti.",
+      "Magazzino unico tra negozio ed e-commerce: come collegare cassa, gestionale e sito per avere giacenze giuste ed evitare ordini su prodotti esauriti.",
     category: 'Guida · E-commerce',
     crumb: 'Magazzino unico negozio ed e-commerce',
     datePublished: '2026-10-30',
-    dateModified: '2026-10-30',
+    dateModified: '2026-11-30',
     dateLabel: '30 ottobre 2026',
     readingMin: 6,
     cta: { service: 'ecommerce', heading: "Il tuo magazzino non torna?", text: "Raccontami che gestionale usi e come vendi: ti dico quale strada ha senso per te, anche se è un modulo da poche centinaia di euro." },
@@ -153,11 +153,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'quanto-costa-un-sito-web',
-    title: 'Quanto costa un sito web nel 2026? Guida ai prezzi reali',
+    title: 'Quanto costa un sito web nel 2026?',
     h1: 'Quanto costa un sito web nel 2026? La guida ai prezzi reali',
     dek: 'Cifre vere, non "a partire da" buttati a caso: quanto spendere per un sito vetrina, un e-commerce o un gestionale, cosa fa salire il conto e dove puoi risparmiare senza pentirtene.',
     description:
-      'Quanto costa davvero un sito web per una piccola attività nel 2026? Prezzi reali per vetrina, e-commerce e gestionale, cosa li fa salire e come non pagare troppo.',
+      'Quanto costa un sito web per una piccola attività nel 2026? Prezzi reali per vetrina, e-commerce e gestionale, cosa li fa salire e come non pagare troppo.',
     category: 'Guida · Prezzi',
     crumb: 'Quanto costa un sito web',
     datePublished: '2026-06-24',
@@ -183,7 +183,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'wordpress-o-sito-su-misura',
-    title: 'WordPress o sito su misura: quale conviene davvero?',
+    title: 'WordPress o sito su misura: quale conviene?',
     h1: 'WordPress o sito su misura: quale conviene davvero?',
     dek: 'Quando WordPress basta e quando conviene il su misura: costi, velocità, sicurezza e limiti, spiegati senza tecnicismi.',
     description:
@@ -209,7 +209,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'sito-web-o-pagina-facebook',
-    title: 'Sito web o pagina Facebook? Perché ti serve un sito',
+    title: 'Sito web o pagina Facebook? Ti serve un sito',
     h1: 'Sito web o pagina Facebook? Perché alla tua attività serve un sito',
     dek: 'La pagina social è di chi te la ospita, il sito è tuo. Cosa cambia per farti trovare su Google, per la credibilità e per non perdere i contatti dei clienti.',
     description:
@@ -235,7 +235,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'farsi-trovare-su-google',
-    title: 'Farsi trovare su Google: la guida per piccole attività',
+    title: 'Farsi trovare su Google: la guida pratica',
     h1: 'Farsi trovare su Google: la guida per piccole attività',
     dek: 'Profilo Google, posizionamento naturale e pubblicità: cosa sono, quanto costano e da dove conviene partire per farti trovare da chi cerca quello che offri.',
     description:
@@ -261,7 +261,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'sito-vetrina-cos-e-a-chi-serve',
-    title: "Sito vetrina: cos'è, a chi serve e cosa deve avere",
+    title: "Sito vetrina: cos'è e a chi serve",
     h1: "Sito vetrina: cos'è, a chi serve e cosa deve avere",
     dek: 'Il sito più semplice e più richiesto: cosa contiene, per quali attività è perfetto e quali elementi non possono mancare per trasformarlo in contatti veri.',
     description:
@@ -287,7 +287,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'ai-per-fare-un-sito-web',
-    title: "L'AI può farmi il sito da sola? Cosa cambia davvero",
+    title: "L'AI può farmi il sito da sola?",
     h1: "L'AI può farmi il sito da sola? Cosa cambia (e cosa no)",
     dek: "Generatori e ChatGPT sembrano fare tutto in un clic. Cosa fa bene l'AI, cosa non sa fare da sola e perché un sito che funziona ha ancora bisogno di una persona che sa cosa sta facendo.",
     description:
@@ -318,7 +318,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'quando-rifare-il-sito-web',
-    title: 'Il sito è vecchio: quando conviene rifarlo (e perché)',
+    title: 'Sito vecchio: quando conviene rifarlo',
     h1: 'Il sito è vecchio: quando conviene rifarlo (e perché)',
     dek: 'I segnali che è ora di cambiare, cosa ti costa davvero tenere un sito datato e come rifarlo senza perdere i contenuti e le posizioni che hai già su Google.',
     description:
