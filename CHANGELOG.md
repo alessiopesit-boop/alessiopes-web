@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.1](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.14.0...v1.14.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **prezzi:** i prezzi compaiono solo in servizi, google e preventivo ([#103](https://github.com/alessiopesit-boop/alessiopes-web/issues/103)) ([caf3e55](https://github.com/alessiopesit-boop/alessiopes-web/commit/caf3e55b3289c55f8e54f8a911abff7fc894adcf))
+
 ## [1.14.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.13.0...v1.14.0) (2026-11-30)
 
 
