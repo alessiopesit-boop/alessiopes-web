@@ -1,4 +1,5 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, DOCUMENT } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { Nav } from './shared/nav/nav';
 import { Footer } from './shared/footer/footer';
@@ -21,5 +22,15 @@ export class App {
     inject(SeoService).init();
     inject(TrackService).init();
     this.contact.init();
+    // Anchor links (routerLink + fragment) scroll via window.scrollTo, which ignores CSS scroll-padding:
+    // offset by the fixed nav height, plus the reveal shift if the target has not animated in yet.
+    const doc = inject(DOCUMENT);
+    inject(ViewportScroller).setOffset(() => {
+      const navH = (doc.getElementById('nav')?.getBoundingClientRect().bottom ?? 72) + 16;
+      const id = decodeURIComponent(doc.location.hash.slice(1));
+      const pending = id ? doc.getElementById(id)?.closest<HTMLElement>('.reveal:not(.in)') : null;
+      const shift = pending ? new DOMMatrixReadOnly(getComputedStyle(pending).transform).m42 : 0;
+      return [0, navH + shift];
+    });
   }
 }
