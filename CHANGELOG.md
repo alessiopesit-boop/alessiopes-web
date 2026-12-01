@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.16.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.15.0...v1.16.0) (2026-12-01)
+
+
+### Features
+
+* **blog:** guida all'accessibilità e-commerce più completa ([#112](https://github.com/alessiopesit-boop/alessiopes-web/issues/112)) ([541a5f5](https://github.com/alessiopesit-boop/alessiopes-web/commit/541a5f50e5b44af36dc7ecdae33db67201e3c736))
+* **chi-sono:** lavoro online, in tutta Italia ([#113](https://github.com/alessiopesit-boop/alessiopes-web/issues/113)) ([b7abf7f](https://github.com/alessiopesit-boop/alessiopes-web/commit/b7abf7f970acede4c12db0c814994b7362a249a7))
+* **copy:** testi più brevi e chiari in tutte le pagine ([#117](https://github.com/alessiopesit-boop/alessiopes-web/issues/117)) ([6b0a8fa](https://github.com/alessiopesit-boop/alessiopes-web/commit/6b0a8fa248bc061dfb0c88ff302ec4d745542a19))
+* **nav:** breadcrumb in tutte le pagine ([#119](https://github.com/alessiopesit-boop/alessiopes-web/issues/119)) ([72e571f](https://github.com/alessiopesit-boop/alessiopes-web/commit/72e571ff34aff51e49a9fcc6753b7a67fcf41949))
+* **progetti:** pagina dedicata al caso studio General Services 2013 ([#120](https://github.com/alessiopesit-boop/alessiopes-web/issues/120)) ([8db5123](https://github.com/alessiopesit-boop/alessiopes-web/commit/8db5123574f30a9561019dc1db9b2f1d20a463f0))
+* **servizi:** verifica accessibilità e-commerce ([#110](https://github.com/alessiopesit-boop/alessiopes-web/issues/110)) ([1e744d8](https://github.com/alessiopesit-boop/alessiopes-web/commit/1e744d800c57e3cea7615675ce7963e2db18cb3d))
+
+
+### Bug Fixes
+
+* **blog:** precisazioni sulla guida all'accessibilità e-commerce ([#114](https://github.com/alessiopesit-boop/alessiopes-web/issues/114)) ([7b1f456](https://github.com/alessiopesit-boop/alessiopes-web/commit/7b1f456b4d39631a7f721cbb1f520a3136107c84))
+* **design:** testi più leggibili e gerarchia a tre livelli ([#116](https://github.com/alessiopesit-boop/alessiopes-web/issues/116)) ([0769fce](https://github.com/alessiopesit-boop/alessiopes-web/commit/0769fce2dca51170c4d18bd619b42d6335e9e6b8))
+* **nav:** i link alle sezioni non finiscono sotto la barra in alto ([#118](https://github.com/alessiopesit-boop/alessiopes-web/issues/118)) ([e9ad98a](https://github.com/alessiopesit-boop/alessiopes-web/commit/e9ad98a265238fc65abb2855034ae775d578ff02))
+* **preventivo:** niente domande su Google e punto di partenza per le verifiche ([#115](https://github.com/alessiopesit-boop/alessiopes-web/issues/115)) ([cdbc335](https://github.com/alessiopesit-boop/alessiopes-web/commit/cdbc3350b54ebf343c772058a74dfd41a14e4070))
+
 ## [1.15.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.14.1...v1.15.0) (2026-11-30)
 
 
