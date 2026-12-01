@@ -1,10 +1,11 @@
 import { Component, DOCUMENT, DestroyRef, afterNextRender, inject } from '@angular/core';
+import { Crumbs } from '../../shared/crumbs/crumbs';
 import { RouterLink } from '@angular/router';
 import { RevealDirective } from '../../core/reveal.directive';
 
 @Component({
   selector: 'app-faq',
-  imports: [RouterLink, RevealDirective],
+  imports: [Crumbs, RouterLink, RevealDirective],
   templateUrl: './faq.html',
 })
 export class Faq {

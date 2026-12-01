@@ -1,4 +1,5 @@
 import { Component, afterNextRender, signal } from '@angular/core';
+import { Crumbs } from '../../shared/crumbs/crumbs';
 import { RouterLink } from '@angular/router';
 import { RevealDirective } from '../../core/reveal.directive';
 
@@ -7,7 +8,7 @@ const STORAGE_KEY = 'ap-proj-view';
 
 @Component({
   selector: 'app-progetti',
-  imports: [RouterLink, RevealDirective],
+  imports: [Crumbs, RouterLink, RevealDirective],
   templateUrl: './progetti.html',
 })
 export class Progetti {

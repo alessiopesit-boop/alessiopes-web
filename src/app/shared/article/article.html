@@ -4,6 +4,7 @@
 <header class="art-head">
   <div class="glow"></div>
   <div class="wrap inner">
+    <app-crumbs parent="Guide" parentLink="/blog" [current]="article.crumb" />
     <span class="art-cat">{{ article.category }}</span>
     <h1 class="art-h1">{{ article.h1 }}</h1>
     <p class="art-dek">{{ article.dek }}</p>

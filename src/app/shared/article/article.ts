@@ -1,4 +1,5 @@
 import { Component, ElementRef, afterNextRender, inject, input } from '@angular/core';
+import { Crumbs } from '../../shared/crumbs/crumbs';
 import { RouterLink } from '@angular/router';
 import { ARTICLE_BY_SLUG, ARTICLES, type Article, type ArticleCta } from '../../core/blog.data';
 import { ContactService, waHref, waMsg } from '../../core/contact.service';
@@ -17,7 +18,7 @@ const MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'l
  */
 @Component({
   selector: 'app-article',
-  imports: [RouterLink, WaCta],
+  imports: [Crumbs, RouterLink, WaCta],
   templateUrl: './article.html',
 })
 export class ArticleComponent {

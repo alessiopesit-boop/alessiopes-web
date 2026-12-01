@@ -1,4 +1,5 @@
 import { Component, afterNextRender, signal } from '@angular/core';
+import { Crumbs } from '../../shared/crumbs/crumbs';
 import { RouterLink } from '@angular/router';
 import { RevealDirective } from '../../core/reveal.directive';
 import { ARTICLES, type Article } from '../../core/blog.data';
@@ -8,7 +9,7 @@ const STORAGE_KEY = 'ap-blog-view';
 
 @Component({
   selector: 'app-blog',
-  imports: [RouterLink, RevealDirective],
+  imports: [Crumbs, RouterLink, RevealDirective],
   templateUrl: './blog.html',
 })
 export class Blog {
