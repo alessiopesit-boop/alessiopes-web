@@ -215,7 +215,7 @@ section.block.tight { padding: 80px 0; }
 .svc-card .ix { font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
 .svc-card h3 { font-family: var(--mono); font-size: 21px; font-weight: 700; letter-spacing: -0.01em; margin-top: 14px; }
 .svc-card .for { font-family: var(--mono); font-size: 12.5px; color: var(--accent); margin-top: 8px; }
-.svc-card p { color: var(--muted); font-size: 14.5px; margin-top: 14px; text-wrap: pretty; }
+.svc-card p { color: var(--muted); font-size: 15.5px; margin-top: 14px; text-wrap: pretty; }
 .svc-card .go { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-top: auto; padding-top: 20px; display: inline-flex; align-items: center; gap: 8px; }
 
 /* ---------- STEPS / PROCESSO ---------- */
@@ -223,7 +223,7 @@ section.block.tight { padding: 80px 0; }
 .step { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px; position: relative; }
 .step .n { font-family: var(--mono); font-size: 13px; color: var(--accent); }
 .step h3 { font-family: var(--mono); font-size: 17px; font-weight: 700; margin-top: 12px; letter-spacing: -0.01em; }
-.step p { color: var(--muted); font-size: 14px; margin-top: 10px; text-wrap: pretty; }
+.step p { color: var(--muted); font-size: 15px; margin-top: 10px; text-wrap: pretty; }
 
 /* ---------- PRICING (pagina servizi) ---------- */
 .price-stack { display: flex; flex-direction: column; gap: 22px; }
@@ -239,7 +239,7 @@ section.block.tight { padding: 80px 0; }
 .price .case { color: var(--muted); font-size: 15px; margin-top: 16px; text-wrap: pretty; }
 .price .case b { color: var(--text); font-weight: 600; }
 .price .feat { list-style: none; margin-top: 22px; display: grid; gap: 11px; }
-.price .feat li { font-size: 14.5px; color: var(--text); display: flex; gap: 12px; align-items: flex-start; }
+.price .feat li { font-size: 15px; color: var(--text); display: flex; gap: 12px; align-items: flex-start; }
 .price .feat li::before { content: '✓'; color: var(--accent); font-family: var(--mono); font-weight: 700; flex: none; }
 .price-side { background: var(--panel); border: 1px solid var(--line-2); border-radius: 14px; padding: 28px; position: sticky; top: 92px; }
 .price-side .label { font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
@@ -262,7 +262,7 @@ section.block.tight { padding: 80px 0; }
 .why { border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px; background: var(--bg-2); }
 .why .g { font-family: var(--mono); color: var(--accent); font-size: 13px; }
 .why h3 { font-family: var(--mono); font-size: 16px; font-weight: 700; margin-top: 12px; letter-spacing: -0.01em; }
-.why p { color: var(--muted); font-size: 14px; margin-top: 10px; text-wrap: pretty; }
+.why p { color: var(--muted); font-size: 15.5px; margin-top: 10px; text-wrap: pretty; }
 /* Conteggio colonne specifico, solo da tablet in su: sotto i 761px le griglie
    tornano a 1 colonna (regole responsive piu' avanti). Sostituisce gli stili
    inline che, vincendo sulle media query, schiacciavano le card su mobile. */
@@ -307,7 +307,7 @@ section.block.tight { padding: 80px 0; }
 .card-idx { font-family: var(--mono); font-size: 14px; color: var(--faint); }
 .card-content .ptype { font-family: var(--mono); font-size: 13px; color: var(--accent); }
 .card h3 { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
-.card p { color: var(--muted); font-size: 14.5px; margin-top: 10px; text-wrap: pretty; }
+.card p { color: var(--muted); font-size: 15.5px; margin-top: 10px; text-wrap: pretty; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .tag { font-family: var(--mono); font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; }
 .card-link { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-top: auto; padding-top: 20px; display: inline-flex; align-items: center; gap: 8px; }
@@ -371,7 +371,7 @@ section.block.tight { padding: 80px 0; }
 /* La risposta entra con una piccola animazione all'apertura. */
 .faq details[open] .ans { animation: faqAns .3s ease; }
 @keyframes faqAns { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-.faq .ans { color: var(--muted); font-size: 15px; padding: 0 40px 24px 0; max-width: 70ch; text-wrap: pretty; }
+.faq .ans { color: var(--muted); font-size: 16px; padding: 0 40px 24px 0; max-width: 70ch; text-wrap: pretty; }
 .faq .ans a { color: var(--accent); }
 .faq-group { margin-top: 68px; }
 .faq-group:first-of-type { margin-top: 0; }
@@ -559,7 +559,7 @@ footer { border-top: 1px solid var(--line); padding: 44px 0; }
 .mkt-card:hover { border-color: color-mix(in oklch, var(--accent) 50%, var(--line)); transform: translateY(-3px); }
 .mkt-card .ix { font-family: var(--mono); font-size: 12.5px; color: var(--accent); }
 .mkt-card h3 { font-family: var(--mono); font-size: 19px; font-weight: 700; margin-top: 12px; letter-spacing: -0.01em; }
-.mkt-card p { color: var(--muted); font-size: 14px; margin-top: 12px; text-wrap: pretty; flex: 1; }
+.mkt-card p { color: var(--muted); font-size: 15px; margin-top: 12px; text-wrap: pretty; flex: 1; }
 .mkt-price { display: flex; gap: 8px; align-items: baseline; margin-top: 18px; flex-wrap: wrap; }
 .mkt-price .ot { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--text); }
 .mkt-price .mo { font-family: var(--mono); font-size: 13px; color: var(--accent-2); }
@@ -575,7 +575,7 @@ a.mkt-card:hover::after { opacity: 1; transform: none; }
 .trust { border: 1px solid var(--line); border-radius: 13px; padding: 22px 20px; background: var(--bg-2); }
 .trust .tg { font-family: var(--mono); font-size: 22px; color: var(--accent); line-height: 1; }
 .trust h3 { font-family: var(--mono); font-size: 15px; font-weight: 700; margin-top: 12px; letter-spacing: -0.01em; }
-.trust p { color: var(--muted); font-size: 13.5px; margin-top: 8px; text-wrap: pretty; }
+.trust p { color: var(--muted); font-size: 14.5px; margin-top: 8px; text-wrap: pretty; }
 
 /* card progetto cliccabile */
 a.card { color: inherit; }
@@ -596,7 +596,7 @@ a.card { color: inherit; }
 .case-head .card-media img { display: block; width: 100%; height: auto; }
 .case-steps { display: grid; gap: 18px; }
 .case-results { margin-top: 18px; }
-.case-list { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
+.case-list { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 16px; display: grid; gap: 8px; }
 .case-list b { color: var(--text); font-weight: 600; }
 .case-results .vs-line { margin-top: 18px; }
 .case-ads { margin-top: 18px; padding: 14px 16px; border: 1px solid color-mix(in oklch, var(--accent-2) 40%, var(--line)); border-radius: 12px;
@@ -617,7 +617,7 @@ a.card { color: inherit; }
 .wa-box { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin: 32px 0; padding: 22px 24px;
   border: 1px solid color-mix(in oklch, oklch(0.72 0.16 152) 40%, var(--line)); border-radius: 14px; background: color-mix(in oklch, oklch(0.72 0.16 152) 6%, var(--bg-2)); }
 .wa-box h3 { font-family: var(--mono); font-size: 18px; margin: 0 0 4px; }
-.wa-box p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 46ch; }
+.wa-box p { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 46ch; }
 .wa-box .acts { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .wa-box-link { font-size: 13px; color: var(--accent); text-decoration: none; }
 .wa-box-link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -674,7 +674,7 @@ a.card { color: inherit; }
 .legal { max-width: 760px; }
 .legal h2 { font-family: var(--mono); font-size: 20px; font-weight: 700; margin: 34px 0 12px; letter-spacing: -0.01em; }
 .legal h2:first-child { margin-top: 0; }
-.legal p, .legal li { color: var(--muted); font-size: 15px; line-height: 1.7; text-wrap: pretty; }
+.legal p, .legal li { color: var(--muted); font-size: 16px; line-height: 1.7; text-wrap: pretty; }
 .legal ul { margin: 10px 0 0 20px; display: grid; gap: 6px; }
 .legal .todo { font-family: var(--mono); font-size: 12.5px; color: var(--accent-2); background: color-mix(in oklch, var(--accent-2) 8%, transparent);
   border: 1px dashed color-mix(in oklch, var(--accent-2) 40%, var(--line)); border-radius: 8px; padding: 3px 8px;
@@ -688,7 +688,7 @@ a.card { color: inherit; }
 .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .review { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; }
 .review .stars { color: #f5b301; font-size: 15px; letter-spacing: 3px; }
-.review .quote { color: var(--text); font-size: 15px; margin-top: 14px; line-height: 1.6; text-wrap: pretty; flex: 1; }
+.review .quote { color: var(--text); font-size: 16px; margin-top: 14px; line-height: 1.6; text-wrap: pretty; flex: 1; }
 .review .who { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
 .review .av { width: 38px; height: 38px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
   display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 14px; flex: none; }
@@ -867,14 +867,14 @@ body:has(.cookie) .cfg-sticky { display: none; }
 /* callout */
 .callout { border: 1px solid var(--line); border-left-width: 3px; border-radius: 12px; padding: 16px 18px; margin: 24px 0; background: var(--bg-2); }
 .callout .ct-label { font-family: var(--mono); font-size: 12.5px; margin-bottom: 4px; }
-.callout p { margin: 0; color: var(--muted); font-size: 15px; }
+.callout p { margin: 0; color: var(--muted); font-size: 16px; }
 .callout.tip { border-left-color: var(--accent-2); } .callout.tip .ct-label { color: var(--accent-2); }
 .callout.warn { border-left-color: oklch(0.78 0.15 85); } .callout.warn .ct-label { color: oklch(0.78 0.15 85); }
 .callout.note { border-left-color: var(--accent); } .callout.note .ct-label { color: var(--accent); }
 
 /* tabella */
 .art-table { overflow-x: auto; margin: 24px 0; border: 1px solid var(--line); border-radius: 12px; }
-.art-table table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 520px; }
+.art-table table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
 .art-table th, .art-table td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line-2); }
 .art-table thead th { font-family: var(--mono); font-size: 12.5px; color: var(--faint); background: var(--bg-2); }
 .art-table tbody tr:last-child td, .art-table tbody tr:last-child th { border-bottom: 0; }
@@ -903,7 +903,7 @@ body:has(.cookie) .cfg-sticky { display: none; }
 .art-steps li { counter-increment: step; position: relative; padding: 18px 20px 18px 60px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
 .art-steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 20px; top: 18px; font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--accent); }
 .art-steps h3 { font-family: var(--mono); font-size: 16px; margin: 0 0 6px; letter-spacing: -.01em; }
-.art-steps p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.art-steps p { margin: 0; color: var(--muted); font-size: 15.5px; }
 
 /* CTA inline */
 
@@ -914,7 +914,7 @@ body:has(.cookie) .cfg-sticky { display: none; }
 .author-box .av-lg { width: 54px; height: 54px; flex: none; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; line-height: 1; font-family: var(--mono); font-weight: 700; font-size: 20px; }
 .author-box .ab-name { font-family: var(--mono); font-weight: 700; font-size: 16px; }
 .author-box .ab-role { font-size: 12.5px; color: var(--accent); margin-top: 2px; }
-.author-box p { color: var(--muted); font-size: 14.5px; margin: 10px 0 12px; }
+.author-box p { color: var(--muted); font-size: 15.5px; margin: 10px 0 12px; }
 .author-box .ab-links { display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; }
 .author-box .ab-links a { color: var(--accent); }
 
@@ -924,7 +924,7 @@ body:has(.cookie) .cfg-sticky { display: none; }
 .rel-card:hover { border-color: color-mix(in oklch, var(--accent) 55%, var(--line)); transform: translateY(-3px); }
 .rel-card .rc-cat { font-size: 12.5px; color: var(--accent); }
 .rel-card h3 { font-family: var(--mono); font-size: 16px; font-weight: 700; margin: 10px 0 8px; letter-spacing: -.01em; }
-.rel-card p { color: var(--muted); font-size: 14.5px; }
+.rel-card p { color: var(--muted); font-size: 15.5px; }
 .rel-card .rc-go { display: inline-block; margin-top: 14px; font-size: 12.5px; color: var(--accent); }
 
 @media (max-width: 860px) {
@@ -953,3 +953,32 @@ body:has(.cookie) .cfg-sticky { display: none; }
   .related { grid-template-columns: 1fr; }
   .wa-box { flex-direction: column; align-items: flex-start; }
 }
+
+/* ============================================================
+   GERARCHIA TESTI (tre livelli, dal 2026-12-01)
+   1. Etichette: mono 12.5px, maiuscolo, spaziate (1-3 parole).
+   2. Informazioni secondarie: sans 14.5-15px, --muted.
+   3. Corpo: sans 15.5-17px.
+   Il mono resta per etichette, numeri, prezzi e bottoni, mai per frasi da leggere.
+   ============================================================ */
+.price-side .label, .cost-lines li .k, .info-row .k, .mkt-card .lbl, .cfg-out .lbl,
+.foot-col h2, .toc-title, .takeaways .tk-head, .callout .ct-label,
+.art-cat, .bc-cat, .rc-cat, .ab-role, .svc-card .for, .from-lbl {
+  font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em;
+}
+.price-side .label, .cost-lines li .k, .info-row .k, .mkt-card .lbl, .cfg-out .lbl, .foot-col h2, .toc-title, .from-lbl { color: var(--muted); }
+.cost-lines li .v { font-family: var(--sans); font-size: 15px; font-weight: 500; color: var(--text); }
+.price-note { font-size: 14.5px; color: var(--accent-2); margin-top: 6px; }
+.cert-line { font-size: 14.5px; color: var(--accent); margin-top: 10px; }
+.contact-fine, .contact-fine.mono, .mkt-note, .mkt-note.mono, .cfg-hint, .cfg-hint.mono, .cfg-recurring, .cfg-recurring.mono,
+.cfg-disc, .cfg-disc.mono, .cert-more, .cert-more.mono, .demo-why, .demo-why.mono, .foot-brand .c,
+.hero-meta, .bc-meta, .art-meta, .pullquote cite, .pullquote cite.mono {
+  font-family: var(--sans); font-size: 14.5px; letter-spacing: 0; line-height: 1.55;
+}
+.contact-fine, .cfg-hint, .cfg-recurring, .cfg-disc, .foot-brand .c, .hero-meta, .bc-meta, .art-meta { color: var(--muted); }
+.wa-inline, .wa-inline.mono, .hero-ai, .hero-ai.mono { font-family: var(--sans); font-size: 15px; }
+.vs-line, .vs-line.mono { font-family: var(--sans); font-size: 15.5px; }
+.toc li a { font-family: var(--sans); font-size: 15px; }
+.toc li.sub a { font-size: 14px; }
+.toc li a .toc-num { font-family: var(--mono); font-size: 13px; }
+.art-table thead th { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--text); }
