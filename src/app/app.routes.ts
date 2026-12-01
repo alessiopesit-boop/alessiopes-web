@@ -42,9 +42,20 @@ export const routes: Routes = [
     data: {
       pageName: 'progetti',
       description:
-        'Caso studio: sito e Google Ads per un termoidraulico, General Services 2013. Più due progetti personali e demo, online e visitabili davvero.',
+        'Progetti di Alessio Pes: il caso studio di un termoidraulico con sito e Google Ads, più due progetti personali e demo online e visitabili davvero.',
     },
     loadComponent: () => import('./pages/progetti/progetti').then((m) => m.Progetti),
+  },
+  {
+    path: 'progetti/general-services-2013',
+    title: 'Caso studio: sito e Google Ads idraulico · Alessio Pes',
+    data: {
+      pageName: 'caso studio General Services 2013',
+      description:
+        'Caso studio General Services 2013: sito vetrina su misura e Google Ads per un termoidraulico. Da dove partiva, cosa ho fatto e cosa è cambiato.',
+    },
+    loadComponent: () =>
+      import('./pages/progetti/general-services-2013/general-services-2013').then((m) => m.GeneralServices2013),
   },
   {
     path: 'blog',
