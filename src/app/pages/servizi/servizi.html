@@ -65,7 +65,7 @@
               <span class="now mono">{{ eur(P.verifica.prezzo) }}</span>
             </div>
             <!-- Regime ORDINARIO? sostituisci la riga sotto con: prezzi + IVA 22% -->
-            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Consegna</span><span class="v">5 giorni lavorativi</span></li>
               <li><span class="k">Sistemazioni urgenti</span><span class="v">fino a <b>1 ora inclusa</b></span></li>
@@ -97,7 +97,7 @@
             <div class="price-amount">
               <span class="now mono">{{ eur(P.accessibilita.prezzo) }}</span>
             </div>
-            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Consegna</span><span class="v">{{ P.accessibilita.consegna }}</span></li>
               <li><span class="k">Pagine</span><span class="v">fino a 6 modelli di pagina</span></li>
@@ -130,7 +130,7 @@
               <span class="from-lbl mono">da</span>
               <span class="now mono">{{ eur(P.prototipo.prezzo) }}</span>
             </div>
-            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Tuo, ogni anno</span><span class="v">server e servizi a tuo nome, in base all'uso</span></li>
               <li><span class="k">Canone</span><span class="v">nessuno</span></li>
@@ -160,7 +160,7 @@
               <span class="now mono">{{ eur(P.interventi.prezzo) }}</span>
               <span class="from-lbl mono">3 ore</span>
             </div>
-            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Ore non usate</span><span class="v">valide <b>6 mesi</b></span></li>
               <li><span class="k">Canone</span><span class="v">nessuno</span></li>
@@ -206,7 +206,7 @@
               <span class="from-lbl mono">da</span>
               <span class="now mono">{{ eur(P.wordpress.prezzo) }}</span>
             </div>
-            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Tuo, ogni anno</span><span class="v">hosting <b>{{ annuoLabel(P.wordpress.costoAnnuo!) }}</b>, a tuo nome</span></li>
               <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.wordpress.canone) }}/mese</b></span></li>
@@ -237,7 +237,7 @@
               <span class="from-lbl mono">da</span>
               <span class="now mono">{{ eur(P.vetrina.prezzo) }}</span>
             </div>
-            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Tuo, dal 2° anno</span><span class="v">dominio + hosting <b>{{ annuoLabel(P.vetrina.costoAnnuo!) }}</b></span></li>
               <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.vetrina.canone) }}/mese</b></span></li>
@@ -269,7 +269,7 @@
               <span class="from-lbl mono">da</span>
               <span class="now mono">{{ eur(P.gestionale.prezzo) }}</span>
             </div>
-            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Tuo, ogni anno</span><span class="v">server + hosting <b>{{ annuoLabel(P.gestionale.costoAnnuo!) }}</b></span></li>
               <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.gestionale.canone) }}/mese</b></span></li>
@@ -302,7 +302,7 @@
               <span class="from-lbl mono">da</span>
               <span class="now mono">{{ eur(P.negozio.prezzo) }}</span>
             </div>
-            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Shopify</span><span class="v">abbonamento pagato da te a Shopify</span></li>
               <li><span class="k">WooCommerce</span><span class="v">hosting <b>{{ annuoLabel(P.negozio.costoAnnuo!) }}</b>, a tuo nome</span></li>
@@ -334,7 +334,7 @@
               <span class="from-lbl mono">da</span>
               <span class="now mono">{{ eur(P.ecommerce.prezzo) }}</span>
             </div>
-            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Headless</span><span class="v">sul tuo gestionale · <b>{{ prezzoLabel(P.ecommerce) }}</b></span></li>
               <li><span class="k">Su misura completo</span><span class="v"><b>{{ prezzoLabel(P['ecommerce-completo']) }}</b></span></li>
@@ -383,7 +383,7 @@
               <span class="from-lbl mono">da</span>
               <span class="now mono">{{ eur(P.software.prezzo) }}</span>
             </div>
-            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Tuo, ogni anno</span><span class="v">server + servizi <b>{{ annuoLabel(P.software.costoAnnuo!) }}</b></span></li>
               <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.software.canone) }}/mese</b></span></li>
@@ -415,7 +415,7 @@
               <span class="from-lbl mono">da</span>
               <span class="now mono">{{ eur(P.app.prezzo) }}</span>
             </div>
-            <div class="mono" style="font-size:12.5px;color:var(--accent-2);margin-top:6px;">prezzo finale · nessuna IVA da aggiungere</div>
+            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Tuo, ogni anno</span><span class="v">server + servizi <b>{{ annuoLabel(P.app.costoAnnuo!) }}</b></span></li>
               <li><span class="k">Pubblicazione store</span><span class="v">Google Play 25€ una tantum</span></li>

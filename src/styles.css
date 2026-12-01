@@ -953,3 +953,32 @@ body:has(.cookie) .cfg-sticky { display: none; }
   .related { grid-template-columns: 1fr; }
   .wa-box { flex-direction: column; align-items: flex-start; }
 }
+
+/* ============================================================
+   GERARCHIA TESTI (tre livelli, dal 2026-12-01)
+   1. Etichette: mono 12.5px, maiuscolo, spaziate (1-3 parole).
+   2. Informazioni secondarie: sans 14.5-15px, --muted.
+   3. Corpo: sans 15.5-17px.
+   Il mono resta per etichette, numeri, prezzi e bottoni, mai per frasi da leggere.
+   ============================================================ */
+.price-side .label, .cost-lines li .k, .info-row .k, .mkt-card .lbl, .cfg-out .lbl,
+.foot-col h2, .toc-title, .takeaways .tk-head, .callout .ct-label,
+.art-cat, .bc-cat, .rc-cat, .ab-role, .svc-card .for, .from-lbl {
+  font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em;
+}
+.price-side .label, .cost-lines li .k, .info-row .k, .mkt-card .lbl, .cfg-out .lbl, .foot-col h2, .toc-title, .from-lbl { color: var(--muted); }
+.cost-lines li .v { font-family: var(--sans); font-size: 15px; font-weight: 500; color: var(--text); }
+.price-note { font-size: 14.5px; color: var(--accent-2); margin-top: 6px; }
+.cert-line { font-size: 14.5px; color: var(--accent); margin-top: 10px; }
+.contact-fine, .contact-fine.mono, .mkt-note, .mkt-note.mono, .cfg-hint, .cfg-hint.mono, .cfg-recurring, .cfg-recurring.mono,
+.cfg-disc, .cfg-disc.mono, .cert-more, .cert-more.mono, .demo-why, .demo-why.mono, .foot-brand .c,
+.hero-meta, .bc-meta, .art-meta, .pullquote cite, .pullquote cite.mono {
+  font-family: var(--sans); font-size: 14.5px; letter-spacing: 0; line-height: 1.55;
+}
+.contact-fine, .cfg-hint, .cfg-recurring, .cfg-disc, .foot-brand .c, .hero-meta, .bc-meta, .art-meta { color: var(--muted); }
+.wa-inline, .wa-inline.mono, .hero-ai, .hero-ai.mono { font-family: var(--sans); font-size: 15px; }
+.vs-line, .vs-line.mono { font-family: var(--sans); font-size: 15.5px; }
+.toc li a { font-family: var(--sans); font-size: 15px; }
+.toc li.sub a { font-size: 14px; }
+.toc li a .toc-num { font-family: var(--mono); font-size: 13px; }
+.art-table thead th { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--text); }

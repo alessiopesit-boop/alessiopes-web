@@ -125,7 +125,7 @@ Da rispettare sempre, per non rovinare la SEO e l'accessibilità:
 4. **Link interni** tra pagine correlate, con testo descrittivo (no "clicca qui").
 5. **Immagini**: `alt` sensato, formato **WebP**, **dimensioni esplicite** (`width`/`height` anti-CLS), `loading="lazy"` sotto la piega.
 6. **Contrasto testo >= 4.5:1** (i token `--text`/`--muted` ok; `--faint` è già al limite, non scendere oltre).
-6b. **Leggibilità**: niente testo sotto **12.5px** (pavimento dei label mono in `styles.css`). Sotto i 12px Lighthouse mobile segnala "font troppo piccolo"; restano sotto solo i glifi decorativi (es. il `◆` del ticker), non il testo. I testi descrittivi (card, step, FAQ, recensioni, articoli) stanno a **15-16px**, mai sotto i 14.5px.
+6b. **Leggibilità**: niente testo sotto **12.5px** (pavimento dei label mono in `styles.css`). Sotto i 12px Lighthouse mobile segnala "font troppo piccolo"; restano sotto solo i glifi decorativi (es. il `◆` del ticker), non il testo. I testi descrittivi (card, step, FAQ, recensioni, articoli) stanno a **15-16px**, mai sotto i 14.5px. **Gerarchia a tre livelli** (blocco "GERARCHIA TESTI" in fondo a `styles.css`): 1) etichette in mono 12.5px maiuscolo spaziato, solo 1-3 parole; 2) informazioni secondarie (note, date, valori nelle card, indice, footer) in sans 14.5-15px `--muted`; 3) corpo sans 15.5-17px. Il mono resta per etichette, numeri, prezzi e bottoni, mai per frasi da leggere.
 7. **Per gli articoli blog**: URL pulito (`/blog/<slug>`), JSON-LD `Article`+`Breadcrumb`(+`FAQPage`), `canonical` corretto. Contenuto che risponde a una ricerca reale, non keyword stuffing.
 
 ## Blog / Guide
