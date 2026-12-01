@@ -20,7 +20,7 @@ Sito personale di Alessio Pes (servizi web per PMI/P.IVA) realizzato in **Angula
 - `src/app/core/` - `ThemeService`, `SeoService` (meta/OG/canonical per pagina), `RevealDirective` (`.reveal` on-scroll), `ContactService` (numero WhatsApp unico, `waHref()`, messaggi precompilati, contesto pagina), `services.data.ts` (registro `SERVICES`: nome + ancora di ogni servizio), `TrackService` (ping cookieless)
 - `src/app/shared/` - `Nav` (+ hamburger mobile), `Footer`, `CookieBanner`, `PageLoader` (4 quadrati),
   `ParticleNetwork` (direttiva su `canvas[appParticleNetwork]`, in pausa fuori schermo), `Terminal` (direttiva `[appTerminal]`),
-  `ImageSlot` (selettore `image-slot`, placeholder statico, niente drag&drop in questo MVP), `WaCta` (`<app-wa-cta>`, CTA WhatsApp unica: vedi sotto)
+  `ImageSlot` (selettore `image-slot`, placeholder statico, niente drag&drop in questo MVP), `WaCta` (`<app-wa-cta>`, CTA WhatsApp unica: vedi sotto), `Crumbs` (`<app-crumbs current="…" />`, breadcrumb unico: un genitore a pillola con freccia, di default Home, e la pagina attuale; in cima a ogni `.page-head` e `.art-head`, negli articoli il genitore è Guide e il testo è `crumb` del registro. Ogni nuova pagina lo mette prima del kicker)
 - `src/app/pages/` - una cartella per pagina: `home`, `servizi`, `progetti`, `chi-sono`, `preventivo`, `google`, `faq`, `contatti`, `privacy`, `not-found`
 - `src/fonts/` - font self-hosted (JetBrains Mono, Space Grotesk; `@font-face` in `styles.css`). Usano `font-display: optional` (non `swap`) per evitare il layout shift / CLS: su rete lenta il font puo' non comparire alla prima visita (poi e' in cache), ma non c'e' mai ricomposizione del testo. Non rimetterli a `swap`.
 

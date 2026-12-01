@@ -1,4 +1,5 @@
 import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
+import { Crumbs } from '../../shared/crumbs/crumbs';
 import { ActivatedRoute } from '@angular/router';
 import { RevealDirective } from '../../core/reveal.directive';
 import { ContactService, waHref } from '../../core/contact.service';
@@ -70,7 +71,7 @@ interface SimpleOpt {
 
 @Component({
   selector: 'app-preventivo',
-  imports: [RevealDirective],
+  imports: [Crumbs, RevealDirective],
   templateUrl: './preventivo.html',
 })
 export class Preventivo {

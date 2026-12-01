@@ -821,9 +821,15 @@ body:has(.cookie) .cfg-sticky { display: none; }
 .art-head .glow { position: absolute; z-index: 0; pointer-events: none; width: 60vw; height: 60vw; max-width: 640px; max-height: 640px;
   right: -10%; top: -30%; background: radial-gradient(circle, var(--accent-soft), transparent 62%); filter: blur(20px); }
 .art-head .inner { position: relative; z-index: 1; }
-.crumbs { font-family: var(--mono); font-size: 12.5px; color: var(--faint); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--accent); }
-.crumbs .sep { color: var(--line-2); }
+/* Breadcrumb (shared/crumbs): genitore come pill con freccia, separatore, pagina attuale */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; font-family: var(--mono); font-size: 13px; }
+.crumbs a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px 0 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); transition: color .2s, border-color .2s, background .2s; }
+.crumbs a:hover { color: var(--accent-2); border-color: color-mix(in oklch, var(--accent) 60%, transparent); background: var(--accent-soft); }
+.crumbs .ar { transition: transform .2s; }
+.crumbs a:hover .ar { transform: translateX(-3px); }
+.crumbs .sep { display: inline-flex; color: var(--faint); }
+.crumbs .cur { color: var(--text); padding: 0 4px; }
+@media (prefers-reduced-motion: reduce) { .crumbs .ar { transition: none; } }
 .art-cat { display: inline-block; font-family: var(--mono); font-size: 12.5px; color: var(--accent); margin-top: 18px; }
 .art-h1 { font-family: var(--mono); font-weight: 800; font-size: clamp(30px, 4.6vw, 48px); letter-spacing: -.03em; line-height: 1.08; margin-top: 12px; text-wrap: balance; }
 .art-dek { color: var(--muted); font-size: clamp(16px, 1.7vw, 19px); margin-top: 18px; max-width: 62ch; text-wrap: pretty; }

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Crumbs } from '../../shared/crumbs/crumbs';
 import { RouterLink } from '@angular/router';
 import { RevealDirective } from '../../core/reveal.directive';
 import { WaCta } from '../../shared/wa-cta/wa-cta';
@@ -6,7 +7,7 @@ import { GOOGLE_ADS_OLTRE, P, annuoLabel, eur, prezzoLabel } from '../../core/pr
 
 @Component({
   selector: 'app-servizi',
-  imports: [RouterLink, RevealDirective, WaCta],
+  imports: [Crumbs, RouterLink, RevealDirective, WaCta],
   templateUrl: './servizi.html',
 })
 export class Servizi {
