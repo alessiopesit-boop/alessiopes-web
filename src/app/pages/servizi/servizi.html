@@ -51,197 +51,183 @@
     </div>
   </section>
 
-  <!-- GRUPPO 1: PARTI DA QUI -->
+  <!-- GRUPPO 1: PARTI DA QUI (righe che si aprono) -->
   <section class="block tight" id="parti-da-qui">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
           <h2 class="sec-title"><span class="num mono">01</span>Parti da qui</h2>
-          <p class="sec-note" style="margin-top:10px;">// Hai già qualcosa? Partiamo da quello, senza rifare tutto.</p>
+          <p class="sec-note" style="margin-top:10px;">// Hai già qualcosa? Partiamo da quello. Prezzi finali, nessun canone.</p>
         </div>
       </div>
-      <div class="price-stack">
+      <div class="acc reveal">
 
         <!-- VERIFICA -->
-        <article class="price featured reveal" id="verifica">
-          <div>
-            <span class="ix mono">/01 · Verifica</span>
-            <h3>Verifica dei tuoi strumenti digitali e AI</h3>
-            <p class="case"><b>Chi ha costruito il tuo strumento, anche se è un'AI, non dovrebbe essere anche chi lo controlla.</b> Funziona, ma sai dove stanno i dati, cosa succede se il computer si rompe e cosa può fare l'assistente da solo?</p>
-            <ul class="feat">
-              <li>Dove stanno i dati, e se il backup si può ripristinare davvero</li>
-              <li>Dati dei clienti e privacy: cosa passa a servizi esterni, informativa</li>
-              <li>Fatture: passano dallo SdI?</li>
-              <li>Permessi di assistenti e agenti AI, e istruzioni nascoste che li ingannano (prompt injection)</li>
-              <li>Dove sono password e accessi, e chi li conosce</li>
-              <li>Cosa succede se un servizio esterno cambia e un'automazione si blocca</li>
-              <li>Chi ti avvisa se qualcosa si rompe</li>
-              <li>Report in parole semplici, con le priorità</li>
-              <li>Sistemazione delle cose urgenti: account, backup, PEC, DNS</li>
-            </ul>
-          </div>
-          <aside class="price-side">
-            <span class="label mono">Prezzo fisso</span>
-            <div class="price-amount">
-              <span class="now mono">{{ eur(P.verifica.prezzo) }}</span>
+        <div class="acc-item" id="verifica" [class.on]="isOpen('verifica')">
+          <h3 class="acc-h">
+            <button type="button" class="acc-row" (click)="toggle('verifica')" [attr.aria-expanded]="isOpen('verifica')" aria-controls="acc-verifica">
+              <span class="acc-t"><span class="nm">Verifica dei tuoi strumenti digitali e AI</span><span class="ln">Hai fatto da solo, anche con l'AI? Controllo dati, accessi e backup.</span></span>
+              <span class="acc-p"><b class="mono">{{ eur(P.verifica.prezzo) }}</b></span>
+              <span class="acc-chev mono">{{ isOpen('verifica') ? 'Chiudi' : 'Dettagli' }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></span>
+            </button>
+          </h3>
+          <div class="acc-drawer" id="acc-verifica" role="region" aria-label="Dettagli della verifica">
+            <div class="acc-clip">
+              <div class="acc-panel">
+                <div>
+                  <p class="case"><b>Chi ha costruito il tuo strumento, anche se è un'AI, non dovrebbe essere anche chi lo controlla.</b></p>
+                  <ul class="feat">
+                    <li>Dove stanno i dati, e se il backup si può ripristinare davvero</li>
+                    <li>Dati dei clienti e privacy: cosa passa a servizi esterni, informativa</li>
+                    <li>Fatture: passano dallo SdI?</li>
+                    <li>Permessi di assistenti e agenti AI, e istruzioni nascoste che li ingannano (prompt injection)</li>
+                    <li>Dove sono password e accessi, e chi li conosce</li>
+                    <li>Cosa succede se un servizio esterno cambia e un'automazione si blocca</li>
+                    <li>Chi ti avvisa se qualcosa si rompe</li>
+                    <li>Report in parole semplici, con le priorità</li>
+                    <li>Sistemazione delle cose urgenti: account, backup, PEC, DNS</li>
+                  </ul>
+                </div>
+                <aside class="acc-side">
+                  <ul class="cost-lines">
+                    <li><span class="k">Consegna</span><span class="v">5 giorni lavorativi</span></li>
+                    <li><span class="k">Urgenze</span><span class="v">fino a <b>1 ora inclusa</b></span></li>
+                    <li><span class="k">Il resto</span><span class="v">con il pacchetto ore</span></li>
+                  </ul>
+                  <p class="acc-fine">Non sostituisce un consulente legale o fiscale: ti dico cosa sistemare e, se serve, a chi rivolgerti.</p>
+                  <app-wa-cta service="verifica" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#verifica" />
+                </aside>
+              </div>
             </div>
-            <!-- Regime ORDINARIO? sostituisci la riga sotto con: prezzi + IVA 22% -->
-            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
-            <ul class="cost-lines">
-              <li><span class="k">Consegna</span><span class="v">5 giorni lavorativi</span></li>
-              <li><span class="k">Sistemazioni urgenti</span><span class="v">fino a <b>1 ora inclusa</b></span></li>
-              <li><span class="k">Il resto</span><span class="v">con il pacchetto ore</span></li>
-              <li><span class="k">Canone</span><span class="v">nessuno</span></li>
-            </ul>
-            <p class="contact-fine mono" style="text-align:left;margin-top:14px;">La verifica non sostituisce un consulente legale o fiscale: ti dico cosa sistemare e, se serve, a chi rivolgerti.</p>
-            <app-wa-cta service="verifica" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#verifica" />
-          </aside>
-        </article>
+          </div>
+        </div>
 
         <!-- ACCESSIBILITÀ E-COMMERCE -->
-        <article class="price reveal" id="accessibilita">
-          <div>
-            <span class="ix mono">/02 · Accessibilità</span>
-            <h3>Verifica accessibilità e-commerce</h3>
-            <p class="case"><b>Dal 28 giugno 2025 molti e-commerce devono essere accessibili.</b> Provo il tuo negozio come chi usa solo la tastiera, un lettore di schermo o vede poco, e ti dico cosa sistemare per primo.</p>
-            <ul class="feat">
-              <li>Home, categoria, prodotto, carrello, checkout e registrazione (WCAG 2.1 AA)</li>
-              <li>Strumenti automatici e prove a mano</li>
-              <li>Se sei obbligato o esentato, in base ai tuoi dati</li>
-              <li>Le informazioni sull'accessibilità che il negozio deve dare</li>
-              <li>Report in parole semplici, con le priorità</li>
-              <li>Su misura, WordPress/WooCommerce o Shopify</li>
-            </ul>
-          </div>
-          <aside class="price-side">
-            <span class="label mono">Prezzo fisso</span>
-            <div class="price-amount">
-              <span class="now mono">{{ eur(P.accessibilita.prezzo) }}</span>
+        <div class="acc-item" id="accessibilita" [class.on]="isOpen('accessibilita')">
+          <h3 class="acc-h">
+            <button type="button" class="acc-row" (click)="toggle('accessibilita')" [attr.aria-expanded]="isOpen('accessibilita')" aria-controls="acc-accessibilita">
+              <span class="acc-t"><span class="nm">Verifica accessibilità e-commerce</span><span class="ln">Dal 28 giugno 2025 molti negozi online devono essere accessibili.</span></span>
+              <span class="acc-p"><b class="mono">{{ eur(P.accessibilita.prezzo) }}</b></span>
+              <span class="acc-chev mono">{{ isOpen('accessibilita') ? 'Chiudi' : 'Dettagli' }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></span>
+            </button>
+          </h3>
+          <div class="acc-drawer" id="acc-accessibilita" role="region" aria-label="Dettagli della verifica accessibilità">
+            <div class="acc-clip">
+              <div class="acc-panel">
+                <div>
+                  <p class="case"><b>Provo il tuo negozio come chi usa solo la tastiera, un lettore di schermo o vede poco</b>, e ti dico cosa sistemare per primo.</p>
+                  <ul class="feat">
+                    <li>Home, categoria, prodotto, carrello, checkout e registrazione (WCAG 2.1 AA)</li>
+                    <li>Strumenti automatici e prove a mano</li>
+                    <li>Se sei obbligato o esentato, in base ai tuoi dati</li>
+                    <li>Le informazioni sull'accessibilità che il negozio deve dare</li>
+                    <li>Report in parole semplici, con le priorità</li>
+                    <li>Su misura, WordPress/WooCommerce o Shopify</li>
+                  </ul>
+                </div>
+                <aside class="acc-side">
+                  <ul class="cost-lines">
+                    <li><span class="k">Consegna</span><span class="v">{{ P.accessibilita.consegna }}</span></li>
+                    <li><span class="k">Pagine</span><span class="v">fino a 6 modelli di pagina</span></li>
+                    <li><span class="k">Correzioni</span><span class="v">con il pacchetto ore o a preventivo</span></li>
+                  </ul>
+                  <p class="acc-fine">Non è una certificazione e non sostituisce una consulenza legale.</p>
+                  <app-wa-cta service="accessibilita" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#accessibilita" />
+                  <a routerLink="/blog/accessibilita-e-commerce-obbligo" class="btn btn-ghost" style="width:100%;justify-content:center;">Leggi la guida all'obbligo <span class="arrow">→</span></a>
+                </aside>
+              </div>
             </div>
-            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
-            <ul class="cost-lines">
-              <li><span class="k">Consegna</span><span class="v">{{ P.accessibilita.consegna }}</span></li>
-              <li><span class="k">Pagine</span><span class="v">fino a 6 modelli di pagina</span></li>
-              <li><span class="k">Correzioni</span><span class="v">con il pacchetto ore o a preventivo</span></li>
-              <li><span class="k">Canone</span><span class="v">nessuno</span></li>
-            </ul>
-            <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Non è una certificazione e non sostituisce una consulenza legale.</p>
-            <app-wa-cta service="accessibilita" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#accessibilita" />
-            <a routerLink="/blog/accessibilita-e-commerce-obbligo" class="btn btn-ghost" style="width:100%;justify-content:center;">Leggi la guida all'obbligo <span class="arrow">→</span></a>
-          </aside>
-        </article>
+          </div>
+        </div>
 
         <!-- PROTOTIPO AI -->
-        <article class="price reveal" id="prototipo">
-          <div>
-            <span class="ix mono">/03 · Prototipo AI</span>
-            <h3>Da prototipo AI a strumento affidabile</h3>
-            <p class="case"><b>Il tuo strumento fatto con l'AI funziona, ma ora lo usano in più persone e hai paura di perdere i dati.</b> Non lo buttiamo: lo rendiamo affidabile.</p>
-            <ul class="feat">
-              <li>Database vero al posto di fogli e file sparsi</li>
-              <li>Backup automatici</li>
-              <li>Accessi e ruoli per chi lo usa</li>
-              <li>Messa online sicura</li>
-              <li>Migrazione dei dati, senza perderne</li>
-            </ul>
-          </div>
-          <aside class="price-side">
-            <span class="label mono">Su misura</span>
-            <div class="price-amount">
-              <span class="from-lbl mono">da</span>
-              <span class="now mono">{{ eur(P.prototipo.prezzo) }}</span>
+        <div class="acc-item" id="prototipo" [class.on]="isOpen('prototipo')">
+          <h3 class="acc-h">
+            <button type="button" class="acc-row" (click)="toggle('prototipo')" [attr.aria-expanded]="isOpen('prototipo')" aria-controls="acc-prototipo">
+              <span class="acc-t"><span class="nm">Da prototipo AI a strumento affidabile</span><span class="ln">Funziona, ma lo usano in tanti: lo rendiamo solido senza buttarlo.</span></span>
+              <span class="acc-p"><span class="from-lbl">da</span><b class="mono">{{ eur(P.prototipo.prezzo) }}</b></span>
+              <span class="acc-chev mono">{{ isOpen('prototipo') ? 'Chiudi' : 'Dettagli' }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></span>
+            </button>
+          </h3>
+          <div class="acc-drawer" id="acc-prototipo" role="region" aria-label="Dettagli del prototipo AI">
+            <div class="acc-clip">
+              <div class="acc-panel">
+                <div>
+                  <p class="case"><b>Ora lo usano in più persone e hai paura di perdere i dati.</b> Non lo buttiamo: lo rendiamo affidabile.</p>
+                  <ul class="feat">
+                    <li>Database vero al posto di fogli e file sparsi</li>
+                    <li>Backup automatici</li>
+                    <li>Accessi e ruoli per chi lo usa</li>
+                    <li>Messa online sicura</li>
+                    <li>Migrazione dei dati, senza perderne</li>
+                  </ul>
+                </div>
+                <aside class="acc-side">
+                  <ul class="cost-lines">
+                    <li><span class="k">Tuo, ogni anno</span><span class="v">server e servizi a tuo nome, in base all'uso</span></li>
+                    <li><span class="k">Tempi</span><span class="v">li definiamo insieme</span></li>
+                  </ul>
+                  <app-wa-cta service="prototipo" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#prototipo" />
+                  <a routerLink="/preventivo" [queryParams]="{ tipo: 'prototipo' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Raccontami lo strumento <span class="arrow">→</span></a>
+                </aside>
+              </div>
             </div>
-            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
-            <ul class="cost-lines">
-              <li><span class="k">Tuo, ogni anno</span><span class="v">server e servizi a tuo nome, in base all'uso</span></li>
-              <li><span class="k">Canone</span><span class="v">nessuno</span></li>
-              <li><span class="k">Tempi</span><span class="v">li definiamo insieme</span></li>
-            </ul>
-            <app-wa-cta service="prototipo" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#prototipo" />
-            <a routerLink="/preventivo" [queryParams]="{ tipo: 'prototipo' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Raccontami lo strumento <span class="arrow">→</span></a>
-          </aside>
-        </article>
+          </div>
+        </div>
 
         <!-- INTERVENTI -->
-        <article class="price reveal" id="interventi">
-          <div>
-            <span class="ix mono">/04 · Interventi</span>
-            <h3>Interventi su un sito che hai già</h3>
-            <p class="case"><b>Hai già un sito e non vuoi rifarlo.</b> Ci metto le mani quando serve, senza canone.</p>
-            <ul class="feat">
-              <li>Modifiche a testi, pagine e contenuti</li>
-              <li>Velocità</li>
-              <li>Sicurezza e aggiornamenti</li>
-              <li>Piccole funzioni nuove</li>
-            </ul>
-          </div>
-          <aside class="price-side">
-            <span class="label mono">A pacchetto</span>
-            <div class="price-amount">
-              <span class="now mono">{{ eur(P.interventi.prezzo) }}</span>
-              <span class="from-lbl mono">3 ore</span>
+        <div class="acc-item" id="interventi" [class.on]="isOpen('interventi')">
+          <h3 class="acc-h">
+            <button type="button" class="acc-row" (click)="toggle('interventi')" [attr.aria-expanded]="isOpen('interventi')" aria-controls="acc-interventi">
+              <span class="acc-t"><span class="nm">Interventi su un sito che hai già</span><span class="ln">Non vuoi rifarlo? Ci metto le mani quando serve.</span></span>
+              <span class="acc-p"><b class="mono">{{ eur(P.interventi.prezzo) }}</b><span class="from-lbl">3 ore</span></span>
+              <span class="acc-chev mono">{{ isOpen('interventi') ? 'Chiudi' : 'Dettagli' }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></span>
+            </button>
+          </h3>
+          <div class="acc-drawer" id="acc-interventi" role="region" aria-label="Dettagli degli interventi">
+            <div class="acc-clip">
+              <div class="acc-panel">
+                <div>
+                  <p class="case"><b>Hai già un sito e non vuoi rifarlo.</b> Lavoro a pacchetto di ore, senza canone.</p>
+                  <ul class="feat">
+                    <li>Modifiche a testi, pagine e contenuti</li>
+                    <li>Velocità</li>
+                    <li>Sicurezza e aggiornamenti</li>
+                    <li>Piccole funzioni nuove</li>
+                  </ul>
+                </div>
+                <aside class="acc-side">
+                  <ul class="cost-lines">
+                    <li><span class="k">Ore non usate</span><span class="v">valide <b>6 mesi</b></span></li>
+                  </ul>
+                  <p class="acc-fine">Prima ti dico quante ore servono. Se ti conviene rifarlo, te lo dico.</p>
+                  <app-wa-cta service="interventi" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#interventi" />
+                  <a routerLink="/preventivo" [queryParams]="{ tipo: 'interventi' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
+                </aside>
+              </div>
             </div>
-            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
-            <ul class="cost-lines">
-              <li><span class="k">Ore non usate</span><span class="v">valide <b>6 mesi</b></span></li>
-              <li><span class="k">Canone</span><span class="v">nessuno</span></li>
-            </ul>
-            <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Prima ti dico quante ore servono. Se ti conviene rifarlo, te lo dico.</p>
-            <app-wa-cta service="interventi" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#interventi" />
-            <a routerLink="/preventivo" [queryParams]="{ tipo: 'interventi' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
-          </aside>
-        </article>
+          </div>
+        </div>
 
       </div>
     </div>
   </section>
 
-  <!-- GRUPPO 2: SITI E NEGOZI -->
+  <!-- GRUPPO 2: SITI E NEGOZI (vetrina a tutta larghezza, poi griglia) -->
   <section class="block tight" id="siti-e-negozi">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
           <h2 class="sec-title"><span class="num mono">02</span>Siti e negozi</h2>
-          <p class="sec-note" style="margin-top:10px;">// Dal più semplice al più completo, sulla tecnologia che ti conviene.</p>
+          <p class="sec-note" style="margin-top:10px;">// Chiavi in mano, sulla tecnologia che ti conviene. Prezzi finali, nessuna IVA da aggiungere.</p>
         </div>
       </div>
       <div class="price-stack">
 
-        <!-- WORDPRESS ESSENZIALE -->
-        <article class="price reveal" id="wordpress">
-          <div>
-            <span class="ix mono">/05 · Sito WordPress</span>
-            <h3>Sito WordPress essenziale</h3>
-            <p class="case"><b>Ti basta esserci online, con poche pagine e una spesa contenuta.</b> Un sito semplice che aggiorni da solo.</p>
-            <ul class="feat">
-              <li>Fino a 5 pagine</li>
-              <li>Tema leggero e curato, perfetto da telefono</li>
-              <li>Pulsante chiamata e WhatsApp, modulo contatti</li>
-              <li>Online su un dominio tuo, con email professionale</li>
-              <li>Pochi plugin affidabili, scelti da me</li>
-            </ul>
-          </div>
-          <aside class="price-side">
-            <span class="label mono">Chiavi in mano</span>
-            <div class="price-amount">
-              <span class="from-lbl mono">da</span>
-              <span class="now mono">{{ eur(P.wordpress.prezzo) }}</span>
-            </div>
-            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
-            <ul class="cost-lines">
-              <li><span class="k">Tuo, ogni anno</span><span class="v">hosting <b>{{ annuoLabel(P.wordpress.costoAnnuo!) }}</b>, a tuo nome</span></li>
-              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.wordpress.canone) }}/mese</b></span></li>
-            </ul>
-            <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Costa meno e parte prima del su misura, ma va aggiornato spesso. Hosting indicativo: dipende dal fornitore.</p>
-            <a routerLink="/preventivo" [queryParams]="{ tipo: 'wordpress' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
-            <app-wa-cta service="wordpress" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#wordpress" />
-          </aside>
-        </article>
-
         <!-- VETRINA -->
         <article class="price featured reveal" id="vetrina">
           <div>
-            <span class="ix mono">/06 · Sito vetrina su misura</span>
+            <span class="ix mono">/01 · Sito vetrina su misura</span>
             <h3>Sito vetrina su misura</h3>
             <p class="case"><b>Artigiano, professionista o attività di zona?</b> Un sito veloce, fatto per te, che dice chi sei, cosa fai e come contattarti, e ti fa trovare su Google.</p>
             <ul class="feat">
@@ -258,8 +244,10 @@
               <span class="from-lbl mono">da</span>
               <span class="now mono">{{ eur(P.vetrina.prezzo) }}</span>
             </div>
+            <!-- Regime ORDINARIO? sostituisci la riga sotto con: prezzi + IVA 22% -->
             <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
+              <li><span class="k">Primo anno</span><span class="v">dominio e hosting inclusi</span></li>
               <li><span class="k">Tuo, dal 2° anno</span><span class="v">dominio + hosting <b>{{ annuoLabel(P.vetrina.costoAnnuo!) }}</b></span></li>
               <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.vetrina.canone) }}/mese</b></span></li>
               <li><span class="k">Modifiche extra</span><span class="v">a pacchetto, su preventivo</span></li>
@@ -270,110 +258,103 @@
           </aside>
         </article>
 
-        <!-- GESTIONALE -->
-        <article class="price reveal" id="gestionale">
-          <div>
-            <span class="ix mono">/07 · Sito con area riservata</span>
-            <h3>Sito con area riservata</h3>
-            <p class="case"><b>B&amp;B, ristorante, palestra o attività con prenotazioni?</b> I clienti prenotano online e tu aggiorni orari, menù e novità da un pannello, da solo.</p>
-            <ul class="feat">
-              <li>Tutto quello del sito vetrina, più un'area riservata</li>
-              <li>Pannello semplice per gestire prenotazioni o richieste</li>
-              <li>Blog, news, menù o galleria che aggiorni tu</li>
-              <li>Email automatiche a te e ai clienti</li>
-              <li>Vendita online di prodotti o servizi, se serve</li>
-            </ul>
-          </div>
-          <aside class="price-side">
-            <span class="label mono">Chiavi in mano</span>
-            <div class="price-amount">
-              <span class="from-lbl mono">da</span>
-              <span class="now mono">{{ eur(P.gestionale.prezzo) }}</span>
-            </div>
-            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
-            <ul class="cost-lines">
-              <li><span class="k">Tuo, ogni anno</span><span class="v">server + hosting <b>{{ annuoLabel(P.gestionale.costoAnnuo!) }}</b></span></li>
-              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.gestionale.canone) }}/mese</b></span></li>
-              <li><span class="k">Nuove funzioni</span><span class="v">sempre a preventivo</span></li>
-              <li><span class="k">Consegna</span><span class="v">3-5 settimane</span></li>
-            </ul>
-            <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Il prezzo dipende dalle funzioni. Il server, a tuo nome, costa di più con più traffico.</p>
-            <a routerLink="/preventivo" [queryParams]="{ tipo: 'gestione' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
-            <app-wa-cta service="gestionale" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#gestionale" />
-          </aside>
-        </article>
+        <div class="pgrid">
 
-        <!-- NEGOZIO SU PIATTAFORMA -->
-        <article class="price reveal" id="negozio">
-          <div>
-            <span class="ix mono">/08 · Negozio online</span>
+          <!-- WORDPRESS ESSENZIALE -->
+          <article class="price pc reveal" id="wordpress">
+            <span class="ix mono">/02 · Su piattaforma</span>
+            <h3>Sito WordPress essenziale</h3>
+            <p class="case"><b>Ti basta esserci online, con poche pagine e una spesa contenuta.</b> Un sito semplice che aggiorni da solo.</p>
+            <div class="pc-amount"><span class="from-lbl">da</span><span class="now mono">{{ eur(P.wordpress.prezzo) }}</span></div>
+            <ul class="feat">
+              <li>Fino a 5 pagine, perfetto da telefono</li>
+              <li>Chiamata, WhatsApp e modulo contatti</li>
+              <li>Pochi plugin affidabili, scelti da me</li>
+            </ul>
+            <ul class="cost-lines">
+              <li><span class="k">Tuo, ogni anno</span><span class="v">hosting <b>{{ annuoLabel(P.wordpress.costoAnnuo!) }}</b>, a tuo nome</span></li>
+              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.wordpress.canone) }}/mese</b></span></li>
+            </ul>
+            <p class="pc-fine">Costa meno e parte prima del su misura, ma va aggiornato spesso. Hosting indicativo: dipende dal fornitore.</p>
+            <div class="pc-acts">
+              <a routerLink="/preventivo" [queryParams]="{ tipo: 'wordpress' }" class="btn btn-ghost">Calcola il preventivo <span class="arrow">→</span></a>
+              <app-wa-cta service="wordpress" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#wordpress" />
+            </div>
+          </article>
+
+          <!-- NEGOZIO SU PIATTAFORMA -->
+          <article class="price pc reveal" id="negozio">
+            <span class="ix mono">/03 · Su piattaforma</span>
             <h3>Negozio su Shopify o WooCommerce</h3>
             <p class="case"><b>Vuoi iniziare a vendere online senza spendere troppo.</b> Ti consegno il negozio pronto per vendere.</p>
+            <div class="pc-amount"><span class="from-lbl">da</span><span class="now mono">{{ eur(P.negozio.prezzo) }}</span></div>
             <ul class="feat">
-              <li>Configurazione del negozio</li>
-              <li>Tema adattato alla tua attività</li>
+              <li>Negozio configurato, tema adattato alla tua attività</li>
               <li>Caricamento dei prodotti iniziali</li>
-              <li>Pagamenti</li>
-              <li>Spedizioni</li>
+              <li>Pagamenti e spedizioni</li>
             </ul>
-          </div>
-          <aside class="price-side">
-            <span class="label mono">Chiavi in mano</span>
-            <div class="price-amount">
-              <span class="from-lbl mono">da</span>
-              <span class="now mono">{{ eur(P.negozio.prezzo) }}</span>
-            </div>
-            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
             <ul class="cost-lines">
               <li><span class="k">Shopify</span><span class="v">abbonamento pagato da te a Shopify</span></li>
               <li><span class="k">WooCommerce</span><span class="v">hosting <b>{{ annuoLabel(P.negozio.costoAnnuo!) }}</b>, a tuo nome</span></li>
               <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.negozio.canone) }}/mese</b></span></li>
             </ul>
-            <p class="contact-fine mono" style="text-align:left;margin-top:14px;">L'account è tuo. Abbonamento e hosting indicativi: dipendono da piano e fornitore.</p>
-            <a routerLink="/preventivo" [queryParams]="{ tipo: 'negozio' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
-            <app-wa-cta service="negozio" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#negozio" />
-          </aside>
-        </article>
-
-        <!-- ECOMMERCE -->
-        <article class="price reveal" id="ecommerce">
-          <div>
-            <span class="ix mono">/09 · E-commerce per chi ha già volumi</span>
-            <h3>E-commerce headless o su misura completo</h3>
-            <p class="case"><b>Hai già volumi o esigenze particolari:</b> tanti prodotti, un gestionale da collegare, un modo di vendere tutto tuo. Due strade, a seconda di cosa hai già.</p>
-            <ul class="feat">
-              <li><span><b>Headless</b>: tengo il negozio che hai (Shopify, WooCommerce o altro) e rifaccio solo la vetrina, più veloce e su misura.</span></li>
-              <li><span><b>Su misura completo</b>: catalogo, carrello, pagamenti e pannello costruiti da zero, attorno a come vendi.</span></li>
-              <li>Carrello e pagamenti sicuri (carta, PayPal e altri)</li>
-              <li>Account clienti, codici sconto, email automatiche</li>
-              <li>Veloce e ottimizzato anche con tanti prodotti</li>
-            </ul>
-          </div>
-          <aside class="price-side">
-            <span class="label mono">Chiavi in mano</span>
-            <div class="price-amount">
-              <span class="from-lbl mono">da</span>
-              <span class="now mono">{{ eur(P.ecommerce.prezzo) }}</span>
+            <p class="pc-fine">L'account è tuo. Abbonamento e hosting indicativi: dipendono da piano e fornitore.</p>
+            <div class="pc-acts">
+              <a routerLink="/preventivo" [queryParams]="{ tipo: 'negozio' }" class="btn btn-ghost">Calcola il preventivo <span class="arrow">→</span></a>
+              <app-wa-cta service="negozio" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#negozio" />
             </div>
-            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
+          </article>
+
+          <!-- SITO CON AREA RISERVATA -->
+          <article class="price pc reveal" id="gestionale">
+            <span class="ix mono">/04 · Su misura</span>
+            <h3>Sito con area riservata</h3>
+            <p class="case"><b>B&amp;B, ristorante, palestra o attività con prenotazioni?</b> I clienti prenotano online, tu gestisci tutto da un pannello.</p>
+            <div class="pc-amount"><span class="from-lbl">da</span><span class="now mono">{{ eur(P.gestionale.prezzo) }}</span><span class="t">3-5 settimane</span></div>
+            <ul class="feat">
+              <li>Tutto quello del sito vetrina, più un'area riservata</li>
+              <li>Prenotazioni o richieste da un pannello semplice</li>
+              <li>Blog, menù o galleria che aggiorni tu, email automatiche</li>
+            </ul>
             <ul class="cost-lines">
-              <li><span class="k">Headless</span><span class="v">sul tuo gestionale · <b>{{ prezzoLabel(P.ecommerce) }}</b></span></li>
-              <li><span class="k">Su misura completo</span><span class="v"><b>{{ prezzoLabel(P['ecommerce-completo']) }}</b></span></li>
+              <li><span class="k">Tuo, ogni anno</span><span class="v">server + hosting <b>{{ annuoLabel(P.gestionale.costoAnnuo!) }}</b></span></li>
+              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.gestionale.canone) }}/mese</b></span></li>
+            </ul>
+            <p class="pc-fine">Il prezzo dipende dalle funzioni. Il server, a tuo nome, costa di più con più traffico.</p>
+            <div class="pc-acts">
+              <a routerLink="/preventivo" [queryParams]="{ tipo: 'gestione' }" class="btn btn-ghost">Calcola il preventivo <span class="arrow">→</span></a>
+              <app-wa-cta service="gestionale" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#gestionale" />
+            </div>
+          </article>
+
+          <!-- ECOMMERCE -->
+          <article class="price pc reveal" id="ecommerce">
+            <span class="ix mono">/05 · Per chi ha già volumi</span>
+            <h3>E-commerce headless o su misura completo</h3>
+            <p class="case"><b>Tanti prodotti, un gestionale da collegare, un modo di vendere tutto tuo.</b></p>
+            <div class="pc-amount"><span class="from-lbl">da</span><span class="now mono">{{ eur(P.ecommerce.prezzo) }}</span><span class="t">3-6 settimane</span></div>
+            <ul class="feat">
+              <li><span><b>Headless</b>: tengo il negozio che hai e rifaccio la vetrina, più veloce</span></li>
+              <li><span><b>Su misura completo</b>: catalogo, carrello e pannello da zero, <b>{{ prezzoLabel(P['ecommerce-completo']) }}</b></span></li>
+              <li>Pagamenti sicuri, account clienti, codici sconto</li>
+            </ul>
+            <ul class="cost-lines">
               <li><span class="k">Tuo, ogni anno</span><span class="v">server + hosting <b>{{ annuoLabel(P.ecommerce.costoAnnuo!) }}</b></span></li>
               <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.ecommerce.canone) }}/mese</b></span></li>
-              <li><span class="k">Consegna</span><span class="v">3-6 settimane</span></li>
             </ul>
-            <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Il prezzo cresce con prodotti e funzioni. Il server, a tuo nome, costa di più con più traffico.</p>
-            <a routerLink="/preventivo" [queryParams]="{ tipo: 'ecommerce' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
-            <app-wa-cta service="ecommerce" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#ecommerce" />
-          </aside>
-        </article>
+            <p class="pc-fine">Il prezzo cresce con prodotti e funzioni. Il server, a tuo nome, costa di più con più traffico.</p>
+            <div class="pc-acts">
+              <a routerLink="/preventivo" [queryParams]="{ tipo: 'ecommerce' }" class="btn btn-ghost">Calcola il preventivo <span class="arrow">→</span></a>
+              <app-wa-cta service="ecommerce" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#ecommerce" />
+            </div>
+          </article>
 
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- GRUPPO 3: SOFTWARE SU MISURA -->
+  <!-- GRUPPO 3: SOFTWARE SU MISURA (griglia) -->
   <section class="block tight" id="software-su-misura">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -382,71 +363,51 @@
           <p class="sec-note" style="margin-top:10px;">// Per chi ha già volumi o un modo di lavorare tutto suo.</p>
         </div>
       </div>
-      <div class="price-stack">
+      <div class="pgrid">
 
         <!-- SOFTWARE / GESTIONALE -->
-        <article class="price reveal" id="software">
-          <div>
-            <span class="ix mono">/10 · Software e gestionali su misura</span>
-            <h3>Gestionale su misura</h3>
-            <p class="case"><b>Lavori tra Excel, email e telefonate, e non regge più.</b> Un gestionale costruito sul tuo processo: clienti, appuntamenti, magazzino e dati in un posto solo.</p>
-            <ul class="feat">
-              <li>Gestionale web, da qualsiasi dispositivo</li>
-              <li>Progettato sul tuo processo, non su uno standard generico</li>
-              <li>Backend e database tuoi, con i dati al sicuro</li>
-              <li>Account e ruoli diversi (titolare, collaboratori, clienti)</li>
-              <li>Messa online del server e configurazione</li>
-            </ul>
-          </div>
-          <aside class="price-side">
-            <span class="label mono">Su misura</span>
-            <div class="price-amount">
-              <span class="from-lbl mono">da</span>
-              <span class="now mono">{{ eur(P.software.prezzo) }}</span>
-            </div>
-            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
-            <ul class="cost-lines">
-              <li><span class="k">Tuo, ogni anno</span><span class="v">server + servizi <b>{{ annuoLabel(P.software.costoAnnuo!) }}</b></span></li>
-              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.software.canone) }}/mese</b></span></li>
-              <li><span class="k">Tempi</span><span class="v">li definiamo insieme</span></li>
-            </ul>
-            <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Funzioni, tempi e prezzo li decidiamo prima di partire. Il server, a tuo nome, costa in base all'uso.</p>
-            <a routerLink="/preventivo" [queryParams]="{ tipo: 'software' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Raccontami l'idea <span class="arrow">→</span></a>
+        <article class="price pc reveal" id="software">
+          <span class="ix mono">/06 · Gestionale web</span>
+          <h3>Gestionale su misura</h3>
+          <p class="case"><b>Lavori tra Excel, email e telefonate, e non regge più.</b> Clienti, appuntamenti, magazzino e dati in un posto solo.</p>
+          <div class="pc-amount"><span class="from-lbl">da</span><span class="now mono">{{ eur(P.software.prezzo) }}</span></div>
+          <ul class="feat">
+            <li>Progettato sul tuo processo, da qualsiasi dispositivo</li>
+            <li>Backend e database tuoi, con i dati al sicuro</li>
+            <li>Ruoli diversi: titolare, collaboratori, clienti</li>
+          </ul>
+          <ul class="cost-lines">
+            <li><span class="k">Tuo, ogni anno</span><span class="v">server + servizi <b>{{ annuoLabel(P.software.costoAnnuo!) }}</b></span></li>
+            <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.software.canone) }}/mese</b></span></li>
+          </ul>
+          <p class="pc-fine">Funzioni, tempi e prezzo li decidiamo prima di partire. Il server, a tuo nome, costa in base all'uso.</p>
+          <div class="pc-acts">
+            <a routerLink="/preventivo" [queryParams]="{ tipo: 'software' }" class="btn btn-ghost">Raccontami l'idea <span class="arrow">→</span></a>
             <app-wa-cta service="software" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#software" />
-          </aside>
+          </div>
         </article>
 
         <!-- APP MOBILE -->
-        <article class="price reveal" id="app">
-          <div>
-            <span class="ix mono">/11 · App mobile</span>
-            <h3>App mobile su misura</h3>
-            <p class="case"><b>Hai un'idea per un'app, per i tuoi clienti o per un servizio nuovo.</b> Un'app vera, sugli store e collegata a un server tuo.</p>
-            <ul class="feat">
-              <li>App mobile Android (ed eventualmente iOS)</li>
-              <li>Progettata sulla tua idea, non su uno standard generico</li>
-              <li>Backend e database tuoi, con i dati al sicuro</li>
-              <li>Account e ruoli diversi (titolare, collaboratori, clienti)</li>
-              <li>Pubblicazione sugli store e messa online del server</li>
-            </ul>
-          </div>
-          <aside class="price-side">
-            <span class="label mono">Su misura</span>
-            <div class="price-amount">
-              <span class="from-lbl mono">da</span>
-              <span class="now mono">{{ eur(P.app.prezzo) }}</span>
-            </div>
-            <div class="price-note">Prezzo finale, nessuna IVA da aggiungere</div>
-            <ul class="cost-lines">
-              <li><span class="k">Tuo, ogni anno</span><span class="v">server + servizi <b>{{ annuoLabel(P.app.costoAnnuo!) }}</b></span></li>
-              <li><span class="k">Pubblicazione store</span><span class="v">Google Play 25€ una tantum</span></li>
-              <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.app.canone) }}/mese</b></span></li>
-              <li><span class="k">Tempi</span><span class="v">li definiamo insieme</span></li>
-            </ul>
-            <p class="contact-fine mono" style="text-align:left;margin-top:14px;">Funzioni, tempi e prezzo li decidiamo prima di partire. Il server, a tuo nome, costa in base all'uso.</p>
-            <a routerLink="/preventivo" [queryParams]="{ tipo: 'app' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Raccontami l'idea <span class="arrow">→</span></a>
+        <article class="price pc reveal" id="app">
+          <span class="ix mono">/07 · App</span>
+          <h3>App mobile su misura</h3>
+          <p class="case"><b>Hai un'idea per un'app, per i tuoi clienti o per un servizio nuovo.</b> Un'app vera, sugli store e collegata a un server tuo.</p>
+          <div class="pc-amount"><span class="from-lbl">da</span><span class="now mono">{{ eur(P.app.prezzo) }}</span></div>
+          <ul class="feat">
+            <li>Android (ed eventualmente iOS), progettata sulla tua idea</li>
+            <li>Backend e database tuoi, con i dati al sicuro</li>
+            <li>Pubblicazione sugli store e messa online del server</li>
+          </ul>
+          <ul class="cost-lines">
+            <li><span class="k">Tuo, ogni anno</span><span class="v">server + servizi <b>{{ annuoLabel(P.app.costoAnnuo!) }}</b></span></li>
+            <li><span class="k">Store</span><span class="v">Google Play 25€ una tantum</span></li>
+            <li><span class="k">Manutenzione</span><span class="v">3 mesi inclusi, poi <b>da {{ eur(P.app.canone) }}/mese</b></span></li>
+          </ul>
+          <p class="pc-fine">Funzioni, tempi e prezzo li decidiamo prima di partire. Il server, a tuo nome, costa in base all'uso.</p>
+          <div class="pc-acts">
+            <a routerLink="/preventivo" [queryParams]="{ tipo: 'app' }" class="btn btn-ghost">Raccontami l'idea <span class="arrow">→</span></a>
             <app-wa-cta service="app" btnClass="wa-inline mono" label="Oppure scrivimi su WhatsApp" source="servizi#app" />
-          </aside>
+          </div>
         </article>
 
       </div>
