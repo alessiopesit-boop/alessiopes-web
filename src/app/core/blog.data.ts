@@ -72,7 +72,7 @@ export const ARTICLES: Article[] = [
     cta: {
       service: 'interventi',
       heading: 'Il tuo cancello regge ma cigola?',
-      text: 'Se si può, lo sistemiamo senza rifarlo: prima ti dico quante ore servono.',
+      text: 'Se si può, lo sistemiamo senza rifarlo: prima ti dico cosa serve e quanto costa.',
       end: { service: 'verifica', heading: 'Non sai quanto regge?', text: 'Te lo dico io, con una verifica di dati, backup e privacy.' },
     },
     keywords: 'sito fai da te, rifare o sistemare il sito, sito wordpress fatto da me, conviene rifare il sito',
@@ -119,7 +119,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: 'Quanto tempo serve per una verifica?',
-        a: "La consegna è in 5 giorni lavorativi. Ricevi un report in parole semplici con le priorità, e le cose urgenti le sistemo io, fino a un'ora inclusa. Il prezzo è fisso ed è nel listino, nella pagina servizi.",
+        a: "La consegna è in 5 giorni lavorativi. Ricevi un report in parole semplici con le priorità, e le piccole cose urgenti le sistemo io, comprese nel prezzo. Il prezzo è fisso ed è nel listino, nella pagina servizi.",
       },
       {
         q: "Posso farmi aiutare dall'AI a rispondere alle domande?",

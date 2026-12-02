@@ -29,12 +29,12 @@
 
           @if (isPacks()) {
             <div class="cfg-group">
-              <div class="cfg-q mono"><span class="qn">{{ qn().qty }}</span> Quanti pacchetti da 3 ore?</div>
+              <div class="cfg-q mono"><span class="qn">{{ qn().qty }}</span> Quanti pacchetti?</div>
               <div class="cfg-slider">
-                <input type="range" min="1" max="4" step="1" aria-label="Numero di pacchetti da 3 ore" [value]="packs()" (input)="onPacks($event)" />
-                <span class="val mono">{{ packs() * 3 }} ore</span>
+                <input type="range" min="1" max="4" step="1" aria-label="Numero di pacchetti" [value]="packs()" (input)="onPacks($event)" />
+                <span class="val mono">{{ packs() }} {{ packs() === 1 ? 'pacchetto' : 'pacchetti' }}</span>
               </div>
-              <div class="cfg-hint mono">Le ore non usate restano valide 6 mesi. Prima di iniziare ti dico quante ne servono.</div>
+              <div class="cfg-hint mono">Ogni pacchetto resta valido 6 mesi. Prima di iniziare ti dico cosa sistemo e quanti ne servono.</div>
             </div>
           }
 

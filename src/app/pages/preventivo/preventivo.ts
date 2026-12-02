@@ -80,7 +80,7 @@ export class Preventivo {
     t('verifica', 'verifica', 'Verifica strumenti digitali e AI', 'Verifica strumenti e AI'),
     t('accessibilita', 'accessibilita', 'Verifica accessibilità e-commerce', 'Verifica accessibilità'),
     t('prototipo', 'prototipo', 'Da prototipo AI a strumento affidabile', 'Prototipo AI', { annualNote: "server e servizi a tuo nome, in base all'uso" }),
-    t('interventi', 'interventi', 'Interventi su un sito che hai già', 'Interventi sul tuo sito', { px: eur(P.interventi.prezzo) + ' · 3 ore' }),
+    t('interventi', 'interventi', 'Interventi su un sito che hai già', 'Interventi sul tuo sito', { px: eur(P.interventi.prezzo) + ' a pacchetto' }),
     t('wordpress', 'wordpress', 'Sito WordPress essenziale', 'Sito WordPress', { site: true }),
     t('vetrina', 'vetrina', 'Sito vetrina su misura', 'Sito vetrina su misura', { site: true, pages: true }),
     t('gestione', 'gestionale', 'Sito con area riservata', 'Sito con area riservata', { site: true }),
@@ -153,7 +153,7 @@ export class Preventivo {
 
   // selezioni
   readonly typeIdx = signal(Preventivo.DEFAULT_TYPE);
-  readonly packs = signal(1); // pacchetti da 3 ore (solo interventi)
+  readonly packs = signal(1); // interventi packages (interventi only)
   readonly pages = signal(5);
   readonly addonSel = signal<ReadonlySet<number>>(new Set());
   readonly googleIdx = signal(0);
@@ -212,7 +212,7 @@ export class Preventivo {
     const t = this.type();
     const rows: [string, string][] = [];
     rows.push(['Soluzione', t.label]);
-    if (this.isPacks()) rows.push(['Pacchetti', this.packs() + ' × 3 ore']);
+    if (this.isPacks()) rows.push(['Pacchetti', String(this.packs())]);
     if (this.hasPages())
       rows.push(['Pagine', this.pages() + (this.pageExtra() ? ' (+' + this.fmt(this.pageExtra()) + '€)' : '')]);
     if (this.isSite()) {

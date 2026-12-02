@@ -91,8 +91,8 @@
                 <aside class="acc-side">
                   <ul class="cost-lines">
                     <li><span class="k">Consegna</span><span class="v">5 giorni lavorativi</span></li>
-                    <li><span class="k">Urgenze</span><span class="v">fino a <b>1 ora inclusa</b></span></li>
-                    <li><span class="k">Il resto</span><span class="v">con il pacchetto ore</span></li>
+                    <li><span class="k">Cose urgenti</span><span class="v">le sistemo io, <b>comprese nel prezzo</b></span></li>
+                    <li><span class="k">Il resto</span><span class="v">ti dico prima quanto costa</span></li>
                   </ul>
                   <p class="acc-fine">Non sostituisce un consulente legale o fiscale: ti dico cosa sistemare e, se serve, a chi rivolgerti.</p>
                   <app-wa-cta service="verifica" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#verifica" />
@@ -129,7 +129,7 @@
                   <ul class="cost-lines">
                     <li><span class="k">Consegna</span><span class="v">{{ P.accessibilita.consegna }}</span></li>
                     <li><span class="k">Pagine</span><span class="v">fino a 6 modelli di pagina</span></li>
-                    <li><span class="k">Correzioni</span><span class="v">con il pacchetto ore o a preventivo</span></li>
+                    <li><span class="k">Correzioni</span><span class="v">a preventivo, prezzo chiaro prima di partire</span></li>
                   </ul>
                   <p class="acc-fine">Non è una certificazione e non sostituisce una consulenza legale.</p>
                   <app-wa-cta service="accessibilita" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#accessibilita" />
@@ -180,7 +180,7 @@
           <h3 class="acc-h">
             <button type="button" class="acc-row" (click)="toggle('interventi')" [attr.aria-expanded]="isOpen('interventi')" aria-controls="acc-interventi">
               <span class="acc-t"><span class="nm">Interventi su un sito che hai già</span><span class="ln">Non vuoi rifarlo? Ci metto le mani quando serve.</span></span>
-              <span class="acc-p"><b class="mono">{{ eur(P.interventi.prezzo) }}</b><span class="from-lbl">3 ore</span></span>
+              <span class="acc-p"><b class="mono">{{ eur(P.interventi.prezzo) }}</b><span class="from-lbl">a pacchetto</span></span>
               <span class="acc-chev mono">{{ isOpen('interventi') ? 'Chiudi' : 'Dettagli' }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></span>
             </button>
           </h3>
@@ -188,7 +188,7 @@
             <div class="acc-clip">
               <div class="acc-panel">
                 <div>
-                  <p class="case"><b>Hai già un sito e non vuoi rifarlo.</b> Lavoro a pacchetto di ore, senza canone.</p>
+                  <p class="case"><b>Hai già un sito e non vuoi rifarlo.</b> Lo sistemo a pacchetto, a prezzo fisso, senza canone.</p>
                   <ul class="feat">
                     <li>Modifiche a testi, pagine e contenuti</li>
                     <li>Velocità</li>
@@ -198,9 +198,9 @@
                 </div>
                 <aside class="acc-side">
                   <ul class="cost-lines">
-                    <li><span class="k">Ore non usate</span><span class="v">valide <b>6 mesi</b></span></li>
+                    <li><span class="k">Pacchetto</span><span class="v">valido <b>6 mesi</b></span></li>
                   </ul>
-                  <p class="acc-fine">Prima ti dico quante ore servono. Se ti conviene rifarlo, te lo dico.</p>
+                  <p class="acc-fine">Prima ti dico cosa sistemo e quanto costa. Se ti conviene rifarlo, te lo dico.</p>
                   <app-wa-cta service="interventi" btnClass="btn btn-wa wa-full" label="Scrivimi su WhatsApp" source="servizi#interventi" />
                   <a routerLink="/preventivo" [queryParams]="{ tipo: 'interventi' }" class="btn btn-ghost" style="width:100%;justify-content:center;">Calcola il preventivo <span class="arrow">→</span></a>
                 </aside>
