@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.17.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.16.0...v1.17.0) (2026-12-02)
+
+
+### Features
+
+* **servizi:** garanzie e confronto più chiari ([#121](https://github.com/alessiopesit-boop/alessiopes-web/issues/121)) ([fa9f37c](https://github.com/alessiopesit-boop/alessiopes-web/commit/fa9f37c6d7b21f8135f32e8cc8c858fda1afeaf3))
+* **servizi:** listino più corto, righe che si aprono e card in griglia ([0214109](https://github.com/alessiopesit-boop/alessiopes-web/commit/02141097de3db38a7a2a4769a35c3322a4f6f5e7))
+
 ## [1.16.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.15.0...v1.16.0) (2026-12-01)
 
 
