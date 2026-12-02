@@ -36,7 +36,7 @@ Logo "concept B" (terminale, font JetBrains Mono, accento cyan = token `--accent
 
 ## Numeri e indici (convenzione design)
 
-Le famiglie di "numeretti" hanno un senso: contatori di sezione `01` (accent, senza slash), indici card `/01 · …` (con slash, è la vibe "terminale", voluta come elemento che spezza), step/ordinali `01`. Le icone-simbolo delle garanzie (€ ↺ ⌘) restano icone, non numeri.
+Le famiglie di "numeretti" hanno un senso: contatori di sezione `01` (accent, senza slash), indici card `/01 · …` (con slash, è la vibe "terminale", voluta come elemento che spezza), step/ordinali `01`. Le garanzie in `/servizi` (blocco "Prezzi chiari e garanzie", `.pledges`: 4 voci in griglia 2×2 senza riquadri) usano icone a tratto SVG a sinistra del testo, non numeri. Il confronto `#confronto` è a due colonne (`.vs`: su misura / su piattaforma, vantaggi ✓ e limite –) più la fascia comune `.vs-both`.
 
 ## CI/CD
 
