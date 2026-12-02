@@ -45,10 +45,10 @@ export interface Prezzo {
 
 const LISTA = [
   // ---- Parti da qui
-  { id: 'verifica', nome: 'Verifica dei tuoi strumenti digitali e AI', gruppo: 'Parti da qui', prezzo: 190, tipo: 'fisso', canone: 0, manutenzioneInclusa: 0, consegna: '5 giorni lavorativi', ancora: 'verifica', pagina: 'servizi', note: 'Include fino a 1 ora di sistemazioni urgenti.', visibile: true },
+  { id: 'verifica', nome: 'Verifica dei tuoi strumenti digitali e AI', gruppo: 'Parti da qui', prezzo: 190, tipo: 'fisso', canone: 0, manutenzioneInclusa: 0, consegna: '5 giorni lavorativi', ancora: 'verifica', pagina: 'servizi', note: 'Include le piccole sistemazioni urgenti.', visibile: true },
   { id: 'accessibilita', nome: 'Verifica accessibilità e-commerce', gruppo: 'Parti da qui', prezzo: 290, tipo: 'fisso', canone: 0, manutenzioneInclusa: 0, consegna: '7 giorni lavorativi', ancora: 'accessibilita', pagina: 'servizi', note: 'Fino a 6 modelli di pagina. Non è una certificazione.', visibile: true },
   { id: 'prototipo', nome: 'Da prototipo AI a strumento affidabile', gruppo: 'Parti da qui', prezzo: 900, tipo: 'da', canone: 0, manutenzioneInclusa: 0, consegna: 'li definiamo insieme', ancora: 'prototipo', pagina: 'servizi', visibile: true },
-  { id: 'interventi', nome: 'Interventi su un sito che hai già (pacchetto 3 ore)', gruppo: 'Parti da qui', prezzo: 150, tipo: 'fisso', canone: 0, manutenzioneInclusa: 0, ancora: 'interventi', pagina: 'servizi', note: 'Pacchetto 3 ore, ore valide 6 mesi.', visibile: true },
+  { id: 'interventi', nome: 'Interventi su un sito che hai già', gruppo: 'Parti da qui', prezzo: 150, tipo: 'fisso', canone: 0, manutenzioneInclusa: 0, ancora: 'interventi', pagina: 'servizi', note: 'A pacchetto, valido 6 mesi.', visibile: true },
   // ---- Siti e negozi
   { id: 'wordpress', nome: 'Sito WordPress essenziale', gruppo: 'Siti e negozi', prezzo: 590, tipo: 'da', canone: 25, manutenzioneInclusa: 3, ancora: 'wordpress', pagina: 'servizi', costoAnnuo: { importo: 90, voce: 'hosting' }, visibile: true },
   { id: 'vetrina', nome: 'Sito vetrina su misura', gruppo: 'Siti e negozi', prezzo: 890, tipo: 'da', canone: 15, manutenzioneInclusa: 3, consegna: '1-2 settimane', ancora: 'vetrina', pagina: 'servizi', costoAnnuo: { importo: 90, voce: 'dominio + hosting' }, note: 'Primo anno di dominio e hosting incluso.', visibile: true },
