@@ -4,7 +4,7 @@
     <app-crumbs current="Progetti" />
     <span class="kicker">Progetti</span>
     <h1>Cose che ho già <span class="brace">messo online</span>.</h1>
-    <p>Un caso studio con un cliente vero e due progetti personali costruiti da zero per mostrare cosa so fare. Tutto online e visitabile davvero.</p>
+    <p>Un caso studio con un cliente vero e tre progetti personali costruiti da zero per mostrare cosa so fare. Tutto online e visitabile davvero.</p>
   </div>
 </header>
 
@@ -57,6 +57,21 @@
 
       <div class="proj-grid reveal" [class.is-list]="view() === 'list'">
 
+        <a class="card" routerLink="/progetti/inviaggio">
+          <div class="card-media">
+            <div class="media-status"><span class="status live"><span class="led"></span>Demo online</span></div>
+            <img src="/projects/inviaggio.webp" width="1000" height="625" loading="lazy" alt="La presentazione della demo di InViaggio: Il viaggio di gruppo, in tasca, con i quattro ruoli da provare." />
+          </div>
+          <div class="card-content">
+            <div class="card-top"><span class="card-idx mono">/01</span><span class="ptype">Prodotto · app per agenzie</span></div>
+            <h3>InViaggio</h3>
+            <p>App per tour di gruppo: programma, biglietti, ritrovi e avvisi anche offline, con una vista per accompagnatori, famiglie e ufficio.</p>
+            <p class="demo-why mono">Dimostra: un'app completa che lavora anche senza rete.</p>
+            <div class="tags"><span class="tag">PWA</span><span class="tag">Cloudflare Workers</span><span class="tag">Offline</span></div>
+            <span class="card-link mono">Scopri il progetto <span class="arrow">→</span></span>
+          </div>
+        </a>
+
 
         <a class="card" href="https://alessiopesit-boop.github.io/krating-daeng/" target="_blank" rel="noopener">
           <div class="card-media">
@@ -64,7 +79,7 @@
             <img src="/projects/krating-daeng.webp" width="1000" height="625" loading="lazy" alt="Schermata dell'e-commerce Suea Fai: hero rosso con la bottiglia del tonico energetico in vetro." />
           </div>
           <div class="card-content">
-            <div class="card-top"><span class="card-idx mono">/01</span><span class="ptype">Progetto personale · demo</span></div>
+            <div class="card-top"><span class="card-idx mono">/02</span><span class="ptype">Progetto personale · demo</span></div>
             <h3>Suea Fai · e-commerce</h3>
             <p>E-commerce demo per un brand inventato: catalogo, schede prodotto, carrello e checkout simulato, in due lingue.</p>
             <p class="demo-why mono">Dimostra: un negozio completo, veloce e in due lingue.</p>
@@ -79,7 +94,7 @@
             <img src="/projects/guess-the-char.webp" width="1000" height="625" loading="lazy" alt="Schermata della web app Guess the Char: griglia di caratteri di diverse scritture del mondo." />
           </div>
           <div class="card-content">
-            <div class="card-top"><span class="card-idx mono">/02</span><span class="ptype">Progetto personale · demo · web app</span></div>
+            <div class="card-top"><span class="card-idx mono">/03</span><span class="ptype">Progetto personale · demo · web app</span></div>
             <h3>Guess the Char</h3>
             <p>Quiz sulle scritture del mondo (hiragana, hangul, arabo…), con quattro modalità e classifiche. Web app installabile.</p>
             <p class="demo-why mono">Dimostra: un'app che si installa sul telefono.</p>

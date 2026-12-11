@@ -58,6 +58,16 @@ export const routes: Routes = [
       import('./pages/progetti/general-services-2013/general-services-2013').then((m) => m.GeneralServices2013),
   },
   {
+    path: 'progetti/inviaggio',
+    title: 'InViaggio, app per tour di gruppo · Alessio Pes',
+    data: {
+      pageName: 'progetto InViaggio',
+      description:
+        "InViaggio, l'app per agenzie e tour operator: programma, biglietti, ritrovi e avvisi del gruppo, anche offline, col nome dell'agenzia. Prova la demo.",
+    },
+    loadComponent: () => import('./pages/progetti/inviaggio/inviaggio').then((m) => m.InViaggio),
+  },
+  {
     path: 'blog',
     title: 'Guide e articoli · Alessio Pes',
     data: {
