@@ -51,11 +51,13 @@ export class InViaggio {
         if (!raf) raf = requestAnimationFrame(() => { raf = 0; move(); });
       };
 
-      // Mouse drag: pinned, it scrolls the page by the same amount (so the sideways position
+      // Drag and swipe: pinned, it scrolls the page by the same amount (so the sideways position
       // follows); not pinned, it scrolls the strip.
       let dragX: number | null = null;
       const down = (e: PointerEvent) => {
-        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        // Mouse: always. Touch and pen: only when pinned (touch-action: pan-y leaves the vertical
+        // scroll to the browser and hands us the sideways swipe); otherwise the strip scrolls natively.
+        if (e.pointerType === 'mouse' ? e.button !== 0 : !pin.classList.contains('on')) return;
         dragX = e.clientX;
         track.classList.add('drag');
         track.setPointerCapture(e.pointerId);
