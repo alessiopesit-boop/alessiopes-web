@@ -1155,7 +1155,7 @@ body:has(.cookie) .cfg-sticky { display: none; }
 /* Separatori leggeri tra le sezioni, come quelli del sito su mobile. */
 app-inviaggio main > section.block + section.block::before {
   content: ''; position: absolute; top: 0; left: max(32px, calc((100% - 1180px) / 2 + 32px)); right: max(32px, calc((100% - 1180px) / 2 + 32px)); height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--text) 16%, transparent) 22%, color-mix(in oklch, var(--text) 16%, transparent) 78%, transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--text) 26%, transparent) 10%, color-mix(in oklch, var(--text) 26%, transparent) 90%, transparent);
 }
 /* Testo in alto come nelle altre pagine (breadcrumb a 150 px), telefono accanto. */
 .iv-hero { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px; }
@@ -1237,6 +1237,6 @@ section.block.tight.iv-gal-sec { padding-bottom: 48px; }
 .iv-cta .inner { justify-content: flex-start; column-gap: 48px; }
 .iv-cta p { max-width: none; }
 @media (max-width: 900px) { .iv-steps { grid-template-columns: 1fr; } }
-@media (max-width: 760px) { app-inviaggio main > section.block + section.block::before { display: none; } }
+@media (max-width: 760px) { app-inviaggio main > section.block + section.block::before { left: 22px; right: 22px; } }
 @media (max-width: 560px) { .iv-hero { gap: 36px; } .iv-phone { border-radius: 46px; padding: 9px; } .iv-screen { border-radius: 38px; } .iv-tile { padding: 18px; } }
 @media (prefers-reduced-motion: reduce) { .iv-tile { transition: none; } }
