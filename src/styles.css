@@ -1157,10 +1157,14 @@ app-inviaggio main > section.block + section.block::before {
   content: ''; position: absolute; top: 0; left: max(32px, calc((100% - 1180px) / 2 + 32px)); right: max(32px, calc((100% - 1180px) / 2 + 32px)); height: 1px;
   background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--text) 16%, transparent) 22%, color-mix(in oklch, var(--text) 16%, transparent) 78%, transparent);
 }
-.iv-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+/* Testo in alto come nelle altre pagine (breadcrumb a 150 px), telefono accanto. */
+.iv-hero { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px; }
 .iv-hero-txt { flex: 1 1 480px; min-width: 0; }
 .iv-hero-txt p b { color: var(--text); font-weight: 600; }
-.iv-meta { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14.5px; color: var(--muted); }
+/* Tre informazioni sulla demo: pillole con icona, ariose e in fila (a capo su mobile). */
+.iv-meta { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; font-size: 14.5px; color: var(--muted); }
+.iv-meta li { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px 8px 11px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in oklch, var(--bg-2) 70%, transparent); }
+.iv-meta svg { flex: none; width: 17px; height: 17px; fill: none; stroke: var(--accent-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .iv-meta b { color: var(--text); font-weight: 600; }
 .iv-phones { flex: 1 1 360px; display: flex; justify-content: center; }
 /* Telefono: cornice metallica, tasti laterali, isola sopra lo schermo (non copre l'app). */
@@ -1207,7 +1211,7 @@ app-inviaggio .pledge { align-items: center; }
 .iv-checks li::before { content: '✓'; font-family: var(--mono); color: var(--accent-2); }
 /* Passi (07): numeri un po' più grandi di quelli della home, sempre in mono accent. */
 .iv-steps { grid-template-columns: repeat(3, 1fr); }
-.iv-steps .step .n { font-size: 17px; font-weight: 700; }
+.iv-steps .step h3 { margin-top: 0; }
 /* Galleria (05): senza barra. Con il JS la sezione si ferma e lo scorrimento della pagina
    porta le schermate fino all'ultima, poi la pagina riprende. Senza JS o con
    prefers-reduced-motion resta una striscia scorrevole di lato. */
@@ -1220,7 +1224,14 @@ app-inviaggio .pledge { align-items: center; }
 .iv-shot-k { margin-top: 18px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-2); }
 .iv-shot h3 { margin-top: 6px; font-weight: 600; font-size: 18px; }
 .iv-shot p { margin-top: 4px; font-size: 15px; color: var(--muted); }
-.iv-pin.on .iv-pin-in { position: sticky; top: 72px; height: calc(100svh - 72px); display: flex; align-items: center; overflow: hidden; }
+/* Sezione 05 più compatta: meno spazio tra sottotitolo, schermate e sezione dopo. */
+.iv-head-tight { margin-bottom: 28px; }
+section.block.tight.iv-gal-sec { padding-bottom: 48px; }
+.iv-gallery { cursor: grab; user-select: none; }
+.iv-gallery.drag { cursor: grabbing; }
+.iv-gallery img { -webkit-user-drag: none; }
+/* Agganciata: il JS mette top in modo che le schermate restino al centro dello schermo. */
+.iv-pin.on .iv-pin-in { position: sticky; top: 72px; overflow: hidden; }
 .iv-pin.on .iv-gallery { width: 100%; min-width: 0; overflow: visible; scroll-snap-type: none; will-change: transform; }
 /* Fascia finale: testo su una riga e pulsante subito accanto. */
 .iv-cta .inner { justify-content: flex-start; column-gap: 48px; }
