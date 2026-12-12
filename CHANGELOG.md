@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.18.1](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.18.0...v1.18.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **progetti:** pagina InViaggio più leggibile e con più schermate ([702d0b9](https://github.com/alessiopesit-boop/alessiopes-web/commit/702d0b91e3f24060db4b20e2a59538df94abff7a))
+
 ## [1.18.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.17.0...v1.18.0) (2026-12-12)
 
 
