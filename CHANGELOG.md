@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.18.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.17.0...v1.18.0) (2026-12-12)
+
+
+### Features
+
+* **progetti:** pagina di InViaggio, l'app per agenzie e tour operator ([#124](https://github.com/alessiopesit-boop/alessiopes-web/issues/124)) ([4737efe](https://github.com/alessiopesit-boop/alessiopes-web/commit/4737efe5d2ddd8fe42bf68b37c9c5445b79ada14))
+
 ## [1.17.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.16.0...v1.17.0) (2026-12-02)
 
 
