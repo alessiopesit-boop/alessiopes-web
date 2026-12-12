@@ -112,87 +112,39 @@
     </div>
   </section>
 
-  <section class="block tight iv-gal-sec">
+  <section class="block tight">
     <div class="wrap">
-      <div class="sec-head iv-head-tight reveal">
+      <div class="sec-head reveal">
         <div>
           <h2 class="sec-title"><span class="num mono">05</span>Uno sguardo dentro l'app</h2>
-          <p class="iv-lede">Le schermate vere della demo, sull'itinerario d'esempio in Giappone.</p>
-        </div>
-        <a class="btn btn-ghost reveal" href="https://inviaggio-demo.alessio-pes-it.workers.dev" target="_blank" rel="noopener">Apri la demo <span class="arrow">↗</span></a>
-      </div>
-    </div>
-    <div class="iv-pin" #pin>
-      <div class="iv-pin-in wrap">
-      <div class="iv-gallery" #track tabindex="0" role="region" aria-label="Schermate dell'app, scorrevoli di lato">
-        <div class="iv-shot">
-          <figure class="iv-phone iv-urgent">
-            <span class="iv-screen">
-              <img class="iv-d" src="/projects/inviaggio-urgente-dark.webp" width="640" height="1385" loading="lazy" alt="Un avviso urgente della capogruppo a tutto lo schermo, con il pulsante Ok, visto." />
-              <img class="iv-l" src="/projects/inviaggio-urgente-light.webp" width="640" height="1385" loading="lazy" alt="Un avviso urgente della capogruppo a tutto lo schermo, con il pulsante Ok, visto." />
-            </span>
-          </figure>
-          <span class="iv-shot-k mono">Chi accompagna</span>
-          <h3>Avviso urgente</h3>
-          <p>Resta sullo schermo finché non si tocca "Ok, visto".</p>
-        </div>
-        <div class="iv-shot">
-          <figure class="iv-phone">
-            <span class="iv-screen">
-              <img class="iv-d" src="/projects/inviaggio-appello-dark.webp" width="640" height="1385" loading="lazy" alt="L'appello del ritrovo delle 15:15: cinque presenti su otto e i nomi di chi manca." />
-              <img class="iv-l" src="/projects/inviaggio-appello-light.webp" width="640" height="1385" loading="lazy" alt="L'appello del ritrovo delle 15:15: cinque presenti su otto e i nomi di chi manca." />
-            </span>
-          </figure>
-          <span class="iv-shot-k mono">Chi accompagna</span>
-          <h3>Appello</h3>
-          <p>Un tocco sul nome, e si vede subito chi manca.</p>
-        </div>
-        <div class="iv-shot">
-          <figure class="iv-phone">
-            <span class="iv-screen">
-              <img class="iv-d" src="/projects/inviaggio-biglietti-dark.webp" width="640" height="1385" loading="lazy" alt="La pagina Biglietti: hotel, ingressi, treni e ristoranti in ordine di data." />
-              <img class="iv-l" src="/projects/inviaggio-biglietti-light.webp" width="640" height="1385" loading="lazy" alt="La pagina Biglietti: hotel, ingressi, treni e ristoranti in ordine di data." />
-            </span>
-          </figure>
-          <span class="iv-shot-k mono">Chi viaggia</span>
-          <h3>Biglietti</h3>
-          <p>Tutti in un posto, anche senza rete.</p>
-        </div>
-        <div class="iv-shot">
-          <figure class="iv-phone">
-            <span class="iv-screen">
-              <img class="iv-d" src="/projects/inviaggio-allerte-dark.webp" width="640" height="1385" loading="lazy" alt="La pagina Allerte: nessuna allerta oggi, un vulcano a livello 2 sull'itinerario e i terremoti degli ultimi giorni." />
-              <img class="iv-l" src="/projects/inviaggio-allerte-light.webp" width="640" height="1385" loading="lazy" alt="La pagina Allerte: nessuna allerta oggi, un vulcano a livello 2 sull'itinerario e i terremoti degli ultimi giorni." />
-            </span>
-          </figure>
-          <span class="iv-shot-k mono">Tutti</span>
-          <h3>Allerte</h3>
-          <p>Solo quelle che toccano le zone del viaggio.</p>
-        </div>
-        <div class="iv-shot">
-          <figure class="iv-phone">
-            <span class="iv-screen">
-              <img class="iv-d" src="/projects/inviaggio-kit-dark.webp" width="640" height="1385" loading="lazy" alt="Il Kit: cambio euro yen e frasi in giapponese da mostrare al personale." />
-              <img class="iv-l" src="/projects/inviaggio-kit-light.webp" width="640" height="1385" loading="lazy" alt="Il Kit: cambio euro yen e frasi in giapponese da mostrare al personale." />
-            </span>
-          </figure>
-          <span class="iv-shot-k mono">Chi viaggia</span>
-          <h3>Kit</h3>
-          <p>Cambio, frasi da mostrare e numeri utili.</p>
-        </div>
-        <div class="iv-shot">
-          <figure class="iv-phone">
-            <span class="iv-screen">
-              <img class="iv-d" src="/projects/inviaggio-notifiche-dark.webp" width="640" height="1385" loading="lazy" alt="Le notifiche ricevute: il programma di domani, i biglietti e le scadenze." />
-              <img class="iv-l" src="/projects/inviaggio-notifiche-light.webp" width="640" height="1385" loading="lazy" alt="Le notifiche ricevute: il programma di domani, i biglietti e le scadenze." />
-            </span>
-          </figure>
-          <span class="iv-shot-k mono">Chi viaggia</span>
-          <h3>Notifiche</h3>
-          <p>Promemoria e avvisi, anche quelli persi.</p>
+          <p class="iv-lede">Le schermate vere della demo, sull'itinerario d'esempio in Giappone. Toccatene una per vederla.</p>
         </div>
       </div>
-    </div>
+      <div class="iv-show reveal">
+        <ul class="iv-show-list" aria-label="Schermate dell'app">
+          @for (s of shots; track s.id; let i = $index) {
+            <li>
+              <button type="button" class="iv-show-btn" [class.on]="shot() === i" [attr.aria-pressed]="shot() === i" (click)="shot.set(i)">
+                <span class="iv-shot-k mono">{{ s.who }}</span>
+                <span class="iv-show-t">{{ s.title }}</span>
+                <span class="iv-show-p">{{ s.text }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+        <div class="iv-show-stage">
+          <figure class="iv-phone" [class.iv-urgent]="shots[shot()].id === 'urgente'">
+            <span class="iv-screen iv-stack">
+              @for (s of shots; track s.id; let i = $index) {
+                <img class="iv-d" [class.on]="shot() === i" [src]="'/projects/inviaggio-' + s.id + '-dark.webp'" width="640" height="1385" loading="lazy" [attr.alt]="shot() === i ? s.alt : ''" [attr.aria-hidden]="shot() !== i" />
+                <img class="iv-l" [class.on]="shot() === i" [src]="'/projects/inviaggio-' + s.id + '-light.webp'" width="640" height="1385" loading="lazy" [attr.alt]="shot() === i ? s.alt : ''" [attr.aria-hidden]="shot() !== i" />
+              }
+            </span>
+          </figure>
+          <p class="iv-show-cap" aria-live="polite">{{ shots[shot()].text }}</p>
+          <a class="btn btn-ghost" href="https://inviaggio-demo.alessio-pes-it.workers.dev" target="_blank" rel="noopener">Provala nella demo <span class="arrow">↗</span></a>
+        </div>
+      </div>
     </div>
   </section>
 
