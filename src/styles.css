@@ -1214,34 +1214,48 @@ app-inviaggio .pledge { align-items: center; }
 .iv-steps .step h3 { margin-top: 0; }
 /* Schermate (05): elenco da toccare a sinistra, un telefono grande a destra che cambia schermata
    (dissolvenza). Su mobile l'elenco diventa una fila di pillole sopra il telefono. */
-.iv-show { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; }
-.iv-show-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.iv-show-btn { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; display: grid; gap: 2px; padding: 16px 20px 16px 22px; border-radius: 14px; border: 1px solid transparent; background: none; position: relative; transition: background .2s, border-color .2s; }
-.iv-show-btn::before { content: ''; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 3px; background: transparent; transition: background .2s; }
-.iv-show-btn:hover { background: color-mix(in oklch, var(--bg-2) 60%, transparent); }
-.iv-show-btn.on { background: var(--bg-2); border-color: var(--line); }
-.iv-show-btn.on::before { background: var(--accent); }
-.iv-show-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.iv-show { display: grid; grid-template-columns: auto minmax(0, 520px); grid-template-rows: auto 1fr auto auto 1fr; grid-template-areas: "tabs tabs" "phone ." "phone info" "phone ctrl" "phone ."; column-gap: 72px; justify-content: center; }
+.iv-tabs { grid-area: tabs; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-bottom: 40px; }
+.iv-tab { position: relative; min-height: 64px; padding: 10px 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); font-size: 13.5px; font-weight: 500; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; line-height: 1.2; transition: border-color .2s, background .2s, color .2s; }
+.iv-tab-s { display: none; }
+.iv-tab:hover { border-color: var(--accent); color: var(--text); }
+.iv-tab.on { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.iv-tab:focus-visible, .iv-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.iv-tab-bar { position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.iv-tab:not(.on) .iv-tab-bar { opacity: 0; }
+.iv-tab-bar > span { display: block; height: 100%; width: 100%; background: var(--accent); }
+.iv-tab-bar > span.run { animation: ivBar 6s linear both; }
+@keyframes ivBar { from { width: 0; } to { width: 100%; } }
+.iv-show > .iv-phone { grid-area: phone; width: min(340px, 86vw); justify-self: center; }
+.iv-info { grid-area: info; display: flex; flex-direction: column; gap: 10px; }
+.iv-count { font-size: 13px; color: var(--faint); }
+.iv-count b { color: var(--accent); font-weight: 700; }
 .iv-shot-k { font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-2); }
-.iv-show-t { font-weight: 600; font-size: 18px; margin-top: 2px; }
-.iv-show-p { font-size: 15px; color: var(--muted); }
-.iv-show-stage { display: flex; flex-direction: column; align-items: center; gap: 24px; }
-.iv-show-stage .iv-phone { width: min(340px, 86vw); }
+.iv-info-t { margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; letter-spacing: -.02em; }
+.iv-info p { margin: 0; font-size: 17px; color: var(--muted); }
+.iv-ctrl { grid-area: ctrl; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 24px; }
+.iv-ctrl .btn { margin-left: 6px; }
+.iv-nav { width: 48px; height: 48px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-2); color: var(--text); cursor: pointer; display: grid; place-items: center; transition: border-color .2s, background .2s; }
+.iv-nav:hover { border-color: var(--accent); background: var(--accent-soft); }
 .iv-stack { display: grid; }
 .iv-stack::before { grid-area: 1 / 1; }
-.iv-stack img { grid-area: 2 / 1; opacity: 0; transition: opacity .35s ease; }
-.iv-stack img.on { opacity: 1; }
-.iv-show-cap { display: none; }
+.iv-stack img { grid-area: 2 / 1; opacity: 0; transform: scale(.96); transition: opacity .4s ease, transform .5s cubic-bezier(.2, .7, .2, 1); }
+.iv-stack img.on { opacity: 1; transform: none; }
+.iv-info-in { display: flex; flex-direction: column; gap: inherit; animation: ivIn .45s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes ivIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (max-width: 900px) {
-  .iv-show { grid-template-columns: 1fr; gap: 24px; }
-  .iv-show-list { display: flex; flex-wrap: wrap; gap: 8px; }
-  .iv-show-btn { width: auto; padding: 8px 14px; border-radius: 999px; border-color: var(--line); }
-  .iv-show-btn::before, .iv-show-btn .iv-shot-k, .iv-show-btn .iv-show-p { display: none; }
-  .iv-show-t { font-size: 15px; margin: 0; }
-  .iv-show-btn.on { background: var(--accent-soft); border-color: color-mix(in oklch, var(--accent) 55%, transparent); color: var(--text); }
-  .iv-show-cap { display: block; margin-top: -8px; font-size: 15px; color: var(--muted); text-align: center; }
+  .iv-show { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "tabs" "info" "phone" "ctrl"; }
+  .iv-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 24px; }
+  .iv-tab:has(.iv-tab-s) .iv-tab-l { display: none; }
+  .iv-tab-s { display: inline; }
+  .iv-tab { min-height: 58px; font-size: 12.5px; padding: 8px 6px 12px; }
+  .iv-info { gap: 6px; margin-bottom: 24px; min-height: 132px; }
+  .iv-count { display: none; }
+  .iv-info-t { font-size: 22px; }
+  .iv-info p { font-size: 15.5px; }
+  .iv-ctrl { justify-content: center; padding-top: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { .iv-stack img, .iv-show-btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .iv-stack img, .iv-tab, .iv-nav { transition: none; } .iv-info-in { animation: none; } }
 /* Fascia finale: testo su una riga e pulsante subito accanto. */
 .iv-cta .inner { justify-content: flex-start; column-gap: 48px; }
 .iv-cta p { max-width: none; }

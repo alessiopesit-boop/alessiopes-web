@@ -117,31 +117,40 @@
       <div class="sec-head reveal">
         <div>
           <h2 class="sec-title"><span class="num mono">05</span>Uno sguardo dentro l'app</h2>
-          <p class="iv-lede">Le schermate vere della demo, sull'itinerario d'esempio in Giappone. Toccatene una per vederla.</p>
+          <p class="iv-lede">Le schermate vere della demo, sull'itinerario d'esempio in Giappone. Scegliete una funzione per vederla.</p>
         </div>
       </div>
       <div class="iv-show reveal">
-        <ul class="iv-show-list" aria-label="Schermate dell'app">
+        <div class="iv-tabs" role="group" aria-label="Schermate dell'app">
           @for (s of shots; track s.id; let i = $index) {
-            <li>
-              <button type="button" class="iv-show-btn" [class.on]="shot() === i" [attr.aria-pressed]="shot() === i" (click)="shot.set(i)">
-                <span class="iv-shot-k mono">{{ s.who }}</span>
-                <span class="iv-show-t">{{ s.title }}</span>
-                <span class="iv-show-p">{{ s.text }}</span>
-              </button>
-            </li>
+            <button type="button" class="iv-tab mono" [class.on]="shot() === i" [attr.aria-pressed]="shot() === i" (click)="pick(i)">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="s.icon" /></svg>
+              <span class="iv-tab-l">{{ s.title }}</span>@if (s.tab) {<span class="iv-tab-s">{{ s.tab }}</span>}
+              <span class="iv-tab-bar" aria-hidden="true">@if (shot() === i) {<span [class.run]="auto()"></span>}</span>
+            </button>
           }
-        </ul>
-        <div class="iv-show-stage">
-          <figure class="iv-phone" [class.iv-urgent]="shots[shot()].id === 'urgente'">
-            <span class="iv-screen iv-stack">
-              @for (s of shots; track s.id; let i = $index) {
-                <img class="iv-d" [class.on]="shot() === i" [src]="'/projects/inviaggio-' + s.id + '-dark.webp'" width="640" height="1385" loading="lazy" [attr.alt]="shot() === i ? s.alt : ''" [attr.aria-hidden]="shot() !== i" />
-                <img class="iv-l" [class.on]="shot() === i" [src]="'/projects/inviaggio-' + s.id + '-light.webp'" width="640" height="1385" loading="lazy" [attr.alt]="shot() === i ? s.alt : ''" [attr.aria-hidden]="shot() !== i" />
-              }
-            </span>
-          </figure>
-          <p class="iv-show-cap" aria-live="polite">{{ shots[shot()].text }}</p>
+        </div>
+        <figure class="iv-phone" [class.iv-urgent]="shots[shot()].id === 'urgente'">
+          <span class="iv-screen iv-stack">
+            @for (s of shots; track s.id; let i = $index) {
+              <img class="iv-d" [class.on]="shot() === i" [src]="'/projects/inviaggio-' + s.id + '-dark.webp'" width="640" height="1385" loading="lazy" [attr.alt]="shot() === i ? s.alt : ''" [attr.aria-hidden]="shot() !== i" />
+              <img class="iv-l" [class.on]="shot() === i" [src]="'/projects/inviaggio-' + s.id + '-light.webp'" width="640" height="1385" loading="lazy" [attr.alt]="shot() === i ? s.alt : ''" [attr.aria-hidden]="shot() !== i" />
+            }
+          </span>
+        </figure>
+        <div class="iv-info" aria-live="polite">
+          @for (s of [shots[shot()]]; track s.id) {
+          <div class="iv-info-in">
+            <span class="iv-count mono"><b>{{ shotNum() }}</b> / 0{{ shots.length }}</span>
+            <span class="iv-shot-k mono">{{ s.who }}</span>
+            <h3 class="iv-info-t mono">{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </div>
+          }
+        </div>
+        <div class="iv-ctrl">
+          <button type="button" class="iv-nav" aria-label="Schermata precedente" (click)="step(-1)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg></button>
+          <button type="button" class="iv-nav" aria-label="Schermata successiva" (click)="step(1)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></button>
           <a class="btn btn-ghost" href="https://inviaggio-demo.alessio-pes-it.workers.dev" target="_blank" rel="noopener">Provala nella demo <span class="arrow">↗</span></a>
         </div>
       </div>
