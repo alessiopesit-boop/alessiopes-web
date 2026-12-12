@@ -1146,49 +1146,120 @@ body:has(.cookie) .cfg-sticky { display: none; }
 @media (max-width: 760px) { .pledges { grid-template-columns: 1fr; } .pledge { padding: 22px 0; } .vs-col { padding: 22px 20px; } .vs-both { padding: 18px 20px; } }
 
 /* ============================================================
-   PROGETTO INVIAGGIO (/progetti/inviaggio): telefoni, griglie.
+   PROGETTO INVIAGGIO (/progetti/inviaggio): telefoni, schede, galleria.
    Screenshot doppi: .iv-d (scuro) e .iv-l (chiaro), seguono il tema.
    ============================================================ */
 .iv-l { display: none !important; }
 [data-theme="light"] .iv-l { display: block !important; }
 [data-theme="light"] .iv-d { display: none !important; }
-.iv-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+/* Separatori leggeri tra le sezioni, come quelli del sito su mobile. */
+app-inviaggio main > section.block + section.block::before {
+  content: ''; position: absolute; top: 0; left: max(32px, calc((100% - 1180px) / 2 + 32px)); right: max(32px, calc((100% - 1180px) / 2 + 32px)); height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--text) 26%, transparent) 10%, color-mix(in oklch, var(--text) 26%, transparent) 90%, transparent);
+}
+/* Testo in alto come nelle altre pagine (breadcrumb a 150 px), telefono accanto. */
+.iv-hero { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px; }
 .iv-hero-txt { flex: 1 1 480px; min-width: 0; }
 .iv-hero-txt p b { color: var(--text); font-weight: 600; }
-.iv-meta { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14.5px; color: var(--muted); }
+/* Tre informazioni sulla demo: pillole con icona, ariose e in fila (a capo su mobile). */
+.iv-meta { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; font-size: 14.5px; color: var(--muted); }
+.iv-meta li { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px 8px 11px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in oklch, var(--bg-2) 70%, transparent); }
+.iv-meta svg { flex: none; width: 17px; height: 17px; fill: none; stroke: var(--accent-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .iv-meta b { color: var(--text); font-weight: 600; }
-.iv-phones { flex: 1 1 380px; display: flex; justify-content: center; align-items: flex-start; gap: 22px; }
-.iv-phone { margin: 0; width: min(250px, 46%); aspect-ratio: 9 / 19.2; border-radius: 44px; padding: 9px; position: relative;
+.iv-phones { flex: 1 1 360px; display: flex; justify-content: center; }
+/* Telefono: cornice metallica, tasti laterali, isola sopra lo schermo (non copre l'app). */
+.iv-phone { margin: 0; flex: none; width: min(360px, 88vw); border-radius: 52px; padding: 11px; position: relative;
   background: linear-gradient(150deg, #4a505c, #1a1d24 38%, #2e323b 70%, #14161b);
   box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .16), 0 44px 80px -36px rgb(0 0 0 / .7); }
 .iv-phone::before, .iv-phone::after { content: ''; position: absolute; width: 3px; background: #2a2e36; }
-.iv-phone::before { left: -3px; top: 22%; height: 9%; border-radius: 2px 0 0 2px; }
-.iv-phone::after { right: -3px; top: 28%; height: 14%; border-radius: 0 2px 2px 0; }
-.iv-screen { display: flex; flex-direction: column; height: 100%; border-radius: 36px; overflow: hidden; background: #131720; }
+.iv-phone::before { left: -3px; top: 20%; height: 8%; border-radius: 2px 0 0 2px; }
+.iv-phone::after { right: -3px; top: 26%; height: 12%; border-radius: 0 2px 2px 0; }
+.iv-screen { display: flex; flex-direction: column; border-radius: 42px; overflow: hidden; background: #131720; }
 [data-theme="light"] .iv-screen { background: #f6f8fc; }
-.iv-screen::before { content: ''; flex: none; height: 30px; background: radial-gradient(16% 10px at 50% 50%, #000 98%, transparent) no-repeat; }
-.iv-screen img { flex: 1; min-height: 0; width: 100%; height: auto; object-fit: cover; object-position: top; }
-.iv-low { margin-top: 54px; }
-.iv-big { width: min(290px, 100%); flex: none; }
-.iv-lede { margin-top: 14px; max-width: 62ch; font-size: 17px; color: var(--muted); text-wrap: pretty; }
+.iv-urgent .iv-screen { background: #1f3a66; }
+[data-theme="light"] .iv-urgent .iv-screen { background: #163a70; }
+.iv-screen::before { content: ''; flex: none; height: 34px; background: radial-gradient(16% 12px at 50% 50%, #000 98%, transparent) no-repeat; }
+.iv-screen img { display: block; width: 100%; height: auto; }
+/* Testi introduttivi: larghi, su una o due righe al massimo. */
+.iv-lede { margin-top: 14px; max-width: none; font-size: 17px; color: var(--muted); text-wrap: pretty; }
+.iv-note { margin-top: 24px; font-size: 16px; color: var(--muted); }
+.iv-tech { margin-top: 32px; font-size: 14.5px; color: var(--faint); }
+/* Schede dei punti di vista (03). */
 .iv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 18px; }
 .iv-card { border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; }
 .iv-card h3 { font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
 .iv-card p { color: var(--muted); font-size: 15.5px; text-wrap: pretty; }
-.iv-feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.iv-feats > div { background: var(--bg); padding: 26px 28px; }
-.iv-feats h3 { font-weight: 600; font-size: 18px; }
-.iv-feats p { margin-top: 6px; font-size: 16px; line-height: 1.55; color: var(--muted); }
-.iv-plain { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); background: none; border: 0; border-radius: 0; gap: 28px 32px; }
-.iv-plain > div { background: none; padding: 16px 0 0; border-top: 1px solid var(--line); }
+/* Icone centrate sul testo nelle garanzie (01). */
+app-inviaggio .pledge { align-items: center; }
+/* Schede con icona (04 e 08): stessa icona delle garanzie, dentro un riquadro. */
+.iv-tiles { flex: 1 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 16px; }
+.iv-tiles-4 { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.iv-tile { display: flex; gap: 16px; align-items: center; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); padding: 20px; transition: border-color .25s, transform .25s; }
+.iv-tile:hover { border-color: color-mix(in oklch, var(--accent) 50%, transparent); transform: translateY(-2px); }
+.iv-tile .pi { flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); display: inline-flex; align-items: center; justify-content: center; }
+.iv-tile .pi svg { width: 23px; height: 23px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.iv-tile h3 { font-weight: 600; font-size: 17px; }
+.iv-tile p { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.iv-tiles-4 .iv-tile { flex-direction: column; align-items: flex-start; padding: 24px; }
 .iv-split { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
 .iv-split > .iv-phone { margin: 0 auto; }
 .iv-split > div { flex: 1 1 460px; min-width: 0; }
+/* Titoli che vanno a capo accanto a un telefono: il numero resta sulla prima riga, come su mobile. */
+.iv-split .sec-title { align-items: baseline; }
 .iv-checks { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; font-size: 16px; }
 .iv-checks li { display: flex; gap: 12px; }
 .iv-checks li::before { content: '✓'; font-family: var(--mono); color: var(--accent-2); }
+/* Passi (07): numeri un po' più grandi di quelli della home, sempre in mono accent. */
 .iv-steps { grid-template-columns: repeat(3, 1fr); }
-.iv-note { margin-top: 24px; max-width: 70ch; font-size: 16px; color: var(--muted); }
-.iv-tech { margin-top: 32px; font-size: 14.5px; color: var(--faint); }
+.iv-steps .step h3 { margin-top: 0; }
+/* Schermate (05): elenco da toccare a sinistra, un telefono grande a destra che cambia schermata
+   (dissolvenza). Su mobile l'elenco diventa una fila di pillole sopra il telefono. */
+.iv-show { display: grid; grid-template-columns: auto minmax(0, 520px); grid-template-rows: auto 1fr auto auto 1fr; grid-template-areas: "tabs tabs" "phone ." "phone info" "phone ctrl" "phone ."; column-gap: 72px; justify-content: center; }
+.iv-tabs { grid-area: tabs; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-bottom: 40px; }
+.iv-tab { position: relative; min-height: 64px; padding: 10px 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); font-size: 13.5px; font-weight: 500; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; line-height: 1.2; transition: border-color .2s, background .2s, color .2s; }
+.iv-tab-s { display: none; }
+.iv-tab:hover { border-color: var(--accent); color: var(--text); }
+.iv-tab.on { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.iv-tab:focus-visible, .iv-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.iv-tab-bar { position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.iv-tab:not(.on) .iv-tab-bar { opacity: 0; }
+.iv-tab-bar > span { display: block; height: 100%; width: 100%; background: var(--accent); }
+.iv-tab-bar > span.run { animation: ivBar 6s linear both; }
+@keyframes ivBar { from { width: 0; } to { width: 100%; } }
+.iv-show > .iv-phone { grid-area: phone; width: min(340px, 86vw); justify-self: center; }
+.iv-info { grid-area: info; display: flex; flex-direction: column; gap: 10px; }
+.iv-count { font-size: 13px; color: var(--faint); }
+.iv-count b { color: var(--accent); font-weight: 700; }
+.iv-shot-k { font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-2); }
+.iv-info-t { margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; letter-spacing: -.02em; }
+.iv-info p { margin: 0; font-size: 17px; color: var(--muted); }
+.iv-ctrl { grid-area: ctrl; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 24px; }
+.iv-ctrl .btn { margin-left: 6px; }
+.iv-nav { width: 48px; height: 48px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-2); color: var(--text); cursor: pointer; display: grid; place-items: center; transition: border-color .2s, background .2s; }
+.iv-nav:hover { border-color: var(--accent); background: var(--accent-soft); }
+.iv-stack { display: grid; }
+.iv-stack::before { grid-area: 1 / 1; }
+.iv-stack img { grid-area: 2 / 1; opacity: 0; transform: scale(.96); transition: opacity .4s ease, transform .5s cubic-bezier(.2, .7, .2, 1); }
+.iv-stack img.on { opacity: 1; transform: none; }
+.iv-info-in { display: flex; flex-direction: column; gap: inherit; animation: ivIn .45s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes ivIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+  .iv-show { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "tabs" "info" "phone" "ctrl"; }
+  .iv-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 24px; }
+  .iv-tab:has(.iv-tab-s) .iv-tab-l { display: none; }
+  .iv-tab-s { display: inline; }
+  .iv-tab { min-height: 58px; font-size: 12.5px; padding: 8px 6px 12px; }
+  .iv-info { gap: 6px; margin-bottom: 24px; min-height: 132px; }
+  .iv-count { display: none; }
+  .iv-info-t { font-size: 22px; }
+  .iv-info p { font-size: 15.5px; }
+  .iv-ctrl { justify-content: center; padding-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .iv-stack img, .iv-tab, .iv-nav { transition: none; } .iv-info-in { animation: none; } }
+/* Fascia finale: testo su una riga e pulsante subito accanto. */
+.iv-cta .inner { justify-content: flex-start; column-gap: 48px; }
+.iv-cta p { max-width: none; }
 @media (max-width: 900px) { .iv-steps { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .iv-hero { gap: 36px; } .iv-phones { gap: 14px; } .iv-phone { border-radius: 34px; padding: 7px; } .iv-screen { border-radius: 28px; } .iv-low { margin-top: 36px; } }
+@media (max-width: 760px) { app-inviaggio main > section.block + section.block::before { left: 22px; right: 22px; } }
+@media (max-width: 560px) { .iv-hero { gap: 36px; } .iv-phone { border-radius: 46px; padding: 9px; } .iv-screen { border-radius: 38px; } .iv-tile { padding: 18px; } }
+@media (prefers-reduced-motion: reduce) { .iv-tile { transition: none; } }
