@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.0](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.18.1...v1.19.0) (2026-12-29)
+
+
+### Features
+
+* **blog:** guida "cosa deve avere un sito per legge nel 2027" ([46a2ce4](https://github.com/alessiopesit-boop/alessiopes-web/commit/46a2ce4b7f74c2ac47e6622d309a15fc89f6a850))
+
 ## [1.18.1](https://github.com/alessiopesit-boop/alessiopes-web/compare/v1.18.0...v1.18.1) (2026-12-12)
 
 
