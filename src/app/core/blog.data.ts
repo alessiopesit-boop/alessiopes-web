@@ -57,6 +57,58 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    slug: 'cosa-deve-avere-un-sito-per-legge',
+    title: 'Cosa deve avere un sito per legge nel 2027',
+    h1: "Cosa deve avere per legge il sito di un'attività: la checklist 2027",
+    dek: "Partita IVA, privacy, cookie. E se vendi online, due novità del 2026 che molti negozi non hanno ancora: il pulsante di recesso e l'avviso sulla garanzia.",
+    description:
+      "Cosa deve avere per legge il sito di un'attività nel 2027: P.IVA, privacy, cookie e, se vendi online, pulsante di recesso e avviso sulla garanzia.",
+    category: 'Guida · Normativa',
+    crumb: 'Sito a norma di legge',
+    datePublished: '2026-12-29',
+    dateModified: '2026-12-29',
+    dateLabel: '29 dicembre 2026',
+    readingMin: 7,
+    cta: {
+      service: 'interventi',
+      heading: 'Al tuo sito manca qualcosa di questa lista?',
+      text: "Lo aggiungo io, sul sito che hai già: WordPress, WooCommerce, Shopify o su misura. Ti dico prima quanto costa.",
+      end: {
+        service: 'verifica',
+        heading: 'Non sai a che punto è il tuo sito?',
+        text: 'Te lo controllo io: cosa manca, cosa è da aggiornare e da dove partire. Non sostituisce un consulente legale.',
+      },
+    },
+    keywords:
+      'cosa deve avere un sito per legge, obblighi sito web 2027, partita iva sito web, pulsante di recesso ecommerce, avviso armonizzato garanzia legale, sito a norma, obblighi ecommerce',
+    faq: [
+      {
+        q: 'La partita IVA va messa sul sito anche se non vendo online?',
+        a: "Sì. Per l'Agenzia delle Entrate chi ha la partita IVA e un sito collegato all'attività deve indicarla nella home page, anche se il sito serve solo a farsi conoscere. Dal 2027 le regole IVA passano nel nuovo Testo unico, ma l'obbligo resta.",
+      },
+      {
+        q: 'Il banner dei cookie serve sempre?',
+        a: "No. Se il sito usa solo cookie tecnici, o statistiche senza cookie e senza profilazione, basta l'informativa. Il banner con il consenso serve quando ci sono cookie o strumenti che profilano: pixel pubblicitari, alcune mappe o video incorporati, statistiche non anonime.",
+      },
+      {
+        q: "Cos'è il pulsante di recesso?",
+        a: "È una funzione che dal 19 giugno 2026 deve avere chi vende online ai consumatori: un comando ben visibile, con una scritta tipo \"recedere dal contratto qui\", che permette al cliente di annullare l'acquisto entro il termine di recesso. Poi una conferma, e una ricevuta che il cliente deve ricevere, per esempio via email.",
+      },
+      {
+        q: "Cos'è l'avviso armonizzato sulla garanzia?",
+        a: "È un riquadro ufficiale europeo, a colori, che spiega al cliente la garanzia legale di conformità. Dal 27 settembre 2026 chi vende beni ai consumatori, anche online, deve mostrarlo prima dell'acquisto. Il modello è fisso e non si modifica.",
+      },
+      {
+        q: 'Devo ancora mettere il link alla piattaforma ODR?',
+        a: "No. La piattaforma europea per le controversie online è stata chiusa il 20 luglio 2025 e l'obbligo di linkarla è venuto meno. Se il tuo sito o le condizioni di vendita la citano ancora, conviene toglierla.",
+      },
+      {
+        q: 'Chi scrive privacy policy e condizioni di vendita?',
+        a: "Per i testi legali la scelta più sicura è un consulente o un servizio specializzato, che li tiene aggiornati. Io mi occupo della parte tecnica: metterli sul sito nel posto giusto, collegare il banner dei cookie, aggiungere il pulsante di recesso e l'avviso sulla garanzia.",
+      },
+    ],
+  },
+  {
     slug: 'fai-da-te-quando-basta',
     title: 'Sito fai-da-te: quando basta e quando no',
     h1: 'Il cancello con lo scotch: quando il fai-da-te basta e quando no',

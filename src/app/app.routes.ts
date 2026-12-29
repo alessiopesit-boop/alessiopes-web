@@ -14,6 +14,7 @@ const ACCESSIBILITA = ARTICLE_BY_SLUG['accessibilita-e-commerce-obbligo'];
 const SITO_SENZA_RISCHI = ARTICLE_BY_SLUG['lavorare-sul-tuo-sito-senza-rischi'];
 const STRUMENTO_AI = ARTICLE_BY_SLUG['strumento-fatto-con-ai-10-domande'];
 const FAI_DA_TE = ARTICLE_BY_SLUG['fai-da-te-quando-basta'];
+const SITO_PER_LEGGE = ARTICLE_BY_SLUG['cosa-deve-avere-un-sito-per-legge'];
 
 export const routes: Routes = [
   {
@@ -156,6 +157,15 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/blog/quando-rifare-il-sito-web/quando-rifare-il-sito-web').then(
         (m) => m.QuandoRifareIlSito,
+      ),
+  },
+  {
+    path: 'blog/cosa-deve-avere-un-sito-per-legge',
+    title: SITO_PER_LEGGE.title + ' · Alessio Pes',
+    data: { description: SITO_PER_LEGGE.description, article: SITO_PER_LEGGE },
+    loadComponent: () =>
+      import('./pages/blog/cosa-deve-avere-un-sito-per-legge/cosa-deve-avere-un-sito-per-legge').then(
+        (m) => m.CosaDeveAvereUnSitoPerLegge,
       ),
   },
   {
