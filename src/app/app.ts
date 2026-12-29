@@ -1,4 +1,4 @@
-import { Component, computed, inject, DOCUMENT } from '@angular/core';
+import { Component, afterNextRender, computed, inject, DOCUMENT } from '@angular/core';
 import { ViewportScroller } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { Nav } from './shared/nav/nav';
@@ -8,6 +8,7 @@ import { PageLoader } from './shared/page-loader/page-loader';
 import { SeoService } from './core/seo.service';
 import { TrackService } from './core/track.service';
 import { ContactService, waHref } from './core/contact.service';
+import { initFaqAnimation } from './core/faq-anim';
 
 @Component({
   selector: 'app-root',
@@ -25,6 +26,7 @@ export class App {
     // Anchor links (routerLink + fragment) scroll via window.scrollTo, which ignores CSS scroll-padding:
     // offset by the fixed nav height, plus the reveal shift if the target has not animated in yet.
     const doc = inject(DOCUMENT);
+    afterNextRender(() => initFaqAnimation(doc));
     inject(ViewportScroller).setOffset(() => {
       const navH = (doc.getElementById('nav')?.getBoundingClientRect().bottom ?? 72) + 16;
       const id = decodeURIComponent(doc.location.hash.slice(1));
